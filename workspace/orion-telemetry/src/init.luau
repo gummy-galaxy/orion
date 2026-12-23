@@ -1,0 +1,55 @@
+local appendTelemetryQueue = require("@root/appendTelemetryQueue")
+local chooseTelemetry = require("@root/chooseTelemetry")
+local collectTelemetryFlagNames = require("@root/collectTelemetryFlagNames")
+local constants = require("@root/constants")
+local describeTelemetryStatus = require("@root/describeTelemetryStatus")
+local drainTelemetryQueue = require("@root/drainTelemetryQueue")
+local events = require("@root/events")
+local getTelemetryConfigAsync = require("@root/getTelemetryConfigAsync")
+local getTelemetryEndpoint = require("@root/getTelemetryEndpoint")
+local getTelemetryQuietReason = require("@root/getTelemetryQuietReason")
+local getTelemetryStatus = require("@root/getTelemetryStatus")
+local parseTelemetryEvent = require("@root/parseTelemetryEvent")
+local queueTelemetryCommandRan = require("@root/queueTelemetryCommandRan")
+local queueTelemetryEvents = require("@root/queueTelemetryEvents")
+local sendTelemetryBatchAsync = require("@root/sendTelemetryBatchAsync")
+local serializeTelemetryStatus = require("@root/serializeTelemetryStatus")
+local splitTelemetryBatches = require("@root/splitTelemetryBatches")
+local summarizeDurations = require("@root/summarizeDurations")
+local telemetryTypes = require("@root/types")
+local writeTelemetryConsent = require("@root/writeTelemetryConsent")
+
+export type Choice = telemetryTypes.Choice
+export type CommandRanOptions = queueTelemetryCommandRan.Options
+export type CommandRanRun = queueTelemetryCommandRan.Run
+export type Consent = telemetryTypes.Consent
+export type Event = events.Event
+export type Family = events.Family
+export type Limits = telemetryTypes.Limits
+export type Property = events.Property
+export type PropertyValue = telemetryTypes.PropertyValue
+export type QueuedEvent = telemetryTypes.QueuedEvent
+export type TelemetryConfig = telemetryTypes.TelemetryConfig
+export type TelemetryStatus = telemetryTypes.Status
+
+return table.freeze({
+	appendTelemetryQueue = appendTelemetryQueue,
+	chooseTelemetry = chooseTelemetry,
+	collectTelemetryFlagNames = collectTelemetryFlagNames,
+	constants = constants,
+	describeTelemetryStatus = describeTelemetryStatus,
+	drainTelemetryQueue = drainTelemetryQueue,
+	events = events,
+	getTelemetryConfigAsync = getTelemetryConfigAsync,
+	getTelemetryEndpoint = getTelemetryEndpoint,
+	getTelemetryQuietReason = getTelemetryQuietReason,
+	getTelemetryStatus = getTelemetryStatus,
+	parseTelemetryEvent = parseTelemetryEvent,
+	queueTelemetryCommandRan = queueTelemetryCommandRan,
+	queueTelemetryEvents = queueTelemetryEvents,
+	sendTelemetryBatchAsync = sendTelemetryBatchAsync,
+	serializeTelemetryStatus = serializeTelemetryStatus,
+	splitTelemetryBatches = splitTelemetryBatches,
+	summarizeDurations = summarizeDurations,
+	writeTelemetryConsent = writeTelemetryConsent,
+})

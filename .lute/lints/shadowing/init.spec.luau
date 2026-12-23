@@ -1,7 +1,7 @@
 local test = require("@std/test")
 
+local OrionTesting = require("@workspace/orion-testing/src")
 local shadowing = require("@repository/.lute/lints/shadowing")
-local testing = require("@cli/testing")
 
 test.case("shadowing flags a callback parameter that reuses the local it's assigned to", function(assert)
 	local source = [[
@@ -10,7 +10,7 @@ local doc = runTransaction(dir, function(doc)
 end)
 ]]
 
-	assert.eq(testing.getLintedLines(shadowing, source), { 1 })
+	assert.eq(OrionTesting.getLintedLines(shadowing, source), { 1 })
 end)
 
 test.case("shadowing flags loop variables and nested locals that reuse an outer name", function(assert)
@@ -22,7 +22,7 @@ local function count(total)
 end
 ]]
 
-	assert.eq(testing.getLintedLines(shadowing, source), { 2, 3 })
+	assert.eq(OrionTesting.getLintedLines(shadowing, source), { 2, 3 })
 end)
 
 test.case("shadowing allows sibling scopes and names that start with an underscore", function(assert)
@@ -35,5 +35,5 @@ local _unused = 1
 local function ignore(_unused) end
 ]]
 
-	assert.eq(testing.getLintedLines(shadowing, source), {})
+	assert.eq(OrionTesting.getLintedLines(shadowing, source), {})
 end)

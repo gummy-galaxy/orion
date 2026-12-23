@@ -15,8 +15,10 @@ local fs = require("@std/fs")
 local path = require("@std/path")
 local process = require("@std/process")
 
-local command = require("@cli/common/process/command")
-local upsertCommentAsync = require("@cli/sources/github/api/upsertCommentAsync")
+local OrionCommon = require("@workspace/orion-common/src")
+local upsertCommentAsync = require("@repository/.lute/lib/github/upsertCommentAsync")
+
+local command = OrionCommon.command
 
 local MARKER = "<!-- orion-perf -->"
 

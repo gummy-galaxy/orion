@@ -9,9 +9,9 @@
 
 	For example:
 
-	lute run mutate workspace/orion-cli/src/storage/backups/pruneBackups.luau
+	lute run mutate workspace/orion-storage/src/backups/pruneBackups.luau
 
-	--spec runs the given spec or folder, such as workspace/orion-cli/src/cli,
+	--spec runs the given spec or folder, such as workspace/orion-cli/src,
 	in place of the sibling spec, so tests elsewhere can catch a change. Repeat
 	it to run several, and list the sibling spec too if it should still run.
 	Every module is then checked against the same specs.
@@ -20,10 +20,11 @@ local fs = require("@std/fs")
 local process = require("@std/process")
 local time = require("@std/time")
 
-local findMutations = require("./lib/mutation/findMutations")
-local mutationTypes = require("./lib/mutation/types")
+local OrionCommon = require("@workspace/orion-common/src")
+local findMutations = require("@repository/.lute/lib/mutation/findMutations")
+local mutationTypes = require("@repository/.lute/lib/mutation/types")
 
-local runScript = require("@cli/common/process/runScript")
+local runScript = OrionCommon.runScript
 
 type Mutation = mutationTypes.Mutation
 type Outcome = mutationTypes.Outcome

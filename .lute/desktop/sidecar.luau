@@ -1,9 +1,11 @@
 local fs = require("@std/fs")
 local path = require("@std/path")
-local project = require("@repository/project")
 local system = require("@std/system")
 
-local run = require("@cli/common/process/run")
+local OrionCommon = require("@workspace/orion-common/src")
+local project = require("@repository/project")
+
+local run = OrionCommon.run
 
 local binariesPath = path.join(project.DESKTOP_PATH, "binaries")
 

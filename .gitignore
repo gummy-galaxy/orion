@@ -35,5 +35,8 @@ workspace/orion-app/.dev-data
 # VitePress cache
 docs/.vitepress/cache
 
+# Vendored Luau packages installed by `lute run install`
+.lpm
+
 # Coverage reports from npm run coverage
 coverage
