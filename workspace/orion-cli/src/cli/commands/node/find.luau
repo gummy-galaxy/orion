@@ -14,6 +14,7 @@ local loadDoc = require("@root/storage/canvases/loadDoc")
 local pad = require("@root/common/text/pad")
 local render = require("@root/canvas/render")
 
+type Command = context.Command
 type Context = context.Context
 
 local DEFAULT_LIMIT = 20
@@ -62,7 +63,7 @@ local function writeLines(options: Context, result: findItems.Result, showCanvas
 	options.write(if #lines > 0 then table.concat(lines, "\n") else "Nothing matches.")
 end
 
-return table.freeze({
+local command: Command = {
 	help = "Find cards and groups whose label, note, or refs contain text",
 	mcp = { annotations = { readOnlyHint = true } },
 	define = function(parser: cli.Parser)
@@ -95,4 +96,6 @@ return table.freeze({
 			writeLines(options, result, allCanvases)
 		end
 	end,
-})
+}
+
+return table.freeze(command)

@@ -8,9 +8,10 @@ local getParentPid = require("@root/common/process/getParentPid")
 local isProcessAlive = require("@root/common/process/isProcessAlive")
 local server = require("@root/server")
 
+type Command = context.Command
 type Context = context.Context
 
-return table.freeze({
+local command: Command = {
 	help = "Serve the Orion API for the app and agents",
 	mcp = { skip = "runs the long-lived app server, which belongs in a terminal" },
 	define = function(parser: cli.Parser)
@@ -77,4 +78,6 @@ return table.freeze({
 			end
 		end
 	end,
-})
+}
+
+return table.freeze(command)

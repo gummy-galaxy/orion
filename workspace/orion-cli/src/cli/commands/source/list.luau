@@ -6,9 +6,10 @@ local getJson = require("@root/sources/getSourcesJson")
 local loadDoc = require("@root/storage/canvases/loadDoc")
 local readSourceCommands = require("@root/sources/readSourceCommands")
 
+type Command = context.Command
 type Context = context.Context
 
-return table.freeze({
+local command: Command = {
 	help = "List configured sources",
 	mcp = { annotations = { readOnlyHint = true } },
 	define = function(parser: cli.Parser)
@@ -36,4 +37,6 @@ return table.freeze({
 
 		options.write(if #lines > 0 then table.concat(lines, "\n") else "No sources configured.")
 	end,
-})
+}
+
+return table.freeze(command)

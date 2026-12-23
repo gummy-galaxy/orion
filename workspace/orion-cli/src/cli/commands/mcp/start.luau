@@ -11,13 +11,14 @@ local queueBehindLock = require("@root/cli/mcp/server/queueBehindLock")
 local queueTelemetryEvents = require("@root/telemetry/queueTelemetryEvents")
 local serve = require("@root/cli/mcp/server/serve")
 
+type Command = context.Command
 type Context = context.Context
 type Hooks = mcpTypes.Hooks
 
 -- Client names are product names such as claude-code; anything longer is cut.
 local MAX_CLIENT_NAME_LENGTH = 64
 
-return table.freeze({
+local command: Command = {
 	help = "Serve Orion's agent tools over MCP on stdin and stdout",
 	mcp = { skip = "is the MCP server itself" },
 	define = function(_parser: cli.Parser) end,
@@ -73,4 +74,6 @@ return table.freeze({
 
 		serve(io.read, io.write, tools, queueBehindLock(runTool), isStale, hooks)
 	end,
-})
+}
+
+return table.freeze(command)

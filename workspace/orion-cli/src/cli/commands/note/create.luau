@@ -10,10 +10,11 @@ local runTransaction = require("@root/storage/transactions/runTransaction")
 local types = require("@root/types")
 local writeItem = require("@root/cli/output/writeItem")
 
+type Command = context.Command
 type Context = context.Context
 type Item = types.Item
 
-return table.freeze({
+local command: Command = {
 	help = "Add a note, optionally between two linked items",
 	mcp = {},
 	define = function(parser: cli.Parser)
@@ -43,4 +44,6 @@ return table.freeze({
 
 		writeItem(options, doc, added, "Added note")
 	end,
-})
+}
+
+return table.freeze(command)

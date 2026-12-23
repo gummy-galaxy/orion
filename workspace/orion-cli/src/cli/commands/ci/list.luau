@@ -4,9 +4,10 @@ local json = require("@std/json")
 local context = require("@root/cli/context")
 local loadDoc = require("@root/storage/canvases/loadDoc")
 
+type Command = context.Command
 type Context = context.Context
 
-return table.freeze({
+local command: Command = {
 	help = "List the CI jobs snoozed on the canvas",
 	mcp = { annotations = { readOnlyHint = true } },
 	define = function(parser: cli.Parser)
@@ -40,4 +41,6 @@ return table.freeze({
 
 		options.write(if #lines > 0 then table.concat(lines, "\n") else "No snoozed CI jobs.")
 	end,
-})
+}
+
+return table.freeze(command)

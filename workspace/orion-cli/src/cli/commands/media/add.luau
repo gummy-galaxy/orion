@@ -6,9 +6,10 @@ local context = require("@root/cli/context")
 local getLabel = require("@root/canvas/items/getLabel")
 local insertFile = require("@root/storage/media/insertFile")
 
+type Command = context.Command
 type Context = context.Context
 
-return table.freeze({
+local command: Command = {
 	help = "Insert a media node from a file",
 	mcp = {},
 	define = function(parser: cli.Parser)
@@ -45,4 +46,6 @@ return table.freeze({
 			options.write(`Inserted image {item.id} · {getLabel(item)}`)
 		end
 	end,
-})
+}
+
+return table.freeze(command)

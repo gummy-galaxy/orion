@@ -28,7 +28,7 @@ local COMMANDS: { [string]: Command } = {
 	unsnooze = unsnooze,
 }
 
-return table.freeze({
+local command: Command = {
 	help = "Work items on the canvas",
 	define = function(parser: cli.Parser)
 		defineSubcommands(
@@ -41,4 +41,6 @@ return table.freeze({
 	run = function(parser: cli.Parser, options: Context)
 		runSubcommand(parser, COMMANDS, options)
 	end,
-})
+}
+
+return table.freeze(command)

@@ -20,9 +20,9 @@ local name = "require_groups"
 
 -- The aliases for Orion's own code, from the `.config.luau` files at the
 -- repository root and in `workspace/orion-cli`, plus Luau's `@self` for a
--- folder's own modules. Every other alias is a package, including `@pkg`
--- and `@batteries`, which point at packages Loom installs under
--- `workspace/orion-cli/packages`. A path with no alias, like `./types`, is
+-- folder's own modules. Every other alias is a package, including `@lpm`
+-- and `@batteries`, which point at packages Loom vendors under
+-- `workspace/orion-cli/.lpm`. A path with no alias, like `./types`, is
 -- Orion's own too. The list is copied here because Luau won't load a
 -- `.config.luau` file through `require`, so update it when an alias changes.
 local OWN_ALIASES = {

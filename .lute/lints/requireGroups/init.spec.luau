@@ -6,7 +6,8 @@ local testing = require("@workspace/orion-cli/src/testing")
 
 -- The fixes `lute lint --auto-fix` would make, in order.
 local function getFixes(source: string): { string }
-	local violations = requireGroups.lint(syntax.parse(source).root, nil, { globals = {}, options = {} })
+	local parsed = syntax.parse(source)
+	local violations = requireGroups.lint(parsed.root, nil, { globals = {}, options = {}, eof = parsed.eof })
 	local fixes: { string } = {}
 
 	for _, violation in violations do

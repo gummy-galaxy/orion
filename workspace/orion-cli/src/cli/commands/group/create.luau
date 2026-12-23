@@ -11,6 +11,7 @@ local runTransaction = require("@root/storage/transactions/runTransaction")
 local types = require("@root/types")
 local writeItem = require("@root/cli/output/writeItem")
 
+type Command = context.Command
 type Context = context.Context
 type Doc = types.Doc
 type Item = types.Item
@@ -25,7 +26,7 @@ local function resolveIds(doc: Doc, inputs: { string }): { string }
 	return ids
 end
 
-return table.freeze({
+local command: Command = {
 	help = "Make a group: empty, optionally inside another, or wrapping items that share a parent",
 	mcp = {},
 	define = function(parser: cli.Parser)
@@ -53,4 +54,6 @@ return table.freeze({
 
 		writeItem(options, doc, made, if itemsText then "Grouped into" else "Created group")
 	end,
-})
+}
+
+return table.freeze(command)

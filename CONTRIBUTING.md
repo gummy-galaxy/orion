@@ -18,7 +18,7 @@ lute run install
 lute run build
 ```
 
-That writes `workspace/orion-cli/build/orion`. `lute run install` installs the CLI's Luau packages and copies them into `workspace/orion-cli/packages`, so the build can bundle them from a checkout anywhere. Run it again after changing `loom.config.luau`.
+That writes `workspace/orion-cli/build/orion`. `lute run install` installs the CLI's Luau packages and vendors them into `workspace/orion-cli/.lpm`, so the build can bundle them from a checkout anywhere. Run it again after changing `pkg.luau`.
 
 Before committing CLI changes, run these:
 

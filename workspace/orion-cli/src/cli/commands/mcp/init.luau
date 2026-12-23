@@ -10,7 +10,7 @@ type Command = context.Command
 
 local COMMANDS: { [string]: Command } = { start = start }
 
-return table.freeze({
+local command: Command = {
 	help = "Agent tools over MCP",
 	define = function(parser: cli.Parser)
 		defineSubcommands(parser, COMMANDS, { "start" })
@@ -19,4 +19,6 @@ return table.freeze({
 	run = function(parser: cli.Parser, options: Context)
 		runSubcommand(parser, COMMANDS, options)
 	end,
-})
+}
+
+return table.freeze(command)

@@ -10,9 +10,10 @@ local storeTypes = require("@root/storage/types")
 local writeResult = require("@root/cli/output/writeResult")
 
 type Backup = storeTypes.Backup
+type Command = context.Command
 type Context = context.Context
 
-return table.freeze({
+local command: Command = {
 	help = "Restore a saved revision as a new revision",
 	mcp = {},
 	define = function(parser: cli.Parser)
@@ -50,4 +51,6 @@ return table.freeze({
 			`Restored revision {revision} as revision {restored.revision}`
 		)
 	end,
-})
+}
+
+return table.freeze(command)

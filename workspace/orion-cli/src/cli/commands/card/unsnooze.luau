@@ -5,9 +5,10 @@ local batchEdit = require("@root/cli/edits/batchEdit")
 local context = require("@root/cli/context")
 local requestedRevision = require("@root/cli/arguments/requestedRevision")
 
+type Command = context.Command
 type Context = context.Context
 
-return table.freeze({
+local command: Command = {
 	help = "Show snoozed items again right away",
 	mcp = {},
 	define = function(parser: cli.Parser)
@@ -35,4 +36,6 @@ return table.freeze({
 			write = options.write,
 		})
 	end,
-})
+}
+
+return table.freeze(command)

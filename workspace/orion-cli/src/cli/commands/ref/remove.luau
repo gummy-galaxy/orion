@@ -14,6 +14,7 @@ local runTransaction = require("@root/storage/transactions/runTransaction")
 local types = require("@root/types")
 local writeItem = require("@root/cli/output/writeItem")
 
+type Command = context.Command
 type Context = context.Context
 type Doc = types.Doc
 type Item = types.Item
@@ -38,7 +39,7 @@ local function detachInput(doc: Doc, id: string, input: string): Item
 	return detachRef(doc, id, getCurrentKey(doc, resolved.ref.key), resolved.ref.kind)
 end
 
-return table.freeze({
+local command: Command = {
 	help = "Take a ref off an item",
 	mcp = {},
 	define = function(parser: cli.Parser)
@@ -62,4 +63,6 @@ return table.freeze({
 
 		writeItem(options, doc, detached, "Updated")
 	end,
-})
+}
+
+return table.freeze(command)

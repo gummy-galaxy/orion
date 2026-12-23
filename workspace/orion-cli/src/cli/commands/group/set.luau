@@ -16,10 +16,11 @@ local setFields = require("@root/canvas/items/setFields")
 local types = require("@root/types")
 local writeItem = require("@root/cli/output/writeItem")
 
+type Command = context.Command
 type Context = context.Context
 type Item = types.Item
 
-return table.freeze({
+local command: Command = {
 	help = "Change a group's fields",
 	mcp = {},
 	define = function(parser: cli.Parser)
@@ -69,4 +70,6 @@ return table.freeze({
 
 		writeItem(options, doc, changed, "Updated")
 	end,
-})
+}
+
+return table.freeze(command)

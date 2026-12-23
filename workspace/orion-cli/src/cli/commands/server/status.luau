@@ -6,9 +6,10 @@ local context = require("@root/cli/context")
 local getRunningRuntime = require("@root/storage/runtime/getRunningRuntime")
 local isProcessAlive = require("@root/common/process/isProcessAlive")
 
+type Command = context.Command
 type Context = context.Context
 
-return table.freeze({
+local command: Command = {
 	help = "Report the running Orion server",
 	mcp = { annotations = { readOnlyHint = true } },
 	define = function(parser: cli.Parser)
@@ -44,4 +45,6 @@ return table.freeze({
 			)
 		end
 	end,
-})
+}
+
+return table.freeze(command)

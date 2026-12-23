@@ -16,6 +16,7 @@ local readFocus = require("@root/storage/focus/readFocus")
 local readRuntime = require("@root/storage/runtime/readRuntime")
 local types = require("@root/types")
 
+type Command = context.Command
 type Context = context.Context
 type Focus = types.Focus
 type Runtime = readRuntime.Runtime
@@ -145,7 +146,7 @@ local function confirmReveal(dir: string, ids: { string }, requestedAt: string):
 	return nil
 end
 
-return table.freeze({
+local command: Command = {
 	help = "Select cards or groups in the app and zoom the canvas to them",
 	mcp = {
 		description = "Select cards or groups in the open Orion app and zoom the canvas to them, opening the group "
@@ -247,4 +248,6 @@ return table.freeze({
 			options.write(`Revealed {table.concat(ids, ", ")} on canvas {canvas}.`)
 		end
 	end,
-})
+}
+
+return table.freeze(command)

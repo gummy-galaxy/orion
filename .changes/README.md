@@ -6,17 +6,16 @@ A pull request that changes `workspace/`, apart from Markdown files, adds one en
 
 ## Adding an entry
 
-Create a Markdown file in this folder, named after the change, such as `add-group-outcomes.md`. The name only helps people browse the folder:
+Create a Luau file in this folder, named after the change, such as `add-group-outcomes.luau`. The name only helps people browse the folder:
 
-```markdown
----
-bump: minor
-category: Canvas
-kind: new
-highlight: Group cards by outcome
----
-
-Cards can now be grouped by outcome, so a whole goal reads as one block on the canvas.
+```luau
+return {
+	bump = "minor",
+	category = "Canvas",
+	kind = "new",
+	highlight = "Group cards by outcome",
+	summary = "Cards can now be grouped by outcome, so a whole goal reads as one block on the canvas.",
+}
 ```
 
 - **`bump`** (required) is the version step the change needs: `major`, `minor`, or `patch`. Until 1.0.0, use `minor` for breaking changes and for something new, and `patch` for improvements, fixes, and internal changes. `major` is reserved for 1.0.0, which isn't decided yet. The next version is the largest bump across all pending entries.
@@ -29,10 +28,8 @@ Cards can now be grouped by outcome, so a whole goal reads as one block on the c
   - **Under the hood**: internal changes that someone using Orion wouldn't see, such as refactors, tests, build, and CI.
 - **`kind`** (required) says what kind of change it is: `new` for a capability Orion didn't have, `improved` for an existing one that works better, `fixed` for a bug that's now corrected, and `breaking` for a change that stops something people rely on from working. Under the hood entries are usually `improved` or `fixed`.
 - **`highlight`** (optional) is a short title for a change worth a headline in the release notes. Leave it out for most changes.
-
-Changewrite today reads only `bump` and `category` and ignores the other keys. `kind` and `highlight` are recorded now and shown in the release notes once [Render rich release notes in Orion](https://github.com/vocksel/orion/issues/635) lands.
-
-**Body:** everything below the frontmatter is the release note text. Write one or two plain sentences for someone using Orion, not someone reading the code.
+- **`summary`** (required) is one short sentence (at most 140 characters) for someone using Orion, not someone reading the code.
+- **`body`** (optional) holds any extra details rendered after the summary.
 
 ## Notes
 

@@ -12,7 +12,7 @@ type Command = context.Command
 
 local COMMANDS: { [string]: Command } = { status = status, on = on, off = off }
 
-return table.freeze({
+local command: Command = {
 	help = "Choose whether this machine shares anonymous usage data",
 	define = function(parser: cli.Parser)
 		defineSubcommands(parser, COMMANDS, { "status", "on", "off" })
@@ -21,4 +21,6 @@ return table.freeze({
 	run = function(parser: cli.Parser, options: Context)
 		runSubcommand(parser, COMMANDS, options)
 	end,
-})
+}
+
+return table.freeze(command)

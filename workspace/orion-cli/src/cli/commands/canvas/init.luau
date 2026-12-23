@@ -30,7 +30,7 @@ local COMMANDS: { [string]: Command } = {
 	check = check,
 }
 
-return table.freeze({
+local command: Command = {
 	help = "Canvases and their layout",
 	define = function(parser: cli.Parser)
 		defineSubcommands(
@@ -43,4 +43,6 @@ return table.freeze({
 	run = function(parser: cli.Parser, options: Context)
 		runSubcommand(parser, COMMANDS, options)
 	end,
-})
+}
+
+return table.freeze(command)

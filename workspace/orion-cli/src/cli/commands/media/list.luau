@@ -5,9 +5,10 @@ local context = require("@root/cli/context")
 local getLabel = require("@root/canvas/items/getLabel")
 local loadDoc = require("@root/storage/canvases/loadDoc")
 
+type Command = context.Command
 type Context = context.Context
 
-return table.freeze({
+local command: Command = {
 	help = "List media nodes",
 	mcp = { annotations = { readOnlyHint = true } },
 	define = function(parser: cli.Parser)
@@ -28,4 +29,6 @@ return table.freeze({
 				else if #lines > 0 then table.concat(lines, "\n") else "No media."
 		)
 	end,
-})
+}
+
+return table.freeze(command)

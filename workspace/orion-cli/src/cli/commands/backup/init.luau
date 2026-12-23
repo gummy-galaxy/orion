@@ -11,7 +11,7 @@ type Command = context.Command
 
 local COMMANDS: { [string]: Command } = { list = backups, restore = restore }
 
-return table.freeze({
+local command: Command = {
 	help = "Saved revisions of a canvas",
 	define = function(parser: cli.Parser)
 		defineSubcommands(parser, COMMANDS, { "list", "restore" })
@@ -20,4 +20,6 @@ return table.freeze({
 	run = function(parser: cli.Parser, options: Context)
 		runSubcommand(parser, COMMANDS, options)
 	end,
-})
+}
+
+return table.freeze(command)

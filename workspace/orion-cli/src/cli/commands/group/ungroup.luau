@@ -7,9 +7,10 @@ local runBatchEdit = require("@root/cli/edits/runBatchEdit")
 local runTransaction = require("@root/storage/transactions/runTransaction")
 local ungroup = require("@root/canvas/groups/ungroup")
 
+type Command = context.Command
 type Context = context.Context
 
-return table.freeze({
+local command: Command = {
 	help = "Dissolve groups, keeping their items in place",
 	mcp = {},
 	define = function(parser: cli.Parser)
@@ -30,4 +31,6 @@ return table.freeze({
 
 		options.write(`Ungrouped {id}`)
 	end,
-})
+}
+
+return table.freeze(command)

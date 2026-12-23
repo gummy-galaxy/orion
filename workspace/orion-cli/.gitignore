@@ -1,3 +1,2 @@
 build/
-loom.lock.luau
-packages
+.lpm/

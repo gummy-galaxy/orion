@@ -9,8 +9,8 @@ local path = require("@std/path")
 local syntax = require("@std/syntax")
 local visitorLib = require("@std/syntax/visitor")
 
-local getSourceLines = require("@repository/.lute/lints/shared/getSourceLines")
-local getWidth = require("@repository/.lute/lints/shared/getWidth")
+local getSourceLines = require("@repository/.lute/lib/lints/getSourceLines")
+local getWidth = require("@repository/.lute/lib/lints/getWidth")
 
 local name = "string_width"
 

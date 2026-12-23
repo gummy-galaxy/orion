@@ -16,6 +16,7 @@ local refreshAdaptersAsync = require("@root/sources/ingest/refreshAdaptersAsync"
 local runTransaction = require("@root/storage/transactions/runTransaction")
 local types = require("@root/types")
 
+type Command = context.Command
 type Context = context.Context
 type Doc = types.Doc
 
@@ -42,7 +43,7 @@ local function getReport(report: ingestTypes.Report, isDryRun: boolean): string
 	return table.concat(lines, "\n")
 end
 
-return table.freeze({
+local command: Command = {
 	help = "Import work from configured sources and refresh the cards they track",
 	mcp = { annotations = { openWorldHint = true } },
 	define = function(parser: cli.Parser)
@@ -98,4 +99,6 @@ return table.freeze({
 			options.write(getReport(report, isDryRun))
 		end
 	end,
-})
+}
+
+return table.freeze(command)

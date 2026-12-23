@@ -11,6 +11,7 @@ local pad = require("@root/common/text/pad")
 local readSourceCommands = require("@root/sources/readSourceCommands")
 local requestedRevision = require("@root/cli/arguments/requestedRevision")
 
+type Command = context.Command
 type Context = context.Context
 type Outcome = importTypes.Outcome
 type Report = importTypes.Report
@@ -97,7 +98,7 @@ local function getJson(report: Report, added: number, existing: number, failed: 
 	)
 end
 
-return table.freeze({
+local command: Command = {
 	help = "Add a card for each URL or source:key in one step",
 	mcp = {
 		annotations = { openWorldHint = true },
@@ -154,4 +155,6 @@ return table.freeze({
 			error(`{failed} of {#inputs} refs could not be imported`, 0)
 		end
 	end,
-})
+}
+
+return table.freeze(command)

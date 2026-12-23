@@ -6,9 +6,10 @@ local runTransaction = require("@root/storage/transactions/runTransaction")
 local setSourceCommand = require("@root/sources/setSourceCommand")
 local writeResult = require("@root/cli/output/writeResult")
 
+type Command = context.Command
 type Context = context.Context
 
-return table.freeze({
+local command: Command = {
 	help = "Remove an ingestion source",
 	mcp = { annotations = { destructiveHint = true } },
 	define = function(parser: cli.Parser)
@@ -33,4 +34,6 @@ return table.freeze({
 		setSourceCommand(options.root, options.workspace, id, nil)
 		writeResult(options, json.object({ revision = doc.revision, id = id }), `Removed source {id}`)
 	end,
-})
+}
+
+return table.freeze(command)

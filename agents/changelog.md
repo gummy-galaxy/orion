@@ -15,9 +15,9 @@ A pull request that changes anything under `workspace/`, apart from Markdown fil
 
 If a change spans two surfaces, split it into two entries, one per surface, so each reads on its own.
 
-## Writing the body
+## Writing the summary and body
 
-Write one or two plain sentences for someone using Orion who hasn't seen the code. Describe what they can now do, what no longer goes wrong, or what they need to change, in their terms.
+Put one short sentence (at most 140 characters) in `summary` for someone using Orion who hasn't seen the code, and put any extra details in `body`. Describe what they can now do, what no longer goes wrong, or what they need to change, in their terms.
 
 - Start with the change itself, not with "This PR" or "We".
 - Leave out file names, function names, issue numbers, and internal terms. A command or option name is fine when people type it.

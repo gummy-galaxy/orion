@@ -4,9 +4,10 @@ local json = require("@std/json")
 local context = require("@root/cli/context")
 local getWorkspaces = require("@root/storage/canvases/getWorkspaces")
 
+type Command = context.Command
 type Context = context.Context
 
-return table.freeze({
+local command: Command = {
 	help = "List canvases and mark the active one",
 	mcp = { annotations = { readOnlyHint = true } },
 	define = function(parser: cli.Parser)
@@ -37,4 +38,6 @@ return table.freeze({
 			options.write(table.concat(lines, "\n"))
 		end
 	end,
-})
+}
+
+return table.freeze(command)

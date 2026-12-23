@@ -6,9 +6,10 @@ local context = require("@root/cli/context")
 local restoreWorkspace = require("@root/storage/canvases/restoreWorkspace")
 local writeResult = require("@root/cli/output/writeResult")
 
+type Command = context.Command
 type Context = context.Context
 
-return table.freeze({
+local command: Command = {
 	help = "Restore an archived canvas with its data",
 	mcp = { omit = { { option = "canvas", reason = "names the canvas it restores" } } },
 	define = function(parser: cli.Parser)
@@ -20,4 +21,6 @@ return table.freeze({
 		restoreWorkspace(options.root, name)
 		writeResult(options, json.object({ name = name }), `Restored canvas {name}`)
 	end,
-})
+}
+
+return table.freeze(command)

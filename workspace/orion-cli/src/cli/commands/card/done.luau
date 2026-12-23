@@ -11,9 +11,10 @@ local runBatchEdit = require("@root/cli/edits/runBatchEdit")
 local runTransaction = require("@root/storage/transactions/runTransaction")
 local setFields = require("@root/canvas/items/setFields")
 
+type Command = context.Command
 type Context = context.Context
 
-return table.freeze({
+local command: Command = {
 	help = "Mark one or more items done",
 	mcp = {},
 	define = function(parser: cli.Parser)
@@ -35,4 +36,6 @@ return table.freeze({
 
 		options.write(`Done: {id} · {getLabel(getItem(doc, id))}`)
 	end,
-})
+}
+
+return table.freeze(command)

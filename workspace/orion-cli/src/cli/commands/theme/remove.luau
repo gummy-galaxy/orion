@@ -4,9 +4,10 @@ local json = require("@std/json")
 local context = require("@root/cli/context")
 local removeThemeFile = require("@root/canvas/appearance/removeThemeFile")
 
+type Command = context.Command
 type Context = context.Context
 
-return table.freeze({
+local command: Command = {
 	help = "Delete a theme file from the data folder",
 	mcp = { annotations = { destructiveHint = true } },
 	define = function(parser: cli.Parser)
@@ -22,4 +23,6 @@ return table.freeze({
 			options.write(`Removed theme {name}`)
 		end
 	end,
-})
+}
+
+return table.freeze(command)

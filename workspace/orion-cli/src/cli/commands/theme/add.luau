@@ -5,9 +5,10 @@ local addArgument = require("@root/cli/arguments/addArgument")
 local addThemeFile = require("@root/canvas/appearance/addThemeFile")
 local context = require("@root/cli/context")
 
+type Command = context.Command
 type Context = context.Context
 
-return table.freeze({
+local command: Command = {
 	help = "Copy a theme file into the data folder, where the app lists it",
 	mcp = {},
 	define = function(parser: cli.Parser)
@@ -44,4 +45,6 @@ return table.freeze({
 
 		options.write(table.concat(lines, "\n"))
 	end,
-})
+}
+
+return table.freeze(command)

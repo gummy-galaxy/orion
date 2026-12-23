@@ -7,9 +7,10 @@ local loadDoc = require("@root/storage/canvases/loadDoc")
 local readFocus = require("@root/storage/focus/readFocus")
 local renderFocus = require("@root/canvas/render/focus")
 
+type Command = context.Command
 type Context = context.Context
 
-return table.freeze({
+local command: Command = {
 	help = "Show the group open in the app and what's selected",
 	mcp = { annotations = { readOnlyHint = true } },
 	define = function(parser: cli.Parser)
@@ -25,4 +26,6 @@ return table.freeze({
 			options.write(renderFocus.format(doc, derived, report))
 		end
 	end,
-})
+}
+
+return table.freeze(command)

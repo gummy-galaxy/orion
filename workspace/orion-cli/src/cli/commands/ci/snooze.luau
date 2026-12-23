@@ -8,9 +8,10 @@ local parseUntil = require("@root/common/time/parseUntil")
 local runTransaction = require("@root/storage/transactions/runTransaction")
 local writeResult = require("@root/cli/output/writeResult")
 
+type Command = context.Command
 type Context = context.Context
 
-return table.freeze({
+local command: Command = {
 	help = "Leave a CI job's failures off every card in a repository until it passes, or until a time",
 	mcp = {},
 	define = function(parser: cli.Parser)
@@ -47,4 +48,6 @@ return table.freeze({
 			`Snoozed {name} in {repo} {if untilTime then `until {untilTime}` else "until it passes"}`
 		)
 	end,
-})
+}
+
+return table.freeze(command)

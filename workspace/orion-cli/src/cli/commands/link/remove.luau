@@ -9,9 +9,10 @@ local runTransaction = require("@root/storage/transactions/runTransaction")
 local unlinkItems = require("@root/canvas/links/unlinkItems")
 local writeResult = require("@root/cli/output/writeResult")
 
+type Command = context.Command
 type Context = context.Context
 
-return table.freeze({
+local command: Command = {
 	help = "Remove the link between two items",
 	mcp = {},
 	define = function(parser: cli.Parser)
@@ -33,4 +34,6 @@ return table.freeze({
 			`Removed the link from {from} to {to}`
 		)
 	end,
-})
+}
+
+return table.freeze(command)

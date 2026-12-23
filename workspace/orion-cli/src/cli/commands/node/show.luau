@@ -10,9 +10,10 @@ local loadDoc = require("@root/storage/canvases/loadDoc")
 local render = require("@root/canvas/render")
 local resolveId = require("@root/canvas/query/resolveId")
 
+type Command = context.Command
 type Context = context.Context
 
-return table.freeze({
+local command: Command = {
 	help = "Show one item or group",
 	mcp = { annotations = { readOnlyHint = true } },
 	define = function(parser: cli.Parser)
@@ -30,4 +31,6 @@ return table.freeze({
 			options.write(render.show(doc, derive(doc, options.now()), item))
 		end
 	end,
-})
+}
+
+return table.freeze(command)

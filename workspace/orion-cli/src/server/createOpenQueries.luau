@@ -22,7 +22,7 @@ local EVENT = "orion:query"
 -- fails answers `{ id, error }` instead. The server watches only the active
 -- canvas, so a query naming another one updates when it becomes active.
 local function createOpenQueries(root: string)
-	local bySocket: { [Socket]: { [string]: Subscription } } = {}
+	local bySocket: { [Socket]: { [string]: Subscription? } } = {}
 	local hub = {}
 
 	local function answer(socket: Socket, subscription: Subscription, active: string)

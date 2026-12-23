@@ -7,9 +7,10 @@ local describeTelemetryStatus = require("@root/telemetry/describeTelemetryStatus
 local getTelemetryStatus = require("@root/telemetry/getTelemetryStatus")
 local serializeTelemetryStatus = require("@root/telemetry/serializeTelemetryStatus")
 
+type Command = context.Command
 type Context = context.Context
 
-return table.freeze({
+local command: Command = {
 	help = "Show whether this machine shares anonymous usage data",
 	mcp = { annotations = { readOnlyHint = true } },
 	define = function(_parser: cli.Parser) end,
@@ -23,4 +24,6 @@ return table.freeze({
 				else describeTelemetryStatus(status)
 		)
 	end,
-})
+}
+
+return table.freeze(command)

@@ -6,9 +6,10 @@ local context = require("@root/cli/context")
 local createWorkspace = require("@root/storage/canvases/createWorkspace")
 local writeResult = require("@root/cli/output/writeResult")
 
+type Command = context.Command
 type Context = context.Context
 
-return table.freeze({
+local command: Command = {
 	help = "Create a canvas with its own data folder",
 	mcp = { omit = { { option = "canvas", reason = "names the canvas it creates" } } },
 	define = function(parser: cli.Parser)
@@ -29,4 +30,6 @@ return table.freeze({
 			`Created canvas {created.name}`
 		)
 	end,
-})
+}
+
+return table.freeze(command)

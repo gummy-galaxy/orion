@@ -9,6 +9,7 @@ local parseOperations = require("@root/cli/commands/apply/parseOperations")
 local requestedRevision = require("@root/cli/arguments/requestedRevision")
 local runEdit = require("@root/cli/edits/runEdit")
 
+type Command = context.Command
 type Context = context.Context
 
 -- The plan comes from a file, from stdin with -, or inline with --plan, which
@@ -51,7 +52,7 @@ local function getText(
 	return table.concat(lines, "\n")
 end
 
-return table.freeze({
+local command: Command = {
 	help = "Apply a plan of cards, notes, groups, and links in one step",
 	mcp = {
 		description = "Apply a plan of cards, notes, groups, and links in one call. "
@@ -125,4 +126,6 @@ return table.freeze({
 			options.write(getText(#operations, dryRun, baseRevision, doc.revision, handles))
 		end
 	end,
-})
+}
+
+return table.freeze(command)

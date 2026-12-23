@@ -2,13 +2,9 @@
 	Installs what working on Orion needs.
 
 	lute run install
-		Installs the CLI's Luau packages and copies each one from ~/.loom/store
-		into workspace/orion-cli/packages, where `@pkg` points. `lute compile`
-		bundles a package only when it shares a folder with the CLI's source
-		above the home directory, so a checkout outside home, or on another
-		drive like a Windows runner's, builds a binary that fails on its first
-		require. A copy beside the source bundles from anywhere, once each
-		copy's own aliases into ~/.loom/store point at its sibling copies.
+		Installs the CLI's Luau packages and vendors them into
+		workspace/orion-cli/.lpm, where `@lpm` points, so `lute compile` can
+		bundle them from a checkout anywhere.
 
 	lute run install sqlite
 		Installs a pinned `sqlite3` command on a Linux or Windows x86_64 CI
@@ -30,10 +26,6 @@ local runScript = require("@workspace/orion-cli/src/common/process/runScript")
 
 local isWindows = system.win32
 
-local STORE_PATH = path.join(process.homedir(), ".loom", "store")
-local PACKAGES_PATH = path.join(project.CLI_PATH, "packages")
-local CONFIG_FILES = { [".luaurc"] = true, [".config.luau"] = true }
-
 -- Each platform's SQLite tools archive, with the SHA-256 it was published with.
 local SQLITE_ARCHIVE = if isWindows
 	then {
@@ -47,39 +39,8 @@ local SQLITE_ARCHIVE = if isWindows
 		program = "sqlite3",
 	}
 
--- Copies a package in Lute rather than with `cp`, which Windows lacks. A
--- config file's aliases into the store are rewritten to the packages folder,
--- relative to that file, so they resolve inside the bundle.
-local function copyPackage(source: path.Path, destination: path.Path, depth: number)
-	fs.createDirectory(destination, { makeParents = true })
-
-	for _, entry in fs.listDirectory(source) do
-		local from, to = path.join(source, entry.name), path.join(destination, entry.name)
-
-		if entry.type == "dir" then
-			copyPackage(from, to, depth + 1)
-		elseif entry.type == "file" and CONFIG_FILES[entry.name] then
-			local packagesFromHere = string.rep("../", depth) .. ".."
-			local config = fs.readFileToString(from):gsub("~/%.loom/store", packagesFromHere)
-			fs.writeStringToFile(to, config)
-		elseif entry.type == "file" then
-			fs.copy(from, to)
-		end
-	end
-end
-
 local function installPackages()
-	run("lute", { "pkg", "install" }, { cwd = project.CLI_PATH })
-
-	local lock = require("@workspace/orion-cli/loom.lock") :: any
-
-	if fs.exists(PACKAGES_PATH) then
-		fs.removeDirectory(PACKAGES_PATH, { recursive = true })
-	end
-
-	for packageId in lock.packages :: { [string]: unknown } do
-		copyPackage(path.join(STORE_PATH, packageId), path.join(PACKAGES_PATH, packageId), 0)
-	end
+	run("lute", { "pkg", "install", "--vendor" }, { cwd = project.CLI_PATH })
 end
 
 local function toHex(digest: buffer): string

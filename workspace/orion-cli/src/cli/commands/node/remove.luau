@@ -8,9 +8,10 @@ local resolveId = require("@root/canvas/query/resolveId")
 local runBatchEdit = require("@root/cli/edits/runBatchEdit")
 local runTransaction = require("@root/storage/transactions/runTransaction")
 
+type Command = context.Command
 type Context = context.Context
 
-return table.freeze({
+local command: Command = {
 	help = "Remove items. Removing a note reconnects the links that ran through it",
 	mcp = { annotations = { destructiveHint = true } },
 	define = function(parser: cli.Parser)
@@ -36,4 +37,6 @@ return table.freeze({
 
 		options.write(`Removed {id}`)
 	end,
-})
+}
+
+return table.freeze(command)

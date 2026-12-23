@@ -4,6 +4,7 @@ local json = require("@std/json")
 local context = require("@root/cli/context")
 local getBackups = require("@root/storage/backups/getBackups")
 
+type Command = context.Command
 type Context = context.Context
 
 -- Backup file names carry a compact UTC time such as 20261017T164600Z; output
@@ -13,7 +14,7 @@ local function formatTime(compact: string): string
 	return `{year}-{month}-{day}T{hour}:{minute}:{second}Z`
 end
 
-return table.freeze({
+local command: Command = {
 	help = "List saved Orion data revisions",
 	mcp = { annotations = { readOnlyHint = true } },
 	define = function(parser: cli.Parser)
@@ -44,4 +45,6 @@ return table.freeze({
 			options.write(if #lines > 0 then table.concat(lines, "\n") else "No backups.")
 		end
 	end,
-})
+}
+
+return table.freeze(command)

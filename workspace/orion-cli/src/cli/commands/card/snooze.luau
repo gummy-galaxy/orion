@@ -6,9 +6,10 @@ local context = require("@root/cli/context")
 local parseUntil = require("@root/common/time/parseUntil")
 local requestedRevision = require("@root/cli/arguments/requestedRevision")
 
+type Command = context.Command
 type Context = context.Context
 
-return table.freeze({
+local command: Command = {
 	help = "Hide items from attention and orion next until a time",
 	mcp = {},
 	define = function(parser: cli.Parser)
@@ -45,4 +46,6 @@ return table.freeze({
 			write = options.write,
 		})
 	end,
-})
+}
+
+return table.freeze(command)

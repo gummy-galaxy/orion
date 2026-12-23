@@ -6,9 +6,10 @@ local context = require("@root/cli/context")
 local useWorkspace = require("@root/storage/canvases/useWorkspace")
 local writeResult = require("@root/cli/output/writeResult")
 
+type Command = context.Command
 type Context = context.Context
 
-return table.freeze({
+local command: Command = {
 	help = "Make a canvas the active one",
 	mcp = { omit = { { option = "canvas", reason = "names the canvas it selects" } } },
 	define = function(parser: cli.Parser)
@@ -20,4 +21,6 @@ return table.freeze({
 		useWorkspace(options.root, name)
 		writeResult(options, json.object({ name = name }), `Using canvas {name}`)
 	end,
-})
+}
+
+return table.freeze(command)
