@@ -15,17 +15,22 @@ local process = require("@std/process")
 local system = require("@std/system")
 local time = require("@std/time")
 
-local decodeDocObject = require("@workspace/orion-cli/src/storage/files/decodeDocObject")
-local derive = require("@workspace/orion-cli/src/canvas/derive")
-local isWork = require("@workspace/orion-cli/src/canvas/items/isWork")
-local joinCanvasFiles = require("@workspace/orion-cli/src/storage/files/joinCanvasFiles")
-local openCanvasIndex = require("@workspace/orion-cli/src/storage/index/openCanvasIndex")
-local readCanvasFolder = require("@workspace/orion-cli/src/storage/files/readCanvasFolder")
-local readCanvasIndex = require("@workspace/orion-cli/src/storage/index/readCanvasIndex")
-local runScript = require("@workspace/orion-cli/src/common/process/runScript")
-local sortTasks = require("@workspace/orion-cli/src/cli/output/sortTasks")
-local testing = require("@workspace/orion-cli/src/testing")
-local writeDoc = require("@workspace/orion-cli/src/storage/canvases/writeDoc")
+local orionCanvas = require("@workspace/orion-canvas/src")
+local orionCli = require("@workspace/orion-cli/src")
+local orionCommon = require("@workspace/orion-common/src")
+local orionStorage = require("@workspace/orion-storage/src")
+local testing = require("@workspace/orion-testing/src")
+
+local decodeDocObject = orionStorage.decodeDocObject
+local derive = orionCanvas.derive
+local isWork = orionCanvas.isWork
+local joinCanvasFiles = orionStorage.joinCanvasFiles
+local openCanvasIndex = orionStorage.openCanvasIndex
+local readCanvasFolder = orionStorage.readCanvasFolder
+local readCanvasIndex = orionStorage.readCanvasIndex
+local runScript = orionCommon.runScript
+local sortTasks = orionCli.sortTasks
+local writeDoc = orionStorage.writeDoc
 
 local GROUP_SIZE = 25
 local NOW = "2026-10-18T00:00:00Z"

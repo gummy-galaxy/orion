@@ -1,8 +1,10 @@
 local json = require("@std/json")
 
-local getStringField = require("@workspace/orion-cli/src/common/getStringField")
 local joinRepositoryPath = require("@repository/.lute/lib/storybook/joinRepositoryPath")
+local orionCommon = require("@workspace/orion-common/src")
 local types = require("@repository/.lute/lib/storybook/types")
+
+local getStringField = orionCommon.getStringField
 
 type ReadFile = types.ReadFile
 type Story = types.Story

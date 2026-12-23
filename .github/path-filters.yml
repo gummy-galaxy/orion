@@ -13,10 +13,20 @@ shared: &shared
 
 cli:
   - *shared
+  - "workspace/orion-canvas/**/!(*.md)"
   - "workspace/orion-cli/**/!(*.md)"
+  - "workspace/orion-common/**/!(*.md)"
+  - "workspace/orion-server/**/!(*.md)"
+  - "workspace/orion-sources/**/!(*.md)"
+  - "workspace/orion-storage/**/!(*.md)"
+  - "workspace/orion-telemetry/**/!(*.md)"
+  - "workspace/orion-testing/**/!(*.md)"
   - .lute/**
   - .config.luau
+  - pkg.luau
+  - pkg.lock.luau
   - project.luau
+  - stylua.toml
   - workspace/orion-app/src/geometry.ts
   - docs/reference/**
   - docs/package-lock.json
@@ -27,7 +37,7 @@ app:
   - "workspace/orion-app/**/!(*.md)"
   - docs/guide/tokens.md
   - examples/themes/**
-  - workspace/orion-cli/src/canvas/appearance/tokenContract.luau
+  - workspace/orion-canvas/src/appearance/tokenContract.luau
   - .lute/report/init.luau
   - .lute/report/coverage.luau
 
@@ -40,9 +50,17 @@ desktop:
   - *shared
   - "workspace/orion-desktop/**/!(*.md)"
   - "workspace/orion-app/**/!(*.md|*.test.ts|*.test.tsx|*.stories.tsx|*.bench.ts)"
+  - "workspace/orion-canvas/**/!(*.md|*.spec.luau)"
   - "workspace/orion-cli/**/!(*.md|*.spec.luau)"
+  - "workspace/orion-common/**/!(*.md|*.spec.luau)"
+  - "workspace/orion-server/**/!(*.md|*.spec.luau)"
+  - "workspace/orion-sources/**/!(*.md|*.spec.luau)"
+  - "workspace/orion-storage/**/!(*.md|*.spec.luau)"
+  - "workspace/orion-telemetry/**/!(*.md|*.spec.luau)"
   - .lute/**
   - .config.luau
+  - pkg.luau
+  - pkg.lock.luau
   - project.luau
 
 changelog:

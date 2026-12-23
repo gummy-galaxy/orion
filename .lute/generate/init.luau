@@ -13,21 +13,24 @@
 		`npm ci` in docs/ first.
 
 	lute run generate geometry [--check]
-		Writes workspace/orion-app/src/geometry.ts from the CLI's geometry
-		constants. Run it after changing workspace/orion-cli/src/geometry.luau.
+		Writes workspace/orion-app/src/geometry.ts from Orion's geometry
+		constants. Run it after changing
+		workspace/orion-common/src/geometry.luau.
 
 	lute run generate telemetry [--check]
 		Writes docs/public/reference/telemetry.json, the telemetry event
 		catalog the backend checks events against. Run it after changing
-		workspace/orion-cli/src/telemetry/events.luau, and copy the result over
-		the backend's catalog.json.
+		workspace/orion-telemetry/src/events.luau, and copy the result over the
+		backend's catalog.json.
 ]]
 local process = require("@std/process")
 
 local generateDocs = require("@self/docs")
 local generateGeometry = require("@self/geometry")
 local generateTelemetry = require("@self/telemetry")
-local runScript = require("@workspace/orion-cli/src/common/process/runScript")
+local orionCommon = require("@workspace/orion-common/src")
+
+local runScript = orionCommon.runScript
 
 local GENERATORS: { [string]: (checkOnly: boolean) -> boolean } = {
 	docs = generateDocs,

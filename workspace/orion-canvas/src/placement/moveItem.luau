@@ -1,0 +1,40 @@
+local findPlacement = require("@root/placement/findPlacement")
+local getAncestors = require("@root/groups/getAncestors")
+local getGroup = require("@root/groups/getGroup")
+local getItem = require("@root/items/getItem")
+local markForRefit = require("@root/placement/markForRefit")
+local orionCommon = require("@workspace/orion-common/src")
+local pruneEmptied = require("@root/groups/pruneEmptied")
+
+type Doc = orionCommon.Doc
+
+-- Moves an item or group into another group, or to the top level when `groupId`
+-- is nil.
+local function moveItem(doc: Doc, id: string, groupId: string?)
+	local item = getItem(doc, id)
+
+	if groupId then
+		getGroup(doc, groupId)
+		assert(groupId ~= id and not table.find(getAncestors(doc, groupId), id), "a group can't move inside itself")
+	end
+
+	if item.parentId == groupId then
+		return
+	end
+
+	local previousParent = item.parentId
+
+	-- Node order doesn't matter here; the app sorts parents ahead of children
+	-- on load. Its links are already known, so it lands beside the cards it
+	-- links to in the new group.
+	item.parentId = groupId
+	item.position = findPlacement(doc, item)
+
+	if groupId then
+		markForRefit(getGroup(doc, groupId))
+	end
+
+	pruneEmptied(doc, previousParent)
+end
+
+return moveItem

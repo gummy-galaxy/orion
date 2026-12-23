@@ -1,0 +1,100 @@
+local json = require("@std/json")
+local net = require("@lute/net/server")
+local process = require("@std/process")
+
+local orionCommon = require("@workspace/orion-common/src")
+local orionTelemetry = require("@workspace/orion-telemetry/src")
+local shared = require("@root/routes/shared")
+
+local chooseTelemetry = orionTelemetry.chooseTelemetry
+local formatTimestamp = orionCommon.formatTimestamp
+local getTelemetryStatus = orionTelemetry.getTelemetryStatus
+local parseTelemetryEvent = orionTelemetry.parseTelemetryEvent
+local queueTelemetryEvents = orionTelemetry.queueTelemetryEvents
+local serializeTelemetryStatus = orionTelemetry.serializeTelemetryStatus
+local telemetryConstants = orionTelemetry.constants
+
+type Build = orionCommon.Build
+type QueuedEvent = orionTelemetry.QueuedEvent
+type Response = shared.Response
+
+local telemetry = {}
+
+-- `GET` returns the status, which the app reads on launch to decide whether to
+-- ask. `POST {"enabled": true|false}` records the person's answer from the
+-- app's dialog or Settings. The environment is the server's, which the app
+-- launched.
+function telemetry.handle(
+	request: net.ReceivedRequest,
+	root: string,
+	environment: { [string]: string }?,
+	build: Build?
+): Response
+	local resolvedEnvironment = environment or process.env
+
+	if request.method == "GET" then
+		return shared.reply(200, serializeTelemetryStatus(getTelemetryStatus(root, resolvedEnvironment)))
+	end
+
+	if request.method ~= "POST" then
+		return shared.reply(405, json.object({ error = "method not allowed" }))
+	end
+
+	local didSucceed, response = pcall(function(): Response
+		local enabled = shared.parseBody(request).enabled
+		assert(type(enabled) == "boolean", "enabled must be true or false")
+
+		chooseTelemetry(root, enabled, "app", resolvedEnvironment, build)
+
+		return shared.reply(200, serializeTelemetryStatus(getTelemetryStatus(root, resolvedEnvironment)))
+	end)
+
+	return if didSucceed then response :: Response else shared.reply(400, json.object({ error = tostring(response) }))
+end
+
+-- `POST {"events": [...]}` queues the app's events for this server to send to
+-- the telemetry backend later. Each event must have a valid name, session id,
+-- timestamp, and flat properties, but this route doesn't check which events
+-- exist. The backend does that against the published event list. When the
+-- machine isn't sharing usage data, the events are dropped and the reply says
+-- none were queued, so the app can post without checking first.
+function telemetry.handleEvents(
+	request: net.ReceivedRequest,
+	root: string,
+	environment: { [string]: string }?,
+	build: Build?
+): Response
+	if request.method ~= "POST" then
+		return shared.reply(405, json.object({ error = "method not allowed" }))
+	end
+
+	if #request.body > telemetryConstants.MAX_APP_BODY_BYTES then
+		return shared.reply(413, json.object({ error = "a batch is at most 64 KiB" }))
+	end
+
+	local didSucceed, response = pcall(function(): Response
+		local rawEvents = assert(json.asArray(shared.parseBody(request).events), "events must be an array")
+
+		if #rawEvents > telemetryConstants.MAX_APP_EVENTS then
+			return shared.reply(
+				413,
+				json.object({ error = `a batch holds at most {telemetryConstants.MAX_APP_EVENTS} events` })
+			)
+		end
+
+		local now = formatTimestamp()
+		local events: { QueuedEvent } = {}
+
+		for _, rawEvent in rawEvents do
+			table.insert(events, parseTelemetryEvent(rawEvent, now))
+		end
+
+		local queued = queueTelemetryEvents(root, events, environment or process.env, build)
+
+		return shared.reply(202, json.object({ queued = queued }))
+	end)
+
+	return if didSucceed then response :: Response else shared.reply(400, json.object({ error = tostring(response) }))
+end
+
+return table.freeze(telemetry)

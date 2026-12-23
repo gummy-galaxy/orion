@@ -19,14 +19,13 @@ local syntax = require("@std/syntax")
 local name = "require_groups"
 
 -- The aliases for Orion's own code, from the `.config.luau` files at the
--- repository root and in `workspace/orion-cli`, plus Luau's `@self` for a
--- folder's own modules. Every other alias is a package, including `@lpm`
--- and `@batteries`, which point at packages Loom vendors under
--- `workspace/orion-cli/.lpm`. A path with no alias, like `./types`, is
+-- repository root and in each workspace package, plus Luau's `@self` for a
+-- folder's own modules. Every other alias is a package, including `@lpm` and
+-- `@batteries`, which point at packages `lute pkg install --vendor` puts under
+-- `.lpm` at the repository root. A path with no alias, like `./types`, is
 -- Orion's own too. The list is copied here because Luau won't load a
 -- `.config.luau` file through `require`, so update it when an alias changes.
 local OWN_ALIASES = {
-	repo = true,
 	repository = true,
 	root = true,
 	self = true,

@@ -18,11 +18,13 @@ local path = require("@std/path")
 local process = require("@std/process")
 local system = require("@std/system")
 
+local orionCommon = require("@workspace/orion-common/src")
 local project = require("@repository/project")
-local run = require("@workspace/orion-cli/src/common/process/run")
-local runScript = require("@workspace/orion-cli/src/common/process/runScript")
 
-local BUILD_INFO_PATH = path.join(project.CLI_PATH, "src", "buildInfo.luau")
+local run = orionCommon.run
+local runScript = orionCommon.runScript
+
+local BUILD_INFO_PATH = path.join(project.COMMON_PATH, "src", "buildInfo.luau")
 -- The commit buildInfo.luau is checked in with. Builds stamp their own commit
 -- and then put this back.
 local CHECKED_IN_COMMIT = "dev"
@@ -83,12 +85,12 @@ local function build()
 
 		run("lute", {
 			"compile",
-			"cli.luau",
+			"workspace/orion-cli/cli.luau",
 			"--output",
 			outputPath,
 			"--bundle-stats",
 			"--show-require-graph",
-		}, { cwd = project.CLI_PATH })
+		})
 	end)
 
 	fs.writeStringToFile(BUILD_INFO_PATH, checkedIn)

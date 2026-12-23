@@ -18,20 +18,20 @@ lute run install
 lute run build
 ```
 
-That writes `workspace/orion-cli/build/orion`. `lute run install` installs the CLI's Luau packages and vendors them into `workspace/orion-cli/.lpm`, so the build can bundle them from a checkout anywhere. Run it again after changing `pkg.luau`.
+That writes `workspace/orion-cli/build/orion`. `lute run install` installs the workspace's Luau packages and vendors them into `.lpm/` at the repository root, so the build can bundle them from a checkout anywhere. Run it again after changing `pkg.luau`.
 
 Before committing CLI changes, run these:
 
 ```sh
 lute run analyze
-lute test workspace/orion-cli .lute
+lute run test
 ```
 
 `lute run analyze` also checks the files `lute run generate` writes. It formats the docs reference with the docs site's Prettier, so run `npm ci` in `docs/` once first.
 
-To see how well a module's spec pins down its behavior, run `lute run mutate workspace/orion-cli/src/<module>.luau`. It makes one small change at a time, runs the module's sibling spec against each, and lists the changes the spec didn't catch. Pass `--spec <path>` when the tests live elsewhere. Some survivors make no real difference, so read each one before writing a test for it.
+To see how well a module's spec pins down its behavior, run `lute run mutate workspace/orion-storage/src/<module>.luau`. It makes one small change at a time, runs the module's sibling spec against each, and lists the changes the spec didn't catch. Pass `--spec <path>` when the tests live elsewhere. Some survivors make no real difference, so read each one before writing a test for it.
 
-[`workspace/orion-cli/README.md`](workspace/orion-cli/README.md) maps the code.
+[`workspace/README.md`](workspace/README.md) maps the Luau workspace packages.
 
 ## App
 

@@ -2,7 +2,7 @@ local syntax = require("@std/syntax")
 local test = require("@std/test")
 
 local requireGroups = require("@repository/.lute/lints/requireGroups")
-local testing = require("@workspace/orion-cli/src/testing")
+local testing = require("@workspace/orion-testing/src")
 
 -- The fixes `lute lint --auto-fix` would make, in order.
 local function getFixes(source: string): { string }

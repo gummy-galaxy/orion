@@ -108,7 +108,7 @@ jobs:
         run: lute run install sqlite
 
       - name: Test
-        run: lute test workspace/orion-cli .lute
+        run: lute run test
 
       - name: Build
         run: lute run build

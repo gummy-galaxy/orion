@@ -20,7 +20,7 @@ return {
 				file = "workspace/orion-app/package.json",
 				pattern = "[\"']version[\"']%s*:%s*[\"']([^\"']+)[\"']",
 			},
-			{ file = "workspace/orion-cli/pkg.luau", pattern = "version%s*=%s*[\"']([^\"']+)[\"']" },
+			{ file = "pkg.luau", pattern = "version%s*=%s*[\"']([^\"']+)[\"']" },
 			{ file = "workspace/orion-desktop/Cargo.toml", pattern = "version%s*=%s*[\"']([^\"']+)[\"']" },
 			{
 				file = "workspace/orion-desktop/package.json",

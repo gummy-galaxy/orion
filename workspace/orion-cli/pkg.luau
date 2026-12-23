@@ -1,20 +1,17 @@
+local root = require("../../pkg")
+
 return {
 	package = {
-		name = "orion",
-		version = "0.1.0",
+		name = "orion-cli",
+		version = root.package.metadata.version,
+		files = root.package.metadata.memberFiles,
 		dependencies = {
-			["batteries"] = {
-				rev = "v1.0.1-nightly.20261219",
-				sourceKind = "github",
-				source = "https://github.com/luau-lang/lute",
-				target = "batteries",
-			},
-			["Archivist"] = {
-				rev = "v0.3.1",
-				sourceKind = "github",
-				source = "https://github.com/flipbook-labs/archivist",
-			},
+			["orion-canvas"] = { sourceKind = "path", source = "../orion-canvas" },
+			["orion-common"] = { sourceKind = "path", source = "../orion-common" },
+			["orion-server"] = { sourceKind = "path", source = "../orion-server" },
+			["orion-sources"] = { sourceKind = "path", source = "../orion-sources" },
+			["orion-storage"] = { sourceKind = "path", source = "../orion-storage" },
+			["orion-telemetry"] = { sourceKind = "path", source = "../orion-telemetry" },
 		},
-		dev_dependencies = {},
 	},
 }

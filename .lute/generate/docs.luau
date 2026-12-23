@@ -12,21 +12,23 @@ local json = require("@std/json")
 local path = require("@std/path")
 local process = require("@std/process")
 
-local buildTools = require("@workspace/orion-cli/src/cli/mcp/catalog/buildTools")
-local cliModule = require("@workspace/orion-cli/src/cli")
-local describeCommands = require("@workspace/orion-cli/src/cli/describeCommands")
-local getArgumentLabel = require("@workspace/orion-cli/src/cli/arguments/getArgumentLabel")
-local mcpTypes = require("@workspace/orion-cli/src/cli/mcp/types")
-local querySyntax = require("@workspace/orion-cli/src/canvas/query/querySyntax")
-local refForms = require("@workspace/orion-cli/src/sources/refForms")
-local selectors = require("@workspace/orion-cli/src/canvas/query/selectors")
-local telemetryEvents = require("@workspace/orion-cli/src/telemetry/events")
+local orionCanvas = require("@workspace/orion-canvas/src")
+local orionCli = require("@workspace/orion-cli/src")
+local orionTelemetry = require("@workspace/orion-telemetry/src")
 
-type CommandDescription = describeCommands.CommandDescription
-type Argument = describeCommands.Argument
-type Field = mcpTypes.Field
-type Tool = mcpTypes.Tool
-type TelemetryEvent = telemetryEvents.Event
+local buildTools = orionCli.buildTools
+local cliModule = orionCli
+local getArgumentLabel = orionCli.getArgumentLabel
+local querySyntax = orionCanvas.querySyntax
+local refForms = orionCanvas.refForms
+local selectors = orionCanvas.selectors
+local telemetryEvents = orionTelemetry.events
+
+type CommandDescription = orionCli.CommandDescription
+type Argument = orionCli.Argument
+type Field = orionCli.McpField
+type Tool = orionCli.McpTool
+type TelemetryEvent = orionTelemetry.Event
 
 type Page = {
 	file: path.Path,

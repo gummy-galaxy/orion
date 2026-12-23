@@ -15,8 +15,11 @@ local fs = require("@std/fs")
 local path = require("@std/path")
 local process = require("@std/process")
 
-local command = require("@workspace/orion-cli/src/common/process/command")
-local upsertCommentAsync = require("@workspace/orion-cli/src/sources/github/api/upsertCommentAsync")
+local orionCommon = require("@workspace/orion-common/src")
+local orionSources = require("@workspace/orion-sources/src")
+
+local command = orionCommon.command
+local upsertCommentAsync = orionSources.upsertCommentAsync
 
 local MARKER = "<!-- orion-perf -->"
 
