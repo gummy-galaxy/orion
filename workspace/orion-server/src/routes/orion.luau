@@ -1,12 +1,12 @@
 local json = require("@std/json")
 local net = require("@lute/net/server")
 
-local OrionCanvas = require("@workspace/orion-canvas/src")
 local OrionStorage = require("@workspace/orion-storage/src")
+local deriveTimed = require("@root/deriveTimed")
 local serializeDerived = require("@root/serializeDerived")
+local serverTypes = require("@root/types")
 local shared = require("@root/routes/shared")
 
-local derive = OrionCanvas.derive
 local encodeDocObject = OrionStorage.encodeDocObject
 local getDocPath = OrionStorage.getDocPath
 local getWorkspaceDir = OrionStorage.getWorkspaceDir
@@ -16,7 +16,12 @@ type Response = shared.Response
 
 local orion = {}
 
-function orion.handle(request: net.ReceivedRequest, root: string, active: string): Response
+function orion.handle(
+	request: net.ReceivedRequest,
+	root: string,
+	active: string,
+	timings: serverTypes.Timings?
+): Response
 	local didSucceed, response = pcall(function(): Response
 		if request.method == "GET" then
 			local requested = request.headers["x-orion-canvas"] or active
@@ -29,7 +34,7 @@ function orion.handle(request: net.ReceivedRequest, root: string, active: string
 				return shared.reply(404, json.object({ path = getDocPath(requestedDir), canvas = requested }))
 			end
 			local body = encodeDocObject(doc)
-			body.derived = serializeDerived(derive(doc))
+			body.derived = serializeDerived(deriveTimed(doc, timings))
 			return shared.reply(200, body)
 		end
 		return shared.reply(405, json.object({ error = "method not allowed" }))

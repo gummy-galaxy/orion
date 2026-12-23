@@ -15,6 +15,7 @@ local operations = require("@root/routes/operations")
 local orion = require("@root/routes/orion")
 local query = require("@root/routes/query")
 local reveal = require("@root/routes/reveal")
+local serverTypes = require("@root/types")
 local sessions = require("@root/routes/sessions")
 local settings = require("@root/routes/settings")
 local shared = require("@root/routes/shared")
@@ -37,7 +38,8 @@ local function createRouter(
 	syncLoop: SyncLoop,
 	onSwitch: (string) -> (),
 	staticDir: string?,
-	hub: RevealHub?
+	hub: RevealHub?,
+	timings: serverTypes.Timings?
 )
 	local active = initialWorkspace
 	local router = {}
@@ -62,7 +64,7 @@ local function createRouter(
 			return imageRoutes.handle(request, root)
 		end
 		if route == "/api/orion" then
-			return orion.handle(request, root, active)
+			return orion.handle(request, root, active, timings)
 		end
 		if route == "/api/orion/style" then
 			return canvasStyle.handle(request, root, active)
@@ -71,7 +73,7 @@ local function createRouter(
 			return checkSnoozes.handle(request, root, active)
 		end
 		if route == "/api/operations" then
-			return operations.handle(request, root, active)
+			return operations.handle(request, root, active, timings)
 		end
 		if route == "/api/query" then
 			return query.handle(request, root, active)

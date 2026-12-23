@@ -3,22 +3,22 @@ local net = require("@lute/net/server")
 local process = require("@std/process")
 local task = require("@std/task")
 
-local OrionCanvas = require("@workspace/orion-canvas/src")
 local OrionCommon = require("@workspace/orion-common/src")
 local OrionStorage = require("@workspace/orion-storage/src")
 local createEventHub = require("@root/createEventHub")
 local createOpenQueries = require("@root/createOpenQueries")
+local createPerformanceSummaries = require("@root/createPerformanceSummaries")
 local createRouter = require("@root/routes/createRouter")
 local createSessionLoop = require("@root/createSessionLoop")
 local createSyncLoop = require("@root/createSyncLoop")
 local createTelemetrySender = require("@root/createTelemetrySender")
 local createWatcher = require("@root/createWatcher")
+local deriveTimed = require("@root/deriveTimed")
 local isTrustedRequest = require("@root/isTrustedRequest")
 local serializeDerived = require("@root/serializeDerived")
 local serverConstants = require("@root/constants")
 
 local clearFocus = OrionStorage.clearFocus
-local derive = OrionCanvas.derive
 local ensureDirectory = OrionCommon.ensureDirectory
 local getVersion = OrionCommon.getVersion
 local getWorkspaceDir = OrionStorage.getWorkspaceDir
@@ -53,6 +53,7 @@ function server.start(root: string, workspace: string, host: string, port: numbe
 
 	local watcher
 	local openQueries = createOpenQueries(root)
+	local performanceSummaries = createPerformanceSummaries(root, { environment = process.env })
 	local router = createRouter(root, workspace, syncLoop, function(name: string)
 		assert(watcher).switchTo(name)
 		syncLoop.switchTo(name)
@@ -65,13 +66,14 @@ function server.start(root: string, workspace: string, host: string, port: numbe
 		task.spawn(function()
 			syncLoop.runAsync(true)
 		end)
-	end, staticDir, eventHub)
+	end, staticDir, eventHub, performanceSummaries)
 	watcher = createWatcher(
 		root,
 		router.getActive,
 		router.switchTo,
 		function(revision: number, doc: OrionCommon.Doc, isReindexed)
-			local event = json.object({ revision = revision, derived = serializeDerived(derive(doc)) })
+			local event =
+				json.object({ revision = revision, derived = serializeDerived(deriveTimed(doc, performanceSummaries)) })
 
 			-- Files changed outside Orion without a new revision, so the app
 			-- reloads despite seeing its own revision.
@@ -141,6 +143,7 @@ function server.start(root: string, workspace: string, host: string, port: numbe
 	watcher.start()
 	sessionLoop.start()
 	telemetrySender.start()
+	performanceSummaries.start()
 	task.delay(5, function()
 		while true do
 			syncLoop.tickAsync()
@@ -155,6 +158,7 @@ function server.start(root: string, workspace: string, host: string, port: numbe
 			assert(watcher).close()
 			sessionLoop.close()
 			telemetrySender.close()
+			performanceSummaries.close()
 			running.close()
 			removeRuntime(root, runtime)
 			clearAllFocus()

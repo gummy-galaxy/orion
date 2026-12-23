@@ -15,6 +15,7 @@ local queueTelemetryEvents = require("@root/queueTelemetryEvents")
 local sendTelemetryBatchAsync = require("@root/sendTelemetryBatchAsync")
 local serializeTelemetryStatus = require("@root/serializeTelemetryStatus")
 local splitTelemetryBatches = require("@root/splitTelemetryBatches")
+local summarizeDurations = require("@root/summarizeDurations")
 local telemetryTypes = require("@root/types")
 local writeTelemetryConsent = require("@root/writeTelemetryConsent")
 
@@ -49,5 +50,6 @@ return table.freeze({
 	sendTelemetryBatchAsync = sendTelemetryBatchAsync,
 	serializeTelemetryStatus = serializeTelemetryStatus,
 	splitTelemetryBatches = splitTelemetryBatches,
+	summarizeDurations = summarizeDurations,
 	writeTelemetryConsent = writeTelemetryConsent,
 })
