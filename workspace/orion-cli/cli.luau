@@ -1,3 +1,3 @@
-local cli = require("@root/cli")
+local cli = require("@root")
 
 cli.run({ ... })

@@ -13,8 +13,8 @@ local path = require("@std/path")
 local process = require("@std/process")
 
 local orionProject = require("@repository/project")
-local pkgConfig = require("@workspace/orion-cli/pkg")
-local pkgLock = require("@workspace/orion-cli/pkg.lock") :: any
+local pkgConfig = require("@repository/pkg")
+local pkgLock = require("@repository/pkg.lock") :: any
 
 type Project = {
 	name: string,
@@ -25,8 +25,9 @@ type Project = {
 }
 
 type Dependency = {
-	rev: string,
+	rev: string?,
 	source: string,
+	sourceKind: string,
 	target: string?,
 }
 
@@ -37,7 +38,7 @@ type Section = {
 
 local dist = path.join(orionProject.APP_PATH, "dist")
 local shell = orionProject.DESKTOP_PATH
-local packages = path.join(orionProject.CLI_PATH, ".lpm")
+local packages = path.join(orionProject.REPO_PATH, ".lpm")
 local loomStore = path.join(process.homedir(), ".loom", "store")
 
 local LICENSE_FILE_PREFIXES = { "license", "licence", "copying", "unlicense" }
@@ -194,6 +195,10 @@ local function luauPackages(): { Project }
 	local projects = {}
 	local dependencies = pkgConfig.package.dependencies :: { [string]: Dependency }
 	for name, dependency in dependencies do
+		if dependency.sourceKind == "path" or not dependency.rev then
+			continue
+		end
+
 		local packageId = `{name}@{dependency.rev}`
 		local directory = path.join(packages, packageId)
 		assert(fs.exists(directory), `{directory} is missing; run lute run install`)

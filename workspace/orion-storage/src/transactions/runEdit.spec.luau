@@ -1,0 +1,26 @@
+local test = require("@std/test")
+
+local OrionTesting = require("@workspace/orion-testing/src")
+local loadDoc = require("@root/canvases/loadDoc")
+local runEdit = require("@root/transactions/runEdit")
+local writeDoc = require("@root/canvases/writeDoc")
+
+test.case("shared edit runner previews and checks the locked revision", function(assert)
+	local dir = OrionTesting.directory("run-edit")
+	writeDoc(dir, OrionTesting.createDoc({ OrionTesting.task("one", "One", "todo") }))
+	local preview, base = runEdit(dir, true, 0, function(doc)
+		doc.nodes[1].data.status = "done"
+	end)
+	assert.eq(base, 0)
+	assert.eq(preview.nodes[1].data.status, "done")
+	assert.eq(loadDoc(dir).nodes[1].data.status, "todo")
+	local changed, previous = runEdit(dir, false, 0, function(doc)
+		doc.nodes[1].data.status = "done"
+	end)
+	assert.eq(previous, 0)
+	assert.eq(changed.revision, 1)
+	assert.throwsWith("revision changed: expected 0, current 1", function()
+		runEdit(dir, false, 0, function() end)
+	end)
+	assert.eq(loadDoc(dir).revision, 1)
+end)

@@ -2,16 +2,16 @@
 	Installs what working on Orion needs.
 
 	lute run install
-		Installs the CLI's Luau packages and vendors them into
-		workspace/orion-cli/.lpm, where `@lpm` points, so `lute compile` can
-		bundle them from a checkout anywhere.
+		Installs Orion's Luau packages and vendors them into `.lpm` at the
+		repository root, where `@lpm` points, so `lute compile` can bundle them
+		from a checkout anywhere.
 
 	lute run install sqlite
 		Installs a pinned `sqlite3` command on a Linux or Windows x86_64 CI
-		runner that has none, which the CLI's index specs need. Downloads
-		SQLite's own tools archive, checks its SHA-256, unpacks `sqlite3` into
-		the runner's temporary folder, and adds that folder to the job's path.
-		Does nothing when `sqlite3` already runs.
+		runner that has none, which the `orion-storage` index specs need.
+		Downloads SQLite's own tools archive, checks its SHA-256, unpacks
+		`sqlite3` into the runner's temporary folder, and adds that folder to
+		the job's path. Does nothing when `sqlite3` already runs.
 ]]
 local crypto = require("@lute/crypto")
 local fs = require("@std/fs")
@@ -20,9 +20,10 @@ local path = require("@std/path")
 local process = require("@std/process")
 local system = require("@std/system")
 
-local project = require("@repository/project")
-local run = require("@workspace/orion-cli/src/common/process/run")
-local runScript = require("@workspace/orion-cli/src/common/process/runScript")
+local OrionCommon = require("@workspace/orion-common/src")
+
+local run = OrionCommon.run
+local runScript = OrionCommon.runScript
 
 local isWindows = system.win32
 
@@ -40,7 +41,7 @@ local SQLITE_ARCHIVE = if isWindows
 	}
 
 local function installPackages()
-	run("lute", { "pkg", "install", "--vendor" }, { cwd = project.CLI_PATH })
+	run("lute", { "pkg", "install", "--vendor" })
 end
 
 local function toHex(digest: buffer): string

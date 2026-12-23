@@ -3,15 +3,17 @@
 	catalog, in the shape the telemetry backend validates batches against: each
 	event's name mapped to its properties' types. The docs site serves it next
 	to the event list. Run it after changing
-	`workspace/orion-cli/src/telemetry/events.luau`, commit what it writes, and
+	`workspace/orion-telemetry/src/events.luau`, commit what it writes, and
 	copy it over the backend's `catalog.json`.
 ]]
 local fs = require("@std/fs")
 local path = require("@std/path")
 
-local telemetryEvents = require("@workspace/orion-cli/src/telemetry/events")
+local OrionTelemetry = require("@workspace/orion-telemetry/src")
 
-type Property = telemetryEvents.Property
+local telemetryEvents = OrionTelemetry.events
+
+type Property = OrionTelemetry.Property
 
 local INDENT = "  "
 

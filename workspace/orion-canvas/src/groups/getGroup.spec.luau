@@ -1,0 +1,15 @@
+local test = require("@std/test")
+
+local OrionTesting = require("@workspace/orion-testing/src")
+local getGroup = require("@root/groups/getGroup")
+
+test.case("getGroup returns a group and refuses an item", function(assert)
+	local doc = OrionTesting.createDoc({ OrionTesting.group("g", "Group"), OrionTesting.task("a", "A", "todo") })
+	assert.eq(getGroup(doc, "g"), doc.nodes[1])
+	assert.throwsWith('"a" is an item, not a group', function()
+		getGroup(doc, "a")
+	end)
+	assert.throwsWith('no item or group with id "missing"', function()
+		getGroup(doc, "missing")
+	end)
+end)
