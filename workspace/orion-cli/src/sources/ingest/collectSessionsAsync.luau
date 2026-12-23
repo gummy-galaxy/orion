@@ -70,7 +70,7 @@ local function collectSessionsAsync(
 	context: Context,
 	cache: SessionCache?
 ): { Record }
-	local remembered = cache or { repos = {}, agent = {} }
+	local remembered: SessionCache = cache or { repos = {}, agent = {} }
 	local since = getUnix(context.now) - LOOKBACK_DAYS * 86400
 	local sessions = agent.listSessionsAsync(source, run, since, remembered.agent)
 	local repos = remembered.repos

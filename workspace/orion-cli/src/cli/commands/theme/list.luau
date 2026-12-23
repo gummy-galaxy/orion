@@ -5,9 +5,10 @@ local checkThemeFile = require("@root/canvas/appearance/checkThemeFile")
 local context = require("@root/cli/context")
 local readThemeFiles = require("@root/canvas/appearance/readThemeFiles")
 
+type Command = context.Command
 type Context = context.Context
 
-return table.freeze({
+local command: Command = {
 	help = "List the theme files in the data folder",
 	mcp = { annotations = { readOnlyHint = true } },
 	define = function(parser: cli.Parser)
@@ -39,4 +40,6 @@ return table.freeze({
 				else if #lines > 0 then table.concat(lines, "\n") else "No theme files."
 		)
 	end,
-})
+}
+
+return table.freeze(command)

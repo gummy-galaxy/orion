@@ -6,9 +6,10 @@ local context = require("@root/cli/context")
 local renameWorkspace = require("@root/storage/canvases/renameWorkspace")
 local writeResult = require("@root/cli/output/writeResult")
 
+type Command = context.Command
 type Context = context.Context
 
-return table.freeze({
+local command: Command = {
 	help = "Change a canvas's display label",
 	mcp = { omit = { { option = "canvas", reason = "names the canvas it renames" } } },
 	define = function(parser: cli.Parser)
@@ -22,4 +23,6 @@ return table.freeze({
 		renameWorkspace(options.root, name, label)
 		writeResult(options, json.object({ name = name, label = label }), `Renamed canvas {name} to {label}`)
 	end,
-})
+}
+
+return table.freeze(command)

@@ -12,7 +12,7 @@ local COMMANDS: { [string]: Command } = {
 	remove = remove,
 }
 
-return table.freeze({
+local command: Command = {
 	help = "Outside work attached to cards",
 	define = function(parser: cli.Parser)
 		defineSubcommands(parser, COMMANDS, { "remove" })
@@ -21,4 +21,6 @@ return table.freeze({
 	run = function(parser: cli.Parser, options: Context)
 		runSubcommand(parser, COMMANDS, options)
 	end,
-})
+}
+
+return table.freeze(command)

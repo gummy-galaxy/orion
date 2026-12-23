@@ -6,9 +6,10 @@ local findItem = require("@root/canvas/items/findItem")
 local getLabel = require("@root/canvas/items/getLabel")
 local loadDoc = require("@root/storage/canvases/loadDoc")
 
+type Command = context.Command
 type Context = context.Context
 
-return table.freeze({
+local command: Command = {
 	help = "List unplaced pull requests and the cards they likely belong to",
 	mcp = { annotations = { readOnlyHint = true } },
 	define = function(parser: cli.Parser)
@@ -50,4 +51,6 @@ return table.freeze({
 			options.write(if #lines > 0 then table.concat(lines, "\n") else "No unplaced pull requests.")
 		end
 	end,
-})
+}
+
+return table.freeze(command)

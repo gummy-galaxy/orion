@@ -19,6 +19,7 @@ local queryTypes = require("@root/canvas/query/types")
 local render = require("@root/canvas/render")
 local types = require("@root/types")
 
+type Command = context.Command
 type Context = context.Context
 type Doc = types.Doc
 type Item = types.Item
@@ -60,7 +61,7 @@ local function writeLines(options: Context, doc: Doc, result: queryTypes.Result)
 	options.write(if #lines > 0 then table.concat(lines, "\n") else "Nothing matches.")
 end
 
-return table.freeze({
+local command: Command = {
 	help = "Find cards and groups with an expression",
 	mcp = {
 		description = `Find cards and groups with an expression. Fields: {FIELD_NAMES}. `
@@ -108,4 +109,6 @@ return table.freeze({
 			writeLines(options, doc, result)
 		end
 	end,
-})
+}
+
+return table.freeze(command)

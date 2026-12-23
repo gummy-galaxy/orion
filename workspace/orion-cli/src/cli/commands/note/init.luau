@@ -12,7 +12,7 @@ local COMMANDS: { [string]: Command } = {
 	create = create,
 }
 
-return table.freeze({
+local command: Command = {
 	help = "Notes for context, decisions, and reminders",
 	define = function(parser: cli.Parser)
 		defineSubcommands(parser, COMMANDS, { "create" })
@@ -21,4 +21,6 @@ return table.freeze({
 	run = function(parser: cli.Parser, options: Context)
 		runSubcommand(parser, COMMANDS, options)
 	end,
-})
+}
+
+return table.freeze(command)

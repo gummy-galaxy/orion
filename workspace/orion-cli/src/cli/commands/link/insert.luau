@@ -12,9 +12,10 @@ local requestedRevision = require("@root/cli/arguments/requestedRevision")
 local resolveId = require("@root/canvas/query/resolveId")
 local runEdit = require("@root/cli/edits/runEdit")
 
+type Command = context.Command
 type Context = context.Context
 
-return table.freeze({
+local command: Command = {
 	help = "Insert an item into an existing link, replacing it with two links of the same kind",
 	mcp = {},
 	define = function(parser: cli.Parser)
@@ -66,4 +67,6 @@ return table.freeze({
 			)
 		end
 	end,
-})
+}
+
+return table.freeze(command)

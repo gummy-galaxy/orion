@@ -12,7 +12,7 @@ type Command = context.Command
 
 local COMMANDS: { [string]: Command } = { add = add, list = list, remove = remove }
 
-return table.freeze({
+local command: Command = {
 	help = "Add, list, or remove theme files",
 	define = function(parser: cli.Parser)
 		defineSubcommands(parser, COMMANDS, { "add", "list", "remove" })
@@ -21,4 +21,6 @@ return table.freeze({
 	run = function(parser: cli.Parser, options: Context)
 		runSubcommand(parser, COMMANDS, options)
 	end,
-})
+}
+
+return table.freeze(command)

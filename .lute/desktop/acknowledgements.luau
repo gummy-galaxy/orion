@@ -12,8 +12,9 @@ local net = require("@std/net")
 local path = require("@std/path")
 local process = require("@std/process")
 
-local loomConfig = require("@workspace/orion-cli/loom.config")
 local orionProject = require("@repository/project")
+local pkgConfig = require("@workspace/orion-cli/pkg")
+local pkgLock = require("@workspace/orion-cli/pkg.lock") :: any
 
 type Project = {
 	name: string,
@@ -26,6 +27,7 @@ type Project = {
 type Dependency = {
 	rev: string,
 	source: string,
+	target: string?,
 }
 
 type Section = {
@@ -35,7 +37,8 @@ type Section = {
 
 local dist = path.join(orionProject.APP_PATH, "dist")
 local shell = orionProject.DESKTOP_PATH
-local packages = path.join(orionProject.CLI_PATH, "packages")
+local packages = path.join(orionProject.CLI_PATH, ".lpm")
+local loomStore = path.join(process.homedir(), ".loom", "store")
 
 local LICENSE_FILE_PREFIXES = { "license", "licence", "copying", "unlicense" }
 local REMOTE_LICENSE_FILES = { "LICENSE", "LICENSE.txt", "LICENSE.md", "COPYING" }
@@ -172,18 +175,42 @@ local function rustCrates(): { Project }
 	return projects
 end
 
+local function getStoreRoot(packageId: string): path.Path?
+	local entry = pkgLock.packages[packageId]
+	if not entry or type(entry.installPath) ~= "string" then
+		return nil
+	end
+
+	local relative = string.gsub(entry.installPath, "^@pkg/", "")
+	local storeRoot = string.match(relative, "^([^/]+)")
+	if not storeRoot then
+		return nil
+	end
+
+	return path.join(loomStore, storeRoot)
+end
+
 local function luauPackages(): { Project }
 	local projects = {}
-	local dependencies = loomConfig.package.dependencies :: { [string]: Dependency }
+	local dependencies = pkgConfig.package.dependencies :: { [string]: Dependency }
 	for name, dependency in dependencies do
-		local directory = path.join(packages, `{name}@{dependency.rev}`)
+		local packageId = `{name}@{dependency.rev}`
+		local directory = path.join(packages, packageId)
 		assert(fs.exists(directory), `{directory} is missing; run lute run install`)
+
+		local text = readLicenseFiles(directory)
+		if not text then
+			local storeRoot = getStoreRoot(packageId)
+			if storeRoot and fs.exists(storeRoot) then
+				text = readLicenseFiles(storeRoot)
+			end
+		end
 
 		table.insert(projects, {
 			name = name,
 			version = dependency.rev,
 			license = nil,
-			text = readLicenseFiles(directory),
+			text = text,
 			url = dependency.source,
 		})
 	end
@@ -216,8 +243,12 @@ end
 -- at the pinned revision. Without a network connection the page still lists the
 -- library and links to it.
 local function luteLibraries(): { Project }
-	local lute = loomConfig.package.dependencies.lute
-	local extern = path.join(packages, `lute@{lute.rev}`, "extern")
+	local batteries = pkgConfig.package.dependencies.batteries
+	local storeRoot = assert(
+		getStoreRoot(`batteries@{batteries.rev}`),
+		`batteries@{batteries.rev} is missing from pkg.lock.luau; run lute run install`
+	)
+	local extern = path.join(storeRoot, "extern")
 
 	local projects = {}
 	for _, entry in fs.listDirectory(extern) do

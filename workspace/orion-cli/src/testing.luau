@@ -151,7 +151,8 @@ end
 
 -- Lints `source` with one rule and returns the line each violation starts on.
 function testing.getLintedLines(rule: lintTypes.LintRule, source: string): { number }
-	local violations = rule.lint(syntax.parse(source).root, nil, { globals = {}, options = {} })
+	local parsed = syntax.parse(source)
+	local violations = rule.lint(parsed.root, nil, { globals = {}, options = {}, eof = parsed.eof })
 	local lines: { number } = {}
 
 	for _, violation in violations do

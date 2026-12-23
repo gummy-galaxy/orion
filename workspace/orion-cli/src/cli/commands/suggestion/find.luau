@@ -10,11 +10,12 @@ local parseCommand = require("@root/sources/parseCommand")
 local runTransaction = require("@root/storage/transactions/runTransaction")
 local save = require("@root/canvas/suggestions/save")
 
+type Command = context.Command
 type Context = context.Context
 
 local FALLBACK = "The command failed or returned no valid groups; kept heuristic suggestions."
 
-return table.freeze({
+local commandModule: Command = {
 	help = "Compute group suggestions",
 	mcp = { omit = { { option = "command", reason = "runs a program, which only a person at the CLI should choose" } } },
 	define = function(parser: cli.Parser)
@@ -72,4 +73,6 @@ return table.freeze({
 			options.write(table.concat(lines, "\n"))
 		end
 	end,
-})
+}
+
+return table.freeze(commandModule)

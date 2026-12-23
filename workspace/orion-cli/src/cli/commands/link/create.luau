@@ -13,6 +13,7 @@ local resolveId = require("@root/canvas/query/resolveId")
 local runEdit = require("@root/cli/edits/runEdit")
 local types = require("@root/types")
 
+type Command = context.Command
 type Context = context.Context
 type Doc = types.Doc
 type Link = types.Link
@@ -87,7 +88,7 @@ local function describeChain(
 	return table.concat(lines, "\n")
 end
 
-return table.freeze({
+local command: Command = {
 	help = "Link each adjacent pair of items",
 	mcp = {},
 	define = function(parser: cli.Parser)
@@ -135,4 +136,6 @@ return table.freeze({
 			options.write(describeChain(doc, ids, linked, kind, dryRun, baseRevision))
 		end
 	end,
-})
+}
+
+return table.freeze(command)

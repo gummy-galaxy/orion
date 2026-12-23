@@ -12,6 +12,7 @@ local setSourceCommand = require("@root/sources/setSourceCommand")
 local types = require("@root/types")
 local writeResult = require("@root/cli/output/writeResult")
 
+type Command = context.Command
 type Context = context.Context
 type Source = types.Source
 
@@ -107,7 +108,7 @@ local function mergeSource(existing: Source, source: Source)
 	end
 end
 
-return table.freeze({
+local commandModule: Command = {
 	help = "Add a GitHub, Jira, hop, or Claude Code source",
 	define = function(parser: cli.Parser)
 		for _, kind in KIND_ORDER do
@@ -165,4 +166,6 @@ return table.freeze({
 			if isUpdate then `Updated source {source.id}` else `Added source {source.id}`
 		)
 	end,
-})
+}
+
+return table.freeze(commandModule)

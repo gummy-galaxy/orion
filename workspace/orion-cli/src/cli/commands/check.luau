@@ -9,6 +9,7 @@ local loadDoc = require("@root/storage/canvases/loadDoc")
 local pad = require("@root/common/text/pad")
 local resolveId = require("@root/canvas/query/resolveId")
 
+type Command = context.Command
 type Context = context.Context
 type Issue = layoutTypes.Issue
 
@@ -38,7 +39,7 @@ local function serialize(issue: Issue): json.Object
 	return json.object({ kind = issue.kind, ids = ids, bounds = value })
 end
 
-return table.freeze({
+local command: Command = {
 	help = "Report layout problems: overlaps, items outside their group, dangling links, and groups waiting for layout",
 	mcp = {
 		description = "Report layout problems from stored positions and sizes: "
@@ -81,4 +82,6 @@ return table.freeze({
 			options.exit(1)
 		end
 	end,
-})
+}
+
+return table.freeze(command)

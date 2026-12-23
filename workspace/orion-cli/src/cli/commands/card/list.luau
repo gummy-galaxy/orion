@@ -11,6 +11,7 @@ local sortTasks = require("@root/cli/output/sortTasks")
 local types = require("@root/types")
 local writeItems = require("@root/cli/output/writeItems")
 
+type Command = context.Command
 type Context = context.Context
 type Doc = types.Doc
 type Item = types.Item
@@ -19,7 +20,7 @@ local function isInsideGroup(doc: Doc, item: Item, groupId: string): boolean
 	return table.find(getAncestors(doc, item.id), groupId) ~= nil
 end
 
-return table.freeze({
+local command: Command = {
 	help = "List work items with their derived status",
 	mcp = { annotations = { readOnlyHint = true } },
 	define = function(parser: cli.Parser)
@@ -45,4 +46,6 @@ return table.freeze({
 
 		writeItems(options, doc, derived, items)
 	end,
-})
+}
+
+return table.freeze(command)

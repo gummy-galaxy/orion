@@ -13,7 +13,7 @@ type Command = context.Command
 
 local COMMANDS: { [string]: Command } = { find = find, list = list, apply = apply, dismiss = dismiss }
 
-return table.freeze({
+local command: Command = {
 	help = "Suggested groups for related cards",
 	define = function(parser: cli.Parser)
 		defineSubcommands(parser, COMMANDS, { "find", "list", "apply", "dismiss" })
@@ -22,4 +22,6 @@ return table.freeze({
 	run = function(parser: cli.Parser, options: Context)
 		runSubcommand(parser, COMMANDS, options)
 	end,
-})
+}
+
+return table.freeze(command)

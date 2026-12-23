@@ -11,10 +11,11 @@ local formatEntry = require("@root/storage/log/formatEntry")
 local parseCommaList = require("@root/cli/arguments/parseCommaList")
 local types = require("@root/types")
 
+type Command = context.Command
 type Context = context.Context
 type LogAuthor = types.LogAuthor
 
-return table.freeze({
+local command: Command = {
 	help = "Log what happened, optionally attached to cards. Corrections are new entries.",
 	mcp = {},
 	define = function(parser: cli.Parser)
@@ -58,4 +59,6 @@ return table.freeze({
 			options.write(`Logged {entry.id} · {formatEntry(entry, true)}`)
 		end
 	end,
-})
+}
+
+return table.freeze(command)

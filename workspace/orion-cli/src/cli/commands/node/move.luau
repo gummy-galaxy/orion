@@ -10,9 +10,10 @@ local resolveOptionalId = require("@root/cli/arguments/resolveOptionalId")
 local runBatchEdit = require("@root/cli/edits/runBatchEdit")
 local runTransaction = require("@root/storage/transactions/runTransaction")
 
+type Command = context.Command
 type Context = context.Context
 
-return table.freeze({
+local command: Command = {
 	help = "Move items or groups into another group",
 	mcp = {},
 	define = function(parser: cli.Parser)
@@ -40,4 +41,6 @@ return table.freeze({
 
 		options.write(`Moved {id} to {target or "the top level"}`)
 	end,
-})
+}
+
+return table.freeze(command)

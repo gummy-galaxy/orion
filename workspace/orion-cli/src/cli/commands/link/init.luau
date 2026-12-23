@@ -16,7 +16,7 @@ local COMMANDS: { [string]: Command } = {
 	insert = insert,
 }
 
-return table.freeze({
+local command: Command = {
 	help = "Dependencies between items",
 	define = function(parser: cli.Parser)
 		defineSubcommands(parser, COMMANDS, { "create", "remove", "insert" })
@@ -25,4 +25,6 @@ return table.freeze({
 	run = function(parser: cli.Parser, options: Context)
 		runSubcommand(parser, COMMANDS, options)
 	end,
-})
+}
+
+return table.freeze(command)

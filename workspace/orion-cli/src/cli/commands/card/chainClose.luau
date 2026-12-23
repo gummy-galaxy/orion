@@ -17,6 +17,7 @@ local types = require("@root/types")
 
 type ChainStep = graphTypes.ChainStep
 type ClosedChain = graphTypes.ClosedChain
+type Command = context.Command
 type Context = context.Context
 type Doc = types.Doc
 
@@ -30,7 +31,7 @@ local function describeSteps(doc: Doc, steps: { ChainStep }): json.Array
 	return entries
 end
 
-return table.freeze({
+local command: Command = {
 	help = "Close out a done card and the waiting done cards chained to it, so their Done stamps show",
 	mcp = {
 		description = "Close out a done card and every waiting done card chained to it through finished cards, the "
@@ -89,4 +90,6 @@ return table.freeze({
 
 		options.write(table.concat(lines, "\n"))
 	end,
-})
+}
+
+return table.freeze(command)

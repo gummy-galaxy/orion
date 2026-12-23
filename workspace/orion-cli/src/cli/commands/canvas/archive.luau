@@ -6,9 +6,10 @@ local archiveWorkspace = require("@root/storage/canvases/archiveWorkspace")
 local context = require("@root/cli/context")
 local writeResult = require("@root/cli/output/writeResult")
 
+type Command = context.Command
 type Context = context.Context
 
-return table.freeze({
+local command: Command = {
 	help = "Archive a canvas. Its data stays in place, and restore brings it back. "
 		.. "The active canvas and default can't be archived",
 	mcp = { omit = { { option = "canvas", reason = "names the canvas it archives" } } },
@@ -21,4 +22,6 @@ return table.freeze({
 		archiveWorkspace(options.root, name, options.workspace)
 		writeResult(options, json.object({ name = name }), `Archived canvas {name}`)
 	end,
-})
+}
+
+return table.freeze(command)

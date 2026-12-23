@@ -7,9 +7,10 @@ local loadDoc = require("@root/storage/canvases/loadDoc")
 local sortTasks = require("@root/cli/output/sortTasks")
 local writeItems = require("@root/cli/output/writeItems")
 
+type Command = context.Command
 type Context = context.Context
 
-return table.freeze({
+local command: Command = {
 	help = "List items that can start now, most unblocking first",
 	mcp = { annotations = { readOnlyHint = true } },
 	define = function(parser: cli.Parser)
@@ -28,4 +29,6 @@ return table.freeze({
 
 		writeItems(options, doc, derived, items)
 	end,
-})
+}
+
+return table.freeze(command)

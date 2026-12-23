@@ -13,7 +13,7 @@ type Command = context.Command
 
 local COMMANDS: { [string]: Command } = { list = list, add = add, remove = remove, matches = matches }
 
-return table.freeze({
+local command: Command = {
 	help = "Sources that ingest imports work from",
 	define = function(parser: cli.Parser)
 		defineSubcommands(parser, COMMANDS, { "list", "add", "remove", "matches" })
@@ -22,4 +22,6 @@ return table.freeze({
 	run = function(parser: cli.Parser, options: Context)
 		runSubcommand(parser, COMMANDS, options)
 	end,
-})
+}
+
+return table.freeze(command)

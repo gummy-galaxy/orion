@@ -8,6 +8,7 @@ local getRunningRuntime = require("@root/storage/runtime/getRunningRuntime")
 local isProcessAlive = require("@root/common/process/isProcessAlive")
 local requestedRevision = require("@root/cli/arguments/requestedRevision")
 
+type Command = context.Command
 type Context = context.Context
 
 -- The app connects through orion server start, so a running server stands in
@@ -18,7 +19,7 @@ local function isServing(options: Context): boolean
 	end) ~= nil
 end
 
-return table.freeze({
+local command: Command = {
 	help = "Mark groups for the app to lay out in place",
 	mcp = {
 		description = "Mark groups for the app to lay out in place, deepest first, such as after adding cards in "
@@ -61,4 +62,6 @@ return table.freeze({
 			write = options.write,
 		})
 	end,
-})
+}
+
+return table.freeze(command)

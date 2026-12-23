@@ -13,11 +13,12 @@ local newestFirst = require("@root/storage/log/newestFirst")
 local parseLimit = require("@root/cli/arguments/parseLimit")
 local readLog = require("@root/storage/log/readLog")
 
+type Command = context.Command
 type Context = context.Context
 
 local DEFAULT_LIMIT = 5
 
-return table.freeze({
+local command: Command = {
 	help = "Show a card's timeline: its most recent log entries, newest first",
 	mcp = { annotations = { readOnlyHint = true } },
 	define = function(parser: cli.Parser)
@@ -59,4 +60,6 @@ return table.freeze({
 
 		options.write(if #lines > 0 then table.concat(lines, "\n") else "No entries yet.")
 	end,
-})
+}
+
+return table.freeze(command)

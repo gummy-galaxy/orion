@@ -22,7 +22,7 @@ local COMMANDS: { [string]: Command } = {
 	tidy = tidy,
 }
 
-return table.freeze({
+local command: Command = {
 	help = "Groups of items",
 	define = function(parser: cli.Parser)
 		defineSubcommands(parser, COMMANDS, { "list", "create", "remove", "set", "ungroup", "tidy" })
@@ -31,4 +31,6 @@ return table.freeze({
 	run = function(parser: cli.Parser, options: Context)
 		runSubcommand(parser, COMMANDS, options)
 	end,
-})
+}
+
+return table.freeze(command)

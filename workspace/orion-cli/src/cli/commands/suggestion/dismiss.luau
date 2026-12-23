@@ -6,9 +6,10 @@ local context = require("@root/cli/context")
 local runTransaction = require("@root/storage/transactions/runTransaction")
 local writeResult = require("@root/cli/output/writeResult")
 
+type Command = context.Command
 type Context = context.Context
 
-return table.freeze({
+local command: Command = {
 	help = "Dismiss group suggestions",
 	mcp = {},
 	define = function(parser: cli.Parser)
@@ -28,4 +29,6 @@ return table.freeze({
 			`Dismissed {#changed} suggestions: {table.concat(changed, ", ")}`
 		)
 	end,
-})
+}
+
+return table.freeze(command)

@@ -11,7 +11,7 @@ type Command = context.Command
 
 local COMMANDS: { [string]: Command } = { start = start, status = status }
 
-return table.freeze({
+local command: Command = {
 	help = "The server the app and agents talk to",
 	define = function(parser: cli.Parser)
 		defineSubcommands(parser, COMMANDS, { "start", "status" })
@@ -20,4 +20,6 @@ return table.freeze({
 	run = function(parser: cli.Parser, options: Context)
 		runSubcommand(parser, COMMANDS, options)
 	end,
-})
+}
+
+return table.freeze(command)

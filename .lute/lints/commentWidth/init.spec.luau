@@ -8,7 +8,8 @@ local LONG = "one two three four five six seven eight nine ten eleven twelve thi
 
 -- The fixes `lute lint --auto-fix` would make, in order.
 local function getFixes(source: string): { string }
-	local violations = commentWidth.lint(syntax.parse(source).root, nil, { globals = {}, options = {} })
+	local parsed = syntax.parse(source)
+	local violations = commentWidth.lint(parsed.root, nil, { globals = {}, options = {}, eof = parsed.eof })
 	local fixes: { string } = {}
 
 	for _, violation in violations do

@@ -7,9 +7,10 @@ local isGroup = require("@root/canvas/groups/isGroup")
 local loadDoc = require("@root/storage/canvases/loadDoc")
 local renderGroup = require("@root/canvas/render/group")
 
+type Command = context.Command
 type Context = context.Context
 
-return table.freeze({
+local command: Command = {
 	help = "List groups with their progress",
 	mcp = { annotations = { readOnlyHint = true } },
 	define = function(parser: cli.Parser)
@@ -31,4 +32,6 @@ return table.freeze({
 
 		options.write(if options.asJson then json.serialize(values, true) else table.concat(lines, "\n"))
 	end,
-})
+}
+
+return table.freeze(command)

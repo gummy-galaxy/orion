@@ -6,9 +6,10 @@ local context = require("@root/cli/context")
 local runTransaction = require("@root/storage/transactions/runTransaction")
 local writeResult = require("@root/cli/output/writeResult")
 
+type Command = context.Command
 type Context = context.Context
 
-return table.freeze({
+local command: Command = {
 	help = "Set a canvas's cover or background",
 	mcp = {},
 	define = function(parser: cli.Parser)
@@ -43,4 +44,6 @@ return table.freeze({
 			`Updated canvas {options.workspace}`
 		)
 	end,
-})
+}
+
+return table.freeze(command)
