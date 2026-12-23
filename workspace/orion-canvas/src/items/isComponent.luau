@@ -1,8 +1,8 @@
-local orionCommon = require("@workspace/orion-common/src")
+local OrionCommon = require("@workspace/orion-common/src")
 
-local getStringField = orionCommon.getStringField
+local getStringField = OrionCommon.getStringField
 
-type Item = orionCommon.Item
+type Item = OrionCommon.Item
 
 -- A component is a part of a system drawn on the canvas, like a service or a
 -- data store, rather than work.

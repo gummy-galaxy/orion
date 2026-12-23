@@ -1,6 +1,6 @@
-local orionCommon = require("@workspace/orion-common/src")
+local OrionCommon = require("@workspace/orion-common/src")
 
-local geometry = orionCommon.geometry
+local geometry = OrionCommon.geometry
 
 -- The app's spacing between neighbors on the level an item sits on: inside a
 -- group, or at the top level.

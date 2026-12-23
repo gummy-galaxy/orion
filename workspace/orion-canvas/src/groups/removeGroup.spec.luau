@@ -1,16 +1,16 @@
 local test = require("@std/test")
 
+local OrionTesting = require("@workspace/orion-testing/src")
 local findItem = require("@root/items/findItem")
 local removeGroup = require("@root/groups/removeGroup")
-local testing = require("@workspace/orion-testing/src")
 
 test.case("removeGroup removes a group with everything inside, reconnecting around notes", function(assert)
-	local doc = testing.createDoc({
-		testing.group("g", "Group"),
-		testing.group("inner", "Inner", "g"),
-		testing.task("a", "A", "todo"),
-		testing.task("n", "Note", "todo", "inner", { itemKind = "note" }),
-		testing.task("b", "B", "todo"),
+	local doc = OrionTesting.createDoc({
+		OrionTesting.group("g", "Group"),
+		OrionTesting.group("inner", "Inner", "g"),
+		OrionTesting.task("a", "A", "todo"),
+		OrionTesting.task("n", "Note", "todo", "inner", { itemKind = "note" }),
+		OrionTesting.task("b", "B", "todo"),
 	}, { { "a", "n" }, { "n", "b" } })
 	removeGroup(doc, "g")
 	assert.eq(#doc.nodes, 2)
@@ -20,10 +20,10 @@ test.case("removeGroup removes a group with everything inside, reconnecting arou
 end)
 
 test.case("removeGroup drops a parent it leaves empty", function(assert)
-	local doc = testing.createDoc({
-		testing.group("outer", "Outer"),
-		testing.group("inner", "Inner", "outer"),
-		testing.task("a", "A", "todo", "inner"),
+	local doc = OrionTesting.createDoc({
+		OrionTesting.group("outer", "Outer"),
+		OrionTesting.group("inner", "Inner", "outer"),
+		OrionTesting.task("a", "A", "todo", "inner"),
 	})
 	removeGroup(doc, "inner")
 	assert.eq(#doc.nodes, 0)

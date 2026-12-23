@@ -3,15 +3,15 @@ local json = require("@std/json")
 local path = require("@std/path")
 local test = require("@std/test")
 
-local orionStorage = require("@workspace/orion-storage/src")
-local testing = require("@workspace/orion-testing/src")
+local OrionStorage = require("@workspace/orion-storage/src")
+local OrionTesting = require("@workspace/orion-testing/src")
 
-local getBackups = orionStorage.getBackups
-local getWorkspaceDir = orionStorage.getWorkspaceDir
-local runTransaction = orionStorage.runTransaction
+local getBackups = OrionStorage.getBackups
+local getWorkspaceDir = OrionStorage.getWorkspaceDir
+local runTransaction = OrionStorage.runTransaction
 
 test.case("backups lists newest first with revision, time, and size", function(assert)
-	local dir, run = testing.createHarness("backups")
+	local dir, run = OrionTesting.createHarness("backups")
 	local folder = path.join(dir, "backups")
 	fs.createDirectory(folder)
 	fs.writeStringToFile(path.join(folder, "orion-r2-20261002T010000Z.json"), "old")
@@ -26,7 +26,7 @@ test.case("backups lists newest first with revision, time, and size", function(a
 end)
 
 test.case("--canvas lists backups from the selected canvas", function(assert)
-	local root, run, setWorkspace = testing.createHarness("workspace-backups")
+	local root, run, setWorkspace = OrionTesting.createHarness("workspace-backups")
 	run({ "canvas", "create", "roblox" })
 	local roblox = getWorkspaceDir(root, "roblox")
 	runTransaction(root, function() end)

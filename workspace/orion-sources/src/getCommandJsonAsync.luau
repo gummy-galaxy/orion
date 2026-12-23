@@ -1,8 +1,8 @@
 local json = require("@std/json")
 
-local orionCommon = require("@workspace/orion-common/src")
+local OrionCommon = require("@workspace/orion-common/src")
 
-type CommandRunner = orionCommon.CommandRunner
+type CommandRunner = OrionCommon.CommandRunner
 
 local function getCommandJsonAsync(run: CommandRunner, argv: { string }): json.Value
 	local result = run(argv)

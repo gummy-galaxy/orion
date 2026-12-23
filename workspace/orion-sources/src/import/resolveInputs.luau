@@ -1,13 +1,13 @@
+local OrionCanvas = require("@workspace/orion-canvas/src")
+local OrionCommon = require("@workspace/orion-common/src")
 local getRefKey = require("@root/getRefKey")
 local importTypes = require("@root/import/types")
-local orionCanvas = require("@workspace/orion-canvas/src")
-local orionCommon = require("@workspace/orion-common/src")
 
-local getErrorText = orionCommon.getErrorText
-local resolveRef = orionCanvas.resolveRef
+local getErrorText = OrionCommon.getErrorText
+local resolveRef = OrionCanvas.resolveRef
 
 type Entry = importTypes.Entry
-type Source = orionCommon.Source
+type Source = OrionCommon.Source
 
 -- Resolves each input with the same grammar as --ref. An input that doesn't
 -- resolve, or repeats an earlier one, becomes an entry with an error instead of

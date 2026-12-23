@@ -1,13 +1,13 @@
+local OrionCommon = require("@workspace/orion-common/src")
 local adapterTypes = require("@root/types")
 local findTranscript = require("@root/claude/findTranscript")
 local getClaudeDir = require("@root/claude/getClaudeDir")
-local orionCommon = require("@workspace/orion-common/src")
 local parseTranscript = require("@root/claude/parseTranscript")
 local readTail = require("@root/claude/readTail")
 
 type Turn = adapterTypes.Turn
-type Source = orionCommon.Source
-type CommandRunner = orionCommon.CommandRunner
+type Source = OrionCommon.Source
+type CommandRunner = OrionCommon.CommandRunner
 
 local TAIL_BYTES = 512 * 1024
 

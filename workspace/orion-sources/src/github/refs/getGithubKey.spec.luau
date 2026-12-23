@@ -1,8 +1,8 @@
 local test = require("@std/test")
 
-local orionCanvas = require("@workspace/orion-canvas/src")
+local OrionCanvas = require("@workspace/orion-canvas/src")
 
-local getGithubKey = orionCanvas.getGithubKey
+local getGithubKey = OrionCanvas.getGithubKey
 
 test.case("getGithubKey preserves case and prefixes nonstandard hosts", function(assert)
 	assert.eq(getGithubKey("Vocksel", "Orion", "#12"), "Vocksel/Orion#12")

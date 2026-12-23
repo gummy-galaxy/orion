@@ -2,11 +2,11 @@ local fs = require("@std/fs")
 local path = require("@std/path")
 local test = require("@std/test")
 
+local OrionTesting = require("@workspace/orion-testing/src")
 local pruneBackups = require("@root/backups/pruneBackups")
-local testing = require("@workspace/orion-testing/src")
 
 test.case("pruning keeps recent backups and one newest backup per UTC day", function(assert)
-	local dir = testing.directory("prune")
+	local dir = OrionTesting.directory("prune")
 	local folder = path.join(dir, "backups")
 	fs.createDirectory(folder, { makeParents = true })
 	local names = {

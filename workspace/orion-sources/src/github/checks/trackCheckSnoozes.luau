@@ -1,12 +1,12 @@
+local OrionCanvas = require("@workspace/orion-canvas/src")
+local OrionCommon = require("@workspace/orion-common/src")
 local getKey = require("@root/github/refs/getKey")
 local githubTypes = require("@root/github/types")
-local orionCanvas = require("@workspace/orion-canvas/src")
-local orionCommon = require("@workspace/orion-common/src")
 
-local getRefFor = orionCanvas.getRefFor
+local getRefFor = OrionCanvas.getRefFor
 
-type CheckSnooze = orionCommon.CheckSnooze
-type Doc = orionCommon.Doc
+type CheckSnooze = OrionCommon.CheckSnooze
+type Doc = OrionCommon.Doc
 type Fetched = githubTypes.Fetched
 type PullState = githubTypes.PullState
 

@@ -1,10 +1,10 @@
+local OrionCommon = require("@workspace/orion-common/src")
 local loadDoc = require("@root/canvases/loadDoc")
-local orionCommon = require("@workspace/orion-common/src")
 local runTransaction = require("@root/transactions/runTransaction")
 
-local raiseFailure = orionCommon.raiseFailure
+local raiseFailure = OrionCommon.raiseFailure
 
-type Doc = orionCommon.Doc
+type Doc = OrionCommon.Doc
 
 local function runEdit(dir: string, dryRun: boolean, ifRevision: number?, mutate: (Doc) -> ()): (Doc, number)
 	local baseRevision = 0

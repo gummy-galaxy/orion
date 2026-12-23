@@ -1,14 +1,14 @@
 local fs = require("@std/fs")
 local test = require("@std/test")
 
+local OrionTesting = require("@workspace/orion-testing/src")
 local createWorkspace = require("@root/canvases/createWorkspace")
 local getDocPath = require("@root/canvases/getDocPath")
 local getWorkspaceDir = require("@root/canvases/getWorkspaceDir")
 local getWorkspaces = require("@root/canvases/getWorkspaces")
-local testing = require("@workspace/orion-testing/src")
 
 test.case("createWorkspace lists the workspace and writes its empty data file", function(assert)
-	local root = testing.directory("create")
+	local root = OrionTesting.directory("create")
 	local list = createWorkspace(root, nil, "Focus areas")
 
 	assert.eq(list.workspaces[2].name, "focus-areas")
@@ -18,7 +18,7 @@ test.case("createWorkspace lists the workspace and writes its empty data file", 
 end)
 
 test.case("createWorkspace refuses a name that's taken", function(assert)
-	local root = testing.directory("create-taken")
+	local root = OrionTesting.directory("create-taken")
 	createWorkspace(root, "work", nil)
 
 	assert.throwsWith("canvas already exists: work", function()

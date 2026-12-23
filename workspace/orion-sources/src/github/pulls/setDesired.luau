@@ -1,10 +1,10 @@
+local OrionCommon = require("@workspace/orion-common/src")
 local getDesired = require("@root/github/pulls/getDesired")
 local getString = require("@root/github/getString")
 local githubTypes = require("@root/github/types")
-local orionCommon = require("@workspace/orion-common/src")
 
 type PullState = githubTypes.PullState
-type Item = orionCommon.Item
+type Item = OrionCommon.Item
 
 -- Moves a card's status and whose move it is to match its pull request. A
 -- deferral that a refresh set when the pull request closed isn't a hold, so the

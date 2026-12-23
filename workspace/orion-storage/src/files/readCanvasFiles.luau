@@ -2,10 +2,10 @@ local fs = require("@std/fs")
 local path = require("@std/path")
 local task = require("@std/task")
 
+local OrionCommon = require("@workspace/orion-common/src")
 local getDocPath = require("@root/canvases/getDocPath")
 local hasSqlite = require("@root/index/hasSqlite")
 local joinCanvasFiles = require("@root/files/joinCanvasFiles")
-local orionCommon = require("@workspace/orion-common/src")
 local readCanvasFolder = require("@root/files/readCanvasFolder")
 local readCanvasIndex = require("@root/index/readCanvasIndex")
 local recoverCanvasWrite = require("@root/transactions/recoverCanvasWrite")
@@ -13,7 +13,7 @@ local resolveCanvasFiles = require("@root/files/resolveCanvasFiles")
 local runWithLock = require("@root/transactions/runWithLock")
 local storeTypes = require("@root/types")
 
-local fileNames = orionCommon.fileNames
+local fileNames = OrionCommon.fileNames
 
 type CanvasSnapshot = storeTypes.CanvasSnapshot
 

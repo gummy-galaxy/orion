@@ -1,16 +1,16 @@
+local OrionCanvas = require("@workspace/orion-canvas/src")
+local OrionCommon = require("@workspace/orion-common/src")
 local getGithubId = require("@root/github/refs/getGithubId")
 local getRecorded = require("@root/github/pulls/getRecorded")
 local githubTypes = require("@root/github/types")
-local orionCanvas = require("@workspace/orion-canvas/src")
-local orionCommon = require("@workspace/orion-common/src")
 
-local findRef = orionCanvas.findRef
-local getGithubKey = orionCanvas.getGithubKey
-local setPullFacts = orionCanvas.setPullFacts
-local setRef = orionCanvas.setRef
+local findRef = OrionCanvas.findRef
+local getGithubKey = OrionCanvas.getGithubKey
+local setPullFacts = OrionCanvas.setPullFacts
+local setRef = OrionCanvas.setRef
 
 type PullState = githubTypes.PullState
-type Item = orionCommon.Item
+type Item = OrionCommon.Item
 
 local function setPullRef(item: Item, pull: PullState, source: string, viewer: string, checkedAt: string)
 	local details = getRecorded(pull, viewer, checkedAt)

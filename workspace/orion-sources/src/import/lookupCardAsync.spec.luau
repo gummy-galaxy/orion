@@ -1,26 +1,26 @@
 local json = require("@std/json")
 local test = require("@std/test")
 
+local OrionCommon = require("@workspace/orion-common/src")
+local OrionTesting = require("@workspace/orion-testing/src")
 local lookupCardAsync = require("@root/import/lookupCardAsync")
-local orionCommon = require("@workspace/orion-common/src")
-local testing = require("@workspace/orion-testing/src")
 
 local NOW = "2026-10-12T00:00:00Z"
 local PULL_URL = "https://github.com/Roblox/foundation/pull/2376"
 
-local function githubRunner(): orionCommon.CommandResult
-	return testing.result(
+local function githubRunner(): OrionCommon.CommandResult
+	return OrionTesting.result(
 		true,
 		`\{"data": \{"p1": \{"pullRequest": \{"title": "Add a Chip component", "url": "{PULL_URL}"}}}}`
 	)
 end
 
-local function unreachableRunner(): orionCommon.CommandResult
+local function unreachableRunner(): OrionCommon.CommandResult
 	error("no lookup should run")
 end
 
 test.case("a pull request URL finds a new card without adding it", function(assert)
-	local doc = testing.createDoc({ testing.task("other", "Other work", "todo") })
+	local doc = OrionTesting.createDoc({ OrionTesting.task("other", "Other work", "todo") })
 
 	local found = lookupCardAsync(PULL_URL, doc, {}, NOW, githubRunner)
 
@@ -35,8 +35,8 @@ test.case("a pull request URL finds a new card without adding it", function(asse
 end)
 
 test.case("a URL a card already tracks returns that card without a lookup", function(assert)
-	local doc = testing.createDoc({
-		testing.task("kept", "Already tracked", "todo", nil, {
+	local doc = OrionTesting.createDoc({
+		OrionTesting.task("kept", "Already tracked", "todo", nil, {
 			refs = { { source = "github", kind = "pull", key = "Roblox/foundation#2376", url = PULL_URL } },
 		}),
 	})
@@ -49,15 +49,15 @@ end)
 
 test.case("a URL no source recognizes raises the reason", function(assert)
 	local succeeded, failure =
-		pcall(lookupCardAsync, "https://example.com/page", testing.createDoc({}), {}, NOW, unreachableRunner)
+		pcall(lookupCardAsync, "https://example.com/page", OrionTesting.createDoc({}), {}, NOW, unreachableRunner)
 
 	assert.eq(succeeded, false)
 	assert.strContains(tostring(failure), "no source recognizes https://example.com/page")
 end)
 
 test.case("a pull request GitHub can't find raises the reason", function(assert)
-	local succeeded, failure = pcall(lookupCardAsync, PULL_URL, testing.createDoc({}), {}, NOW, function()
-		return testing.result(true, '{"data": {"p1": {"pullRequest": null}}}')
+	local succeeded, failure = pcall(lookupCardAsync, PULL_URL, OrionTesting.createDoc({}), {}, NOW, function()
+		return OrionTesting.result(true, '{"data": {"p1": {"pullRequest": null}}}')
 	end)
 
 	assert.eq(succeeded, false)

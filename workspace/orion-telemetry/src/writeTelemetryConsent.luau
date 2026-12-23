@@ -1,13 +1,13 @@
 local json = require("@std/json")
 
-local orionCommon = require("@workspace/orion-common/src")
+local OrionCommon = require("@workspace/orion-common/src")
 local readTelemetryConsent = require("@root/readTelemetryConsent")
 local telemetryTypes = require("@root/types")
 
-local createId = orionCommon.createId
-local ensureDirectory = orionCommon.ensureDirectory
-local fileNames = orionCommon.fileNames
-local replaceFile = orionCommon.replaceFile
+local createId = OrionCommon.createId
+local ensureDirectory = OrionCommon.ensureDirectory
+local fileNames = OrionCommon.fileNames
+local replaceFile = OrionCommon.replaceFile
 
 type Consent = telemetryTypes.Consent
 

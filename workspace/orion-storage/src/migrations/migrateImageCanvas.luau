@@ -1,6 +1,6 @@
-local orionCommon = require("@workspace/orion-common/src")
+local OrionCommon = require("@workspace/orion-common/src")
 
-type Item = orionCommon.Item
+type Item = OrionCommon.Item
 
 --[[
 	Moves an image's `data.workspace`, the canvas its asset lives in, to

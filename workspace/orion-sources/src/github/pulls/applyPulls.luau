@@ -1,26 +1,26 @@
 local json = require("@std/json")
 
+local OrionCanvas = require("@workspace/orion-canvas/src")
+local OrionCommon = require("@workspace/orion-common/src")
 local findBranchCards = require("@root/github/pulls/findBranchCards")
 local getKey = require("@root/github/refs/getKey")
 local getString = require("@root/github/getString")
 local githubTypes = require("@root/github/types")
 local isInSources = require("@root/github/repositories/isInSources")
-local orionCanvas = require("@workspace/orion-canvas/src")
-local orionCommon = require("@workspace/orion-common/src")
 local setDesired = require("@root/github/pulls/setDesired")
 local setPullRef = require("@root/github/pulls/setPullRef")
 
-local getLabel = orionCanvas.getLabel
-local getRefFor = orionCanvas.getRefFor
-local linkItems = orionCanvas.linkItems
-local match = orionCanvas.match
-local refreshItemKind = orionCanvas.refreshItemKind
+local getLabel = OrionCanvas.getLabel
+local getRefFor = OrionCanvas.getRefFor
+local linkItems = OrionCanvas.linkItems
+local match = OrionCanvas.match
+local refreshItemKind = OrionCanvas.refreshItemKind
 
 type PullState = githubTypes.PullState
 type Fetched = githubTypes.Fetched
 type Report = githubTypes.Report
-type Doc = orionCommon.Doc
-type Item = orionCommon.Item
+type Doc = OrionCommon.Doc
+type Item = OrionCommon.Item
 
 -- Moves a card's status and whose move it is to match the pull request,
 -- recording any change.

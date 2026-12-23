@@ -2,7 +2,7 @@ local fs = require("@std/fs")
 local path = require("@std/path")
 local test = require("@std/test")
 
-local testing = require("@workspace/orion-testing/src")
+local OrionTesting = require("@workspace/orion-testing/src")
 
 local DUSK = [[{
   "name": "Dusk",
@@ -11,8 +11,8 @@ local DUSK = [[{
 }]]
 
 test.case("theme add copies a usable file into the themes folder and warns about unknown tokens", function(assert)
-	local root, run = testing.createHarness("theme-add")
-	local sources = testing.directory("theme-sources")
+	local root, run = OrionTesting.createHarness("theme-add")
+	local sources = OrionTesting.directory("theme-sources")
 	fs.createDirectory(sources, { makeParents = true })
 	local source = path.join(sources, "dusk.json")
 	fs.writeStringToFile(source, DUSK)
@@ -27,8 +27,8 @@ test.case("theme add copies a usable file into the themes folder and warns about
 end)
 
 test.case("theme add refuses a malformed file and copies nothing", function(assert)
-	local root, run = testing.createHarness("theme-add-broken")
-	local sources = testing.directory("theme-broken-sources")
+	local root, run = OrionTesting.createHarness("theme-add-broken")
+	local sources = OrionTesting.directory("theme-broken-sources")
 	fs.createDirectory(sources, { makeParents = true })
 	local source = path.join(sources, "bad.json")
 	fs.writeStringToFile(source, '{"dark":{"canvas.background":"url(https://example.com/a.png)"}}')
@@ -47,7 +47,7 @@ test.case("theme add refuses a malformed file and copies nothing", function(asse
 end)
 
 test.case("theme list marks files that cannot be used, and theme remove deletes one", function(assert)
-	local root, run = testing.createHarness("theme-list")
+	local root, run = OrionTesting.createHarness("theme-list")
 	fs.createDirectory(path.join(root, "themes"), { makeParents = true })
 	fs.writeStringToFile(path.join(root, "themes", "bad.json"), "{")
 	fs.writeStringToFile(path.join(root, "themes", "dusk.json"), DUSK)
@@ -67,7 +67,7 @@ test.case("theme list marks files that cannot be used, and theme remove deletes 
 end)
 
 test.case("theme list says so when there are no theme files", function(assert)
-	local _, run = testing.createHarness("theme-empty")
+	local _, run = OrionTesting.createHarness("theme-empty")
 
 	assert.eq(run({ "theme", "list" }), "No theme files.")
 end)

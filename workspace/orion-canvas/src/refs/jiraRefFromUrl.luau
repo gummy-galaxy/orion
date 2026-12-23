@@ -1,7 +1,7 @@
-local orionCommon = require("@workspace/orion-common/src")
+local OrionCommon = require("@workspace/orion-common/src")
 
-type ResolvedRef = orionCommon.ResolvedRef
-type Source = orionCommon.Source
+type ResolvedRef = OrionCommon.ResolvedRef
+type Source = OrionCommon.Source
 
 local JIRA_KEY = "^%u[%u%d_]*%-%d+$"
 

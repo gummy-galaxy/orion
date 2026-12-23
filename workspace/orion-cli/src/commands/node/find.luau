@@ -1,22 +1,22 @@
 local cli = require("@batteries/cli")
 local json = require("@std/json")
 
+local OrionCanvas = require("@workspace/orion-canvas/src")
+local OrionCommon = require("@workspace/orion-common/src")
+local OrionStorage = require("@workspace/orion-storage/src")
 local addArgument = require("@root/arguments/addArgument")
 local context = require("@root/context")
 local joinWords = require("@root/output/joinWords")
-local orionCanvas = require("@workspace/orion-canvas/src")
-local orionCommon = require("@workspace/orion-common/src")
-local orionStorage = require("@workspace/orion-storage/src")
 
-local findItem = orionCanvas.findItem
-local findItems = orionCanvas.findItems
-local getLabel = orionCanvas.getLabel
-local getWorkspaceDir = orionStorage.getWorkspaceDir
-local getWorkspaces = orionStorage.getWorkspaces
-local isGroup = orionCanvas.isGroup
-local loadDoc = orionStorage.loadDoc
-local pad = orionCommon.pad
-local render = orionCanvas.render
+local findItem = OrionCanvas.findItem
+local findItems = OrionCanvas.findItems
+local getLabel = OrionCanvas.getLabel
+local getWorkspaceDir = OrionStorage.getWorkspaceDir
+local getWorkspaces = OrionStorage.getWorkspaces
+local isGroup = OrionCanvas.isGroup
+local loadDoc = OrionStorage.loadDoc
+local pad = OrionCommon.pad
+local render = OrionCanvas.render
 
 type Command = context.Command
 type Context = context.Context
@@ -36,7 +36,7 @@ local function getLimit(parser: cli.Parser): number
 	return number
 end
 
-local function writeJson(options: Context, result: orionCanvas.FindItemsResult, limit: number)
+local function writeJson(options: Context, result: OrionCanvas.FindItemsResult, limit: number)
 	local values: json.Array = {}
 
 	for _, hit in result.hits do
@@ -48,7 +48,7 @@ local function writeJson(options: Context, result: orionCanvas.FindItemsResult, 
 	options.write(json.serialize(json.object({ total = result.total, limit = limit, items = values }), true))
 end
 
-local function writeLines(options: Context, result: orionCanvas.FindItemsResult, showCanvas: boolean)
+local function writeLines(options: Context, result: OrionCanvas.FindItemsResult, showCanvas: boolean)
 	local lines: { string } = {}
 
 	for _, hit in result.hits do
@@ -81,7 +81,7 @@ local command: Command = {
 		local text = joinWords(parser:variadics(), "<text>")
 		local limit = getLimit(parser)
 		local allCanvases = parser:has("all-canvases")
-		local canvases: { orionCanvas.FindItemsCanvas } = {}
+		local canvases: { OrionCanvas.FindItemsCanvas } = {}
 
 		if allCanvases then
 			for _, entry in getWorkspaces(options.root).workspaces do

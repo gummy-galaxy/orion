@@ -1,11 +1,11 @@
+local OrionCommon = require("@workspace/orion-common/src")
 local encodeDocObject = require("@root/files/encodeDocObject")
-local orionCommon = require("@workspace/orion-common/src")
 local readCanvasFiles = require("@root/files/readCanvasFiles")
 local recoverCanvasWrite = require("@root/transactions/recoverCanvasWrite")
 local runWithLock = require("@root/transactions/runWithLock")
 local writeCanvasFiles = require("@root/files/writeCanvasFiles")
 
-type Doc = orionCommon.Doc
+type Doc = OrionCommon.Doc
 
 -- Writes a whole document as it is, without bumping its revision. Used to seed
 -- data and in tests. Files that can't be read are replaced without a backup.

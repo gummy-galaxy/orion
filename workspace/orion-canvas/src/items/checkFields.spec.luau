@@ -1,10 +1,10 @@
 local test = require("@std/test")
 
+local OrionCommon = require("@workspace/orion-common/src")
 local checkFields = require("@root/items/checkFields")
 local graphTypes = require("@root/types")
-local orionCommon = require("@workspace/orion-common/src")
 
-local fieldValues = orionCommon.fieldValues
+local fieldValues = OrionCommon.fieldValues
 
 test.case("checkFields accepts known values and empty values that clear a field", function(assert)
 	local accepted: { graphTypes.ItemFields } = {

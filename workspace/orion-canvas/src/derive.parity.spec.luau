@@ -3,20 +3,20 @@ local json = require("@std/json")
 local path = require("@std/path")
 local test = require("@std/test")
 
+local OrionCommon = require("@workspace/orion-common/src")
+local OrionTesting = require("@workspace/orion-testing/src")
 local derive = require("@root/derive")
 local graphTypes = require("@root/types")
-local orionCommon = require("@workspace/orion-common/src")
 local project = require("@repository/project")
-local testing = require("@workspace/orion-testing/src")
 
-local getStringField = orionCommon.getStringField
+local getStringField = OrionCommon.getStringField
 
 -- Each case was produced by the app's previous derive over a seeded random
 -- canvas, so these checks hold the Luau port to the rules the app used to run.
 local FIXTURE = path.join(project.WORKSPACE_PATH, "orion-canvas", "src", "derive.parity.json")
 
-local function buildDoc(case: json.Object): orionCommon.Doc
-	local nodes: { orionCommon.Item } = {}
+local function buildDoc(case: json.Object): OrionCommon.Doc
+	local nodes: { OrionCommon.Item } = {}
 	local links: { { string } } = {}
 
 	for _, raw in json.asArray(case.nodes) or {} do
@@ -25,10 +25,10 @@ local function buildDoc(case: json.Object): orionCommon.Doc
 		local parentId = getStringField(node.parentId)
 
 		if getStringField(node.type) == "cluster" then
-			table.insert(nodes, testing.group(id, id, parentId))
+			table.insert(nodes, OrionTesting.group(id, id, parentId))
 		else
 			local extra = json.object({ itemKind = getStringField(node.itemKind) :: string })
-			table.insert(nodes, testing.task(id, id, getStringField(node.status) :: string, parentId, extra))
+			table.insert(nodes, OrionTesting.task(id, id, getStringField(node.status) :: string, parentId, extra))
 		end
 	end
 
@@ -41,7 +41,7 @@ local function buildDoc(case: json.Object): orionCommon.Doc
 		})
 	end
 
-	return testing.createDoc(nodes, links)
+	return OrionTesting.createDoc(nodes, links)
 end
 
 -- Returns a description of the first difference, or nil when the maps hold the

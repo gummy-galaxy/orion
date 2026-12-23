@@ -1,15 +1,15 @@
 local json = require("@std/json")
 local test = require("@std/test")
 
+local OrionTesting = require("@workspace/orion-testing/src")
 local setRepository = require("@root/github/repositories/setRepository")
-local testing = require("@workspace/orion-testing/src")
 
 local function entry(doc: any, key: string): json.Object
 	return json.asObject(doc.repositories[key]) :: json.Object
 end
 
 test.case("a repository's former name and the name GitHub answered for it stay as aliases", function(assert)
-	local doc = testing.createDoc({})
+	local doc = OrionTesting.createDoc({})
 	setRepository(doc, nil, "1", "vocksel/orion", "first")
 	setRepository(doc, nil, "1", "gummy-galaxy/orion", "second")
 	setRepository(doc, nil, "1", "gummy-galaxy/orion", "third", "old-owner/orion")
@@ -24,7 +24,7 @@ test.case("a repository's former name and the name GitHub answered for it stay a
 end)
 
 test.case("a name another repository takes stops being an old repository's alias", function(assert)
-	local doc = testing.createDoc({})
+	local doc = OrionTesting.createDoc({})
 	setRepository(doc, nil, "1", "gummy-galaxy/orion", "first", "vocksel/orion")
 	setRepository(doc, nil, "2", "vocksel/orion", "second")
 
@@ -33,7 +33,7 @@ test.case("a name another repository takes stops being an old repository's alias
 end)
 
 test.case("an Enterprise repository is kept under its host", function(assert)
-	local doc = testing.createDoc({})
+	local doc = OrionTesting.createDoc({})
 	setRepository(doc, "GHE.example.com", "1", "team/app", "now")
 
 	assert.eq(entry(doc, "ghe.example.com/1").name, "team/app")

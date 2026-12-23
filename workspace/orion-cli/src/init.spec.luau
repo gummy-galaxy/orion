@@ -3,22 +3,22 @@ local json = require("@std/json")
 local path = require("@std/path")
 local test = require("@std/test")
 
+local OrionCanvas = require("@workspace/orion-canvas/src")
+local OrionCommon = require("@workspace/orion-common/src")
+local OrionStorage = require("@workspace/orion-storage/src")
+local OrionTesting = require("@workspace/orion-testing/src")
 local aliasTypes = require("@root/aliases/types")
 local buildTools = require("@root/mcp/catalog/buildTools")
 local cli = require("@root")
 local describeCommands = require("@root/describeCommands")
-local orionCanvas = require("@workspace/orion-canvas/src")
-local orionCommon = require("@workspace/orion-common/src")
-local orionStorage = require("@workspace/orion-storage/src")
 local serializeFailure = require("@root/output/serializeFailure")
-local testing = require("@workspace/orion-testing/src")
 
-local findRef = orionCanvas.findRef
-local getItem = orionCanvas.getItem
-local getVersion = orionCommon.getVersion
-local loadDoc = orionStorage.loadDoc
-local runTransaction = orionStorage.runTransaction
-local writeDoc = orionStorage.writeDoc
+local findRef = OrionCanvas.findRef
+local getItem = OrionCanvas.getItem
+local getVersion = OrionCommon.getVersion
+local loadDoc = OrionStorage.loadDoc
+local runTransaction = OrionStorage.runTransaction
+local writeDoc = OrionStorage.writeDoc
 
 -- The first capture of `pattern` in `text`, such as the id a command printed.
 local function capture(text: string, pattern: string): string
@@ -26,7 +26,7 @@ local function capture(text: string, pattern: string): string
 end
 
 test.case("help opens with the shared orientation and no MCP tool names", function(assert)
-	local _, run = testing.createHarness("help-orientation")
+	local _, run = OrionTesting.createHarness("help-orientation")
 	local text = run({ "help" })
 	assert.strContains(text, "canvas")
 	assert.strContains(text, "replaces its whole text")
@@ -35,7 +35,7 @@ test.case("help opens with the shared orientation and no MCP tool names", functi
 end)
 
 test.case("help --all lists every command with its options, and as JSON", function(assert)
-	local _, run = testing.createHarness("help-all")
+	local _, run = OrionTesting.createHarness("help-all")
 	local text = run({ "help", "--all" })
 	assert.strContains(text, "replaces its whole text")
 	assert.strContains(text, "card: Work items on the canvas")
@@ -106,7 +106,7 @@ test.case("every command declares its MCP tool, or why it has none", function(as
 end)
 
 test.case("ready lists startable work, most unblocking first", function(assert)
-	local _, run = testing.createHarness("ready")
+	local _, run = OrionTesting.createHarness("ready")
 	local text = run({ "next" })
 	assert.strContains(text, "ci")
 	assert.strContains(text, "unblocks 1")
@@ -114,7 +114,7 @@ test.case("ready lists startable work, most unblocking first", function(assert)
 end)
 
 test.case("add, link, and done change the shared data", function(assert)
-	local dir, run = testing.createHarness("edit")
+	local dir, run = OrionTesting.createHarness("edit")
 	local added = run({ "card", "create", "Write", "release", "notes", "--group", "ws" })
 	local id = capture(added, "^Added (%S+) · Write release notes")
 	run({ "link", "create", "pub", id })
@@ -127,7 +127,7 @@ test.case("add, link, and done change the shared data", function(assert)
 end)
 
 test.case("group create makes an empty group that cards can be added to by its id", function(assert)
-	local dir, run = testing.createHarness("group-create")
+	local dir, run = OrionTesting.createHarness("group-create")
 	local week = capture(run({ "group", "create", "Week", "1" }), "^Created group (%S+) · Week 1")
 	local monday = capture(run({ "group", "create", "Monday", "--in", week }), "^Created group (%S+) · Monday")
 	local ship = capture(run({ "card", "create", "Ship", "--group", week }), "^Added (%S+)")
@@ -139,18 +139,18 @@ test.case("group create makes an empty group that cards can be added to by its i
 end)
 
 test.case("group create prints the new group as JSON with the revision it made", function(assert)
-	local _, run = testing.createHarness("group-create-json")
+	local _, run = OrionTesting.createHarness("group-create-json")
 	local result = json.asObject(json.deserialize(run({ "group", "create", "Foundation", "--json" })) :: json.Value)
 	local made = if result then json.asObject(result.item) else nil
 	assert.eq(result and result.revision, 1)
-	assert.eq(testing.isRandomId(made and made.id), true)
+	assert.eq(OrionTesting.isRandomId(made and made.id), true)
 	assert.eq(made and made.kind, "group")
 	assert.eq(made and made.status, nil)
 	assert.eq(made and made.waitsOn, nil)
 end)
 
 test.case("a bare group label is not looked up as an id", function(assert)
-	local _, run = testing.createHarness("group-label")
+	local _, run = OrionTesting.createHarness("group-label")
 	run({ "group", "create", "Week", "1" })
 	assert.throwsWith('no item or group with id "Week 1"', function()
 		run({ "card", "create", "Ship", "--group", "Week 1" })
@@ -158,7 +158,7 @@ test.case("a bare group label is not looked up as an id", function(assert)
 end)
 
 test.case("group parses comma-separated ids with spaces and empty entries", function(assert)
-	local dir, run = testing.createHarness("group-items")
+	local dir, run = OrionTesting.createHarness("group-items")
 	run({ "group", "create", "Milestone", "--items", " ci, pub, , " })
 	local doc = loadDoc(dir)
 	assert.eq(doc.nodes[2].parentId, doc.nodes[3].parentId)
@@ -166,7 +166,7 @@ test.case("group parses comma-separated ids with spaces and empty entries", func
 end)
 
 test.case("group set arranges a group and node show reports it", function(assert)
-	local dir, run = testing.createHarness("arrange")
+	local dir, run = OrionTesting.createHarness("arrange")
 	local shown = json.asObject(json.deserialize(run({ "node", "show", "ws", "--json" })) :: json.Value)
 	assert.eq(shown and shown.arrange, "auto")
 	run({ "group", "set", "ws", "--arrange", "custom" })
@@ -183,7 +183,7 @@ test.case("group set arranges a group and node show reports it", function(assert
 end)
 
 test.case("set renames items and groups and reports the new labels", function(assert)
-	local dir, run = testing.createHarness("set-label")
+	local dir, run = OrionTesting.createHarness("set-label")
 	assert.eq(run({ "card", "set", "pub", "--label", "New item name" }), "Updated pub · New item name")
 	assert.eq(run({ "group", "set", "ws", "--label", "New group name" }), "Updated ws · New group name")
 	local doc = loadDoc(dir)
@@ -192,15 +192,15 @@ test.case("set renames items and groups and reports the new labels", function(as
 end)
 
 test.case("ingest refreshes pull request cards without any sources configured", function(assert)
-	local dir, run = testing.createHarness("ingest-refresh")
+	local dir, run = OrionTesting.createHarness("ingest-refresh")
 	local text = run({ "ingest" }, function(argv)
 		if argv[5]:find("pullRequests", 1, true) then
-			return testing.result(true, [[{"data":{"viewer":{"login":"vocksel","pullRequests":{"nodes":[]}}}}]])
+			return OrionTesting.result(true, [[{"data":{"viewer":{"login":"vocksel","pullRequests":{"nodes":[]}}}}]])
 		elseif argv[5]:find("search(", 1, true) then
-			return testing.result(true, [[{"data":{"search":{"nodes":[]}}}]])
+			return OrionTesting.result(true, [[{"data":{"search":{"nodes":[]}}}]])
 		end
 
-		return testing.result(
+		return OrionTesting.result(
 			true,
 			[[{"data":{"p1":{"pullRequest":{"number":658,"title":"Report release health to PostHog","url":"u",]]
 				.. [["state":"MERGED","isDraft":false,"reviewDecision":null,]]
@@ -226,12 +226,12 @@ end)
 local function refreshRunner(state: string)
 	return function(argv: { string })
 		if argv[5]:find("pullRequests", 1, true) then
-			return testing.result(true, [[{"data":{"viewer":{"login":"vocksel","pullRequests":{"nodes":[]}}}}]])
+			return OrionTesting.result(true, [[{"data":{"viewer":{"login":"vocksel","pullRequests":{"nodes":[]}}}}]])
 		elseif argv[5]:find("search(", 1, true) then
-			return testing.result(true, [[{"data":{"search":{"nodes":[]}}}]])
+			return OrionTesting.result(true, [[{"data":{"search":{"nodes":[]}}}]])
 		end
 
-		return testing.result(
+		return OrionTesting.result(
 			true,
 			[[{"data":{"p1":{"pullRequest":{"number":658,"title":"t","url":"u","state":"]]
 				.. state
@@ -244,7 +244,7 @@ end
 test.case(
 	"ingest defers a card whose pull request closed and resumes it when the pull request reopens",
 	function(assert)
-		local dir, run = testing.createHarness("ingest-closed")
+		local dir, run = OrionTesting.createHarness("ingest-closed")
 		assert.strContains(run({ "ingest" }, refreshRunner("CLOSED")), "ci: active → deferred")
 		assert.eq(loadDoc(dir).nodes[2].data.deferredByClosedPull, true)
 		assert.strContains(run({ "ingest" }, refreshRunner("OPEN")), "ci: deferred → review")
@@ -254,22 +254,22 @@ test.case(
 )
 
 test.case("sync is gone, since ingest refreshes pull requests", function(assert)
-	local _, run = testing.createHarness("sync-removed")
+	local _, run = OrionTesting.createHarness("sync-removed")
 	assert.throwsWith("Unknown command: sync", function()
 		run({ "sync" })
 	end)
 end)
 
 test.case("ingest --dry-run leaves the data alone", function(assert)
-	local dir, run = testing.createHarness("dry")
+	local dir, run = OrionTesting.createHarness("dry")
 	run({ "ingest", "--dry-run" }, function(argv)
 		if argv[5]:find("pullRequests", 1, true) then
-			return testing.result(true, [[{"data":{"viewer":{"login":"vocksel","pullRequests":{"nodes":[]}}}}]])
+			return OrionTesting.result(true, [[{"data":{"viewer":{"login":"vocksel","pullRequests":{"nodes":[]}}}}]])
 		elseif argv[5]:find("search(", 1, true) then
-			return testing.result(true, [[{"data":{"search":{"nodes":[]}}}]])
+			return OrionTesting.result(true, [[{"data":{"search":{"nodes":[]}}}]])
 		end
 
-		return testing.result(
+		return OrionTesting.result(
 			true,
 			[[{"data":{"p1":{"pullRequest":{"number":658,"title":"t","url":"u","state":"MERGED","isDraft":false,]]
 				.. [["reviewRequests":{"totalCount":0}}}}}]]
@@ -280,7 +280,7 @@ test.case("ingest --dry-run leaves the data alone", function(assert)
 end)
 
 test.case("matches reads stored suggestions without a runner", function(assert)
-	local dir, run = testing.createHarness("matches")
+	local dir, run = OrionTesting.createHarness("matches")
 	runTransaction(dir, function(doc)
 		doc.github = json.object({
 			viewer = "vocksel",
@@ -303,11 +303,11 @@ test.case("matches reads stored suggestions without a runner", function(assert)
 end)
 
 test.case("ingest records unplaced authored pulls without adding review request cards", function(assert)
-	local dir, run = testing.createHarness("review")
+	local dir, run = OrionTesting.createHarness("review")
 	local isSearched = false
 	local output = run({ "ingest" }, function(argv)
 		if argv[5]:find("pullRequests", 1, true) then
-			return testing.result(
+			return OrionTesting.result(
 				true,
 				[[{"data":{"viewer":{"login":"vocksel","pullRequests":{"nodes":[{"number":670,]]
 					.. [["title":"Add release health dashboard","url":"u670","state":"OPEN","isDraft":false,]]
@@ -318,7 +318,7 @@ test.case("ingest records unplaced authored pulls without adding review request 
 			isSearched = true
 		end
 
-		return testing.result(true, [[{"data":{"p1":{"pullRequest":null}}}]])
+		return OrionTesting.result(true, [[{"data":{"p1":{"pullRequest":null}}}]])
 	end)
 	assert.eq(isSearched, false)
 	assert.eq(output:find("Review requests", 1, true), nil)
@@ -333,7 +333,7 @@ test.case("ingest records unplaced authored pulls without adding review request 
 end)
 
 test.case("set puts a cover and background on a group, and needs the cover image in the workspace", function(assert)
-	local dir, run = testing.createHarness("set-group-style")
+	local dir, run = OrionTesting.createHarness("set-group-style")
 	assert.throws(function()
 		run({ "group", "set", "ws", "--cover", "image-missing.png" })
 	end)
@@ -351,7 +351,7 @@ test.case("set puts a cover and background on a group, and needs the cover image
 end)
 
 test.case("set attaches a GitHub issue from a URL and fills in an empty repository", function(assert)
-	local dir, run = testing.createHarness("attach-issue")
+	local dir, run = OrionTesting.createHarness("attach-issue")
 	assert.strContains(
 		run({ "card", "set", "pub", "--ref", "https://github.com/Roblox/avatar/issues/3" }),
 		"Updated pub · Publish v2.6.0"
@@ -363,7 +363,7 @@ test.case("set attaches a GitHub issue from a URL and fills in an empty reposito
 end)
 
 test.case("set keeps the repository an item already has when a ref names another", function(assert)
-	local dir, run = testing.createHarness("attach-keeps-repo")
+	local dir, run = OrionTesting.createHarness("attach-keeps-repo")
 	run({ "card", "set", "ci", "--ref", "https://github.com/Roblox/avatar/issues/3" })
 	local item = loadDoc(dir).nodes[2]
 	assert.eq(item.data.repo, "flipbook-labs/flipbook")
@@ -371,7 +371,7 @@ test.case("set keeps the repository an item already has when a ref names another
 end)
 
 test.case("add attaches a pull request URL as a pr card", function(assert)
-	local dir, run = testing.createHarness("add-ref")
+	local dir, run = OrionTesting.createHarness("add-ref")
 	assert.strContains(
 		run({ "card", "create", "Write", "notes", "--group", "ws", "--ref", "https://github.com/Roblox/avatar/pull/9" }),
 		"· Write notes"
@@ -383,7 +383,7 @@ test.case("add attaches a pull request URL as a pr card", function(assert)
 end)
 
 test.case("set attaches Jira issues by source:key through a configured source", function(assert)
-	local dir, run = testing.createHarness("attach-jira")
+	local dir, run = OrionTesting.createHarness("attach-jira")
 	run({
 		"source",
 		"add",
@@ -404,7 +404,7 @@ test.case("set attaches Jira issues by source:key through a configured source", 
 end)
 
 test.case("a ref that cannot be resolved writes nothing", function(assert)
-	local dir, run = testing.createHarness("attach-invalid")
+	local dir, run = OrionTesting.createHarness("attach-invalid")
 	local before = loadDoc(dir).revision
 	assert.throwsWith(
 		"no source recognizes https://git.example.org/a/b/pull/1; add its GitHub or Jira source first, or use source:key",
@@ -420,7 +420,7 @@ test.case("a ref that cannot be resolved writes nothing", function(assert)
 end)
 
 test.case("group set rejects item-only fields and card set rejects groups", function(assert)
-	local dir, run = testing.createHarness("set-groups")
+	local dir, run = OrionTesting.createHarness("set-groups")
 	assert.throwsWith("Unknown argument: note", function()
 		run({ "group", "set", "ws", "--note", "Remember" })
 	end)
@@ -440,7 +440,7 @@ test.case("group set rejects item-only fields and card set rejects groups", func
 end)
 
 test.case("card create and set take a pull request through ref, not pr", function(assert)
-	local dir, run = testing.createHarness("removed-pr")
+	local dir, run = OrionTesting.createHarness("removed-pr")
 	assert.throwsWith("Unknown argument: pr", function()
 		run({ "card", "set", "pub", "--repo", "Roblox/avatar", "--pr", "4" })
 	end)
@@ -453,11 +453,11 @@ test.case("card create and set take a pull request through ref, not pr", functio
 end)
 
 test.case("ingest attaches a new pull request to the card its branch was recorded on", function(assert)
-	local dir, run = testing.createHarness("attach-branch")
+	local dir, run = OrionTesting.createHarness("attach-branch")
 	run({ "card", "set", "pub", "--ref", "branch:flipbook-labs/flipbook@feature/a" })
 	local text = run({ "ingest" }, function(argv)
 		if argv[5]:find("pullRequests", 1, true) then
-			return testing.result(
+			return OrionTesting.result(
 				true,
 				[[{"data":{"viewer":{"login":"vocksel","pullRequests":{"nodes":[{"number":670,]]
 					.. [["title":"Add release health dashboard","url":"u670","state":"OPEN","isDraft":false,]]
@@ -466,7 +466,7 @@ test.case("ingest attaches a new pull request to the card its branch was recorde
 					.. [["repository":{"name":"flipbook","owner":{"login":"flipbook-labs"}}}]}}}}]]
 			)
 		elseif argv[5]:find("search(", 1, true) then
-			return testing.result(true, [[{"data":{"search":{"nodes":[]}}}]])
+			return OrionTesting.result(true, [[{"data":{"search":{"nodes":[]}}}]])
 		end
 
 		-- The branch match is fetched in full before it's attached.
@@ -475,7 +475,7 @@ test.case("ingest attaches a new pull request to the card its branch was recorde
 		)
 
 		if alias then
-			return testing.result(
+			return OrionTesting.result(
 				true,
 				`\{"data":\{"{alias}":\{"pullRequest":\{"number":670,"title":"Add release health dashboard",`
 					.. `"url":"u670","state":"OPEN","isDraft":false,"headRefName":"feature/a",`
@@ -483,7 +483,7 @@ test.case("ingest attaches a new pull request to the card its branch was recorde
 			)
 		end
 
-		return testing.result(true, [[{"data":{"p1":{"pullRequest":null}}}]])
+		return OrionTesting.result(true, [[{"data":{"p1":{"pullRequest":null}}}]])
 	end)
 
 	assert.strContains(text, "attached flipbook-labs/flipbook#670 to pub")
@@ -493,7 +493,7 @@ test.case("ingest attaches a new pull request to the card its branch was recorde
 end)
 
 test.case("group create wraps items, and the old bare group form is gone", function(assert)
-	local dir, run = testing.createHarness("group-add")
+	local dir, run = OrionTesting.createHarness("group-add")
 	assert.strContains(run({ "group", "create", "Things", "to", "remove", "--items", "ci" }), "Grouped into")
 	assert.strContains(run({ "group", "create", "Ship", "it", "--items", "pub" }), "Grouped into")
 	assert.throwsWith("Unknown command: Ship", function()
@@ -513,7 +513,7 @@ test.case("group create wraps items, and the old bare group form is gone", funct
 end)
 
 test.case("group remove previews and removes a group with everything inside", function(assert)
-	local dir, run = testing.createHarness("group-remove")
+	local dir, run = OrionTesting.createHarness("group-remove")
 	local outside = capture(run({ "card", "create", "Outside", "--group", "ws" }), "^Added (%S+)")
 	run({ "group", "create", "Inner", "--items", outside })
 	local before = loadDoc(dir).revision
@@ -533,14 +533,14 @@ test.case("group remove previews and removes a group with everything inside", fu
 end)
 
 test.case("node remove still points groups at group ungroup or group remove", function(assert)
-	local _, run = testing.createHarness("remove-group-hint")
+	local _, run = OrionTesting.createHarness("remove-group-hint")
 	assert.throwsWith('"ws" is a group; use group ungroup or group remove instead', function()
 		run({ "node", "remove", "ws" })
 	end)
 end)
 
 test.case("ref remove takes a ref off by its key or URL", function(assert)
-	local dir, run = testing.createHarness("ref-remove")
+	local dir, run = OrionTesting.createHarness("ref-remove")
 	run({ "card", "set", "ci", "--ref", "https://github.com/Roblox/avatar/issues/3" })
 	assert.eq(run({ "ref", "remove", "ci", "FLIPBOOK-LABS/flipbook#658" }), "Updated ci · Report release health")
 	local item = loadDoc(dir).nodes[2]
@@ -559,7 +559,7 @@ test.case("ref remove takes a ref off by its key or URL", function(assert)
 end)
 
 test.case("flat command names and --workspace are gone, and help uses the noun form", function(assert)
-	local _, run = testing.createHarness("noun-names")
+	local _, run = OrionTesting.createHarness("noun-names")
 	assert.throwsWith("Unknown command: list", function()
 		run({ "list" })
 	end)
@@ -578,7 +578,7 @@ test.case("flat command names and --workspace are gone, and help uses the noun f
 end)
 
 test.case("node query sorts and pages its matches", function(assert)
-	local _, run = testing.createHarness("query-page")
+	local _, run = OrionTesting.createHarness("query-page")
 	local sorted = json.asArray(
 		json.deserialize(run({ "node", "query", "--where", [[group = "ws"]], "--sort", "-label", "--json" })) :: json.Value
 	)
@@ -604,7 +604,7 @@ test.case("node query sorts and pages its matches", function(assert)
 end)
 
 test.case("node find matches labels, refs, and notes, label matches first", function(assert)
-	local _, run = testing.createHarness("find-rank")
+	local _, run = OrionTesting.createHarness("find-rank")
 	run({ "card", "set", "pub", "--note", "Needs the release checklist" })
 	local found = json.asObject(json.deserialize(run({ "node", "find", "release", "--json" })) :: json.Value)
 	assert.eq(found and found.total, 3)
@@ -627,7 +627,7 @@ test.case("node find matches labels, refs, and notes, label matches first", func
 end)
 
 test.case("node find --all-canvases searches every canvas", function(assert)
-	local _, run, setWorkspace = testing.createHarness("find-canvases")
+	local _, run, setWorkspace = OrionTesting.createHarness("find-canvases")
 	run({ "canvas", "create", "other" })
 	setWorkspace("other")
 	run({ "card", "create", "Release", "notes" })
@@ -641,7 +641,7 @@ test.case("node find --all-canvases searches every canvas", function(assert)
 end)
 
 test.case("selectors name an item by label, ref, or pr and must match exactly one", function(assert)
-	local _, run = testing.createHarness("selectors")
+	local _, run = OrionTesting.createHarness("selectors")
 	local function idOf(selector: string): any
 		local shown = json.asObject(json.deserialize(run({ "node", "show", selector, "--json" })) :: json.Value)
 		return shown and shown.id
@@ -664,7 +664,7 @@ test.case("selectors name an item by label, ref, or pr and must match exactly on
 end)
 
 test.case("selectors work in writes and report the ids they resolved to", function(assert)
-	local dir, run = testing.createHarness("selector-writes")
+	local dir, run = OrionTesting.createHarness("selector-writes")
 	assert.eq(run({ "card", "set", `label:"Publish v2.6.0"`, "--label", "Ship v2.6.0" }), "Updated pub · Ship v2.6.0")
 	assert.eq(run({ "card", "done", "ref:flipbook-labs/flipbook#658" }), "Done: ci · Report release health")
 	assert.eq(run({ "link", "create", "ci", `label:"Ship v2.6.0"`, "--related" }), "ci and pub are related")
@@ -674,7 +674,7 @@ test.case("selectors work in writes and report the ids they resolved to", functi
 end)
 
 test.case("--version prints the version and build commit the MCP server reports", function(assert)
-	local _, run = testing.createHarness("version")
+	local _, run = OrionTesting.createHarness("version")
 	assert.eq(run({ "--version" }), `orion {getVersion()}`)
 end)
 
@@ -704,7 +704,7 @@ test.case("every command takes --json", function(assert)
 end)
 
 test.case("help --json describes one command", function(assert)
-	local _, run = testing.createHarness("help-json-topic")
+	local _, run = OrionTesting.createHarness("help-json-topic")
 	local value = json.asObject(json.deserialize(run({ "help", "card", "create", "--json" })) :: json.Value)
 	assert.eq(value and value.name, "orion card create")
 	assert.eq(value and value.help, "Add a work item")
@@ -717,8 +717,8 @@ local SAMPLE_ALIASES: { aliasTypes.Alias } = {
 }
 
 test.case("an old command name runs the new command and notices only on stderr", function(assert)
-	local dir = testing.directory("alias-execute")
-	writeDoc(dir, testing.createDoc({ testing.group("ws", "Release") }))
+	local dir = OrionTesting.directory("alias-execute")
+	writeDoc(dir, OrionTesting.createDoc({ OrionTesting.group("ws", "Release") }))
 	local output: { string } = {}
 	local notices: { string } = {}
 
@@ -753,8 +753,11 @@ test.case("an old command name runs the new command and notices only on stderr",
 end)
 
 test.case("the renamed verbs still run under their old names", function(assert)
-	local dir = testing.directory("alias-verbs")
-	writeDoc(dir, testing.createDoc({ testing.group("ws", "Release"), testing.task("ci", "Fix CI", "todo") }))
+	local dir = OrionTesting.directory("alias-verbs")
+	writeDoc(
+		dir,
+		OrionTesting.createDoc({ OrionTesting.group("ws", "Release"), OrionTesting.task("ci", "Fix CI", "todo") })
+	)
 	local output: { string } = {}
 	local notices: { string } = {}
 
@@ -790,7 +793,7 @@ local function getFailure(run: (args: { string }, ...any) -> string, args: { str
 end
 
 test.case("failures a script can act on carry a code in their JSON error", function(assert)
-	local _, run = testing.createHarness("failure-codes")
+	local _, run = OrionTesting.createHarness("failure-codes")
 	run({ "card", "create", "Publish v2.6.0" })
 
 	local stale = getFailure(run, { "card", "done", "pub", "--if-revision", "0", "--json" })
@@ -814,7 +817,7 @@ test.case("failures a script can act on carry a code in their JSON error", funct
 end)
 
 test.case("a command reports its name and the flag names it was given, never values", function(assert)
-	local dir = testing.directory("command-telemetry")
+	local dir = OrionTesting.directory("command-telemetry")
 	local reported: { { command: string, flags: string } } = {}
 	local function run(argv: { string })
 		cli.execute(argv, {

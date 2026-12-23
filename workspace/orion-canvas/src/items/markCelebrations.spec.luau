@@ -1,13 +1,13 @@
 local test = require("@std/test")
 
+local OrionTesting = require("@workspace/orion-testing/src")
 local getRecordedStatuses = require("@root/items/getRecordedStatuses")
 local markCelebrations = require("@root/items/markCelebrations")
-local testing = require("@workspace/orion-testing/src")
 
-local task = testing.task
+local task = OrionTesting.task
 
 test.case("markCelebrations flags a card that turns done and clears the flag when it reopens", function(assert)
-	local doc = testing.createDoc({ task("a", "A", "active"), task("b", "B", "done") })
+	local doc = OrionTesting.createDoc({ task("a", "A", "active"), task("b", "B", "done") })
 	local previous = getRecordedStatuses(doc)
 	doc.nodes[1].data.status = "done"
 	markCelebrations(doc, previous)
@@ -21,7 +21,7 @@ test.case("markCelebrations flags a card that turns done and clears the flag whe
 end)
 
 test.case("markCelebrations keeps a flag until the card is reopened, and skips new cards and notes", function(assert)
-	local doc = testing.createDoc({
+	local doc = OrionTesting.createDoc({
 		task("a", "A", "done", nil, { celebrate = true }),
 		task("created", "Created done", "done"),
 		task("n", "Note", "todo", nil, { itemKind = "note" }),

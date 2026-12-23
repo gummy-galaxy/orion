@@ -1,15 +1,15 @@
 local json = require("@std/json")
 local time = require("@std/time")
 
+local OrionCommon = require("@workspace/orion-common/src")
 local describeTools = require("@root/mcp/catalog/describeTools")
 local findTool = require("@root/mcp/catalog/findTool")
 local getToolArgv = require("@root/mcp/catalog/getToolArgv")
 local mcpTypes = require("@root/mcp/types")
 local orientation = require("@root/orientation")
-local orionCommon = require("@workspace/orion-common/src")
 local serializeFailure = require("@root/output/serializeFailure")
 
-local getVersion = orionCommon.getVersion
+local getVersion = OrionCommon.getVersion
 
 type Hooks = mcpTypes.Hooks
 type Run = mcpTypes.Run

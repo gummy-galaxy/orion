@@ -1,17 +1,17 @@
 local fs = require("@std/fs")
 
+local OrionCommon = require("@workspace/orion-common/src")
 local adapterTypes = require("@root/types")
 local claudeTypes = require("@root/claude/types")
 local getClaudeDir = require("@root/claude/getClaudeDir")
-local orionCommon = require("@workspace/orion-common/src")
 local parseTranscript = require("@root/claude/parseTranscript")
 local readLiveSessions = require("@root/claude/readLiveSessions")
 local readTail = require("@root/claude/readTail")
 
 type Session = adapterTypes.Session
 type SessionState = adapterTypes.SessionState
-type Source = orionCommon.Source
-type CommandRunner = orionCommon.CommandRunner
+type Source = OrionCommon.Source
+type CommandRunner = OrionCommon.CommandRunner
 type Transcript = claudeTypes.Transcript
 -- A transcript as last read, with the size and modification time it had.
 type Read = { size: number, modified: number, transcript: Transcript }

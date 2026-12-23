@@ -1,6 +1,6 @@
-local orionCommon = require("@workspace/orion-common/src")
+local OrionCommon = require("@workspace/orion-common/src")
 
-type LogEntry = orionCommon.LogEntry
+type LogEntry = OrionCommon.LogEntry
 
 -- The entries attached to one card, in the order they were appended.
 local function getCardEntries(entries: { LogEntry }, id: string): { LogEntry }

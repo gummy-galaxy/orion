@@ -1,14 +1,14 @@
 local json = require("@std/json")
 
+local OrionCommon = require("@workspace/orion-common/src")
 local applyOperation = require("@root/operations/applyOperation")
 local operationTypes = require("@root/operations/types")
-local orionCommon = require("@workspace/orion-common/src")
 local restoreDoc = require("@root/operations/restoreDoc")
 
-local getErrorCode = orionCommon.getErrorCode
-local getErrorText = orionCommon.getErrorText
+local getErrorCode = OrionCommon.getErrorCode
+local getErrorText = OrionCommon.getErrorText
 
-type Doc = orionCommon.Doc
+type Doc = OrionCommon.Doc
 type Operation = operationTypes.Operation
 type Restore = operationTypes.Restore
 
@@ -18,7 +18,7 @@ export type Rejection = {
 	rejected: true,
 	index: number,
 	op: string,
-	code: orionCommon.ErrorCode?,
+	code: OrionCommon.ErrorCode?,
 	message: string,
 }
 

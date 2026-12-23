@@ -1,11 +1,11 @@
+local OrionCommon = require("@workspace/orion-common/src")
 local getItem = require("@root/items/getItem")
 local isGroup = require("@root/groups/isGroup")
 local linkItems = require("@root/links/linkItems")
-local orionCommon = require("@workspace/orion-common/src")
 local unlinkItems = require("@root/links/unlinkItems")
 
-type Doc = orionCommon.Doc
-type Link = orionCommon.Link
+type Doc = OrionCommon.Doc
+type Link = OrionCommon.Link
 
 -- Replaces the link between two items with two links through a third, keeping
 -- its kind.

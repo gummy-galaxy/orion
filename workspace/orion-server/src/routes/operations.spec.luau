@@ -2,12 +2,12 @@ local json = require("@std/json")
 local net = require("@lute/net/server")
 local test = require("@std/test")
 
+local OrionStorage = require("@workspace/orion-storage/src")
+local OrionTesting = require("@workspace/orion-testing/src")
 local createRouter = require("@root/routes/createRouter")
-local orionStorage = require("@workspace/orion-storage/src")
-local testing = require("@workspace/orion-testing/src")
 
-local loadDoc = orionStorage.loadDoc
-local writeDoc = orionStorage.writeDoc
+local loadDoc = OrionStorage.loadDoc
+local writeDoc = OrionStorage.writeDoc
 
 local function createRequest(method: string, route: string, value: json.Object?): net.ReceivedRequest
 	return {
@@ -24,7 +24,7 @@ local function decodeResponse(response): json.Object
 end
 
 local function createTestRouter(name: string)
-	local root = testing.directory(name)
+	local root = OrionTesting.directory(name)
 	local status = json.object({ state = "idle" })
 	local router = createRouter(root, "default", {
 		getStatus = function()
@@ -38,10 +38,10 @@ local function createTestRouter(name: string)
 
 	writeDoc(
 		root,
-		testing.createDoc({
-			testing.group("ws", "Release"),
-			testing.task("ci", "Report release health", "active", "ws"),
-			testing.task("pub", "Publish v2.6.0", "todo", "ws"),
+		OrionTesting.createDoc({
+			OrionTesting.group("ws", "Release"),
+			OrionTesting.task("ci", "Report release health", "active", "ws"),
+			OrionTesting.task("pub", "Publish v2.6.0", "todo", "ws"),
 		}, { { "ci", "pub" } })
 	)
 
@@ -50,7 +50,7 @@ end
 
 -- The saved file's bytes, so a refused change is shown to leave the file alone.
 local function savedText(root: string): string
-	return testing.readCanvasText(root)
+	return OrionTesting.readCanvasText(root)
 end
 
 local function edits(text: string): json.Object

@@ -1,7 +1,7 @@
 local test = require("@std/test")
 
+local OrionTesting = require("@workspace/orion-testing/src")
 local getAuthoredOpenAsync = require("@root/github/api/getAuthoredOpenAsync")
-local testing = require("@workspace/orion-testing/src")
 
 test.case("authored pull requests include every page", function(assert)
 	local calls = 0
@@ -10,7 +10,7 @@ test.case("authored pull requests include every page", function(assert)
 		local query = argv[#argv]
 		if calls == 1 then
 			assert.eq(query:find("after:", 1, true), nil)
-			return testing.result(
+			return OrionTesting.result(
 				true,
 				[[{"data":{"viewer":{"login":"vocksel","pullRequests":{"nodes":[{"number":1,"state":"OPEN",]]
 					.. [["url":"u1","repository":{"name":"orion","owner":{"login":"vocksel"}}}],]]
@@ -18,7 +18,7 @@ test.case("authored pull requests include every page", function(assert)
 			)
 		end
 		assert.strContains(query, 'after: "next"')
-		return testing.result(
+		return OrionTesting.result(
 			true,
 			[[{"data":{"viewer":{"login":"vocksel","pullRequests":{"nodes":[{"number":2,"state":"OPEN","url":"u2",]]
 				.. [["repository":{"name":"orion","owner":{"login":"vocksel"}}}],]]
@@ -40,10 +40,10 @@ test.case("authored pull requests use light fields and halve a page that times o
 		assert.eq(query:find("mergeStateStatus", 1, true), nil)
 
 		if #sizes < 3 then
-			return testing.result(false, "", "gh: HTTP 502")
+			return OrionTesting.result(false, "", "gh: HTTP 502")
 		end
 
-		return testing.result(
+		return OrionTesting.result(
 			true,
 			[[{"data":{"viewer":{"login":"vocksel","pullRequests":{"nodes":[{"number":1,"state":"OPEN","url":"u1",]]
 				.. [["repository":{"name":"orion","owner":{"login":"vocksel"}}}],]]
@@ -58,7 +58,7 @@ end)
 test.case("authored pull requests raise once the smallest page times out", function(assert)
 	assert.throws(function()
 		getAuthoredOpenAsync(function()
-			return testing.result(false, "", "gh: HTTP 502")
+			return OrionTesting.result(false, "", "gh: HTTP 502")
 		end)
 	end)
 end)

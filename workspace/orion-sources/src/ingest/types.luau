@@ -1,9 +1,9 @@
+local OrionCommon = require("@workspace/orion-common/src")
 local adapterTypes = require("@root/types")
 local githubTypes = require("@root/github/types")
-local orionCommon = require("@workspace/orion-common/src")
 
 type Record = adapterTypes.Record
-type Source = orionCommon.Source
+type Source = OrionCommon.Source
 
 export type SourceReport = { id: string, added: number, updated: number, linked: number, failed: string? }
 -- What one adapter's refresh of the cards already on the canvas changed, or why

@@ -1,15 +1,15 @@
 local cli = require("@batteries/cli")
 local json = require("@std/json")
 
+local OrionCommon = require("@workspace/orion-common/src")
+local OrionStorage = require("@workspace/orion-storage/src")
 local addArgument = require("@root/arguments/addArgument")
 local batchEdit = require("@root/edits/batchEdit")
 local context = require("@root/context")
-local orionCommon = require("@workspace/orion-common/src")
-local orionStorage = require("@workspace/orion-storage/src")
 local requestedRevision = require("@root/arguments/requestedRevision")
 
-local getRunningRuntime = orionStorage.getRunningRuntime
-local isProcessAlive = orionCommon.isProcessAlive
+local getRunningRuntime = OrionStorage.getRunningRuntime
+local isProcessAlive = OrionCommon.isProcessAlive
 
 type Command = context.Command
 type Context = context.Context

@@ -18,11 +18,11 @@ local path = require("@std/path")
 local process = require("@std/process")
 local system = require("@std/system")
 
-local orionCommon = require("@workspace/orion-common/src")
+local OrionCommon = require("@workspace/orion-common/src")
 local project = require("@repository/project")
 
-local run = orionCommon.run
-local runScript = orionCommon.runScript
+local run = OrionCommon.run
+local runScript = OrionCommon.runScript
 
 local BUILD_INFO_PATH = path.join(project.COMMON_PATH, "src", "buildInfo.luau")
 -- The commit buildInfo.luau is checked in with. Builds stamp their own commit

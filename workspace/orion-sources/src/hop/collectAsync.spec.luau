@@ -1,26 +1,26 @@
 local test = require("@std/test")
 
+local OrionCommon = require("@workspace/orion-common/src")
+local OrionTesting = require("@workspace/orion-testing/src")
 local collectAsync = require("@root/hop/collectAsync")
-local orionCommon = require("@workspace/orion-common/src")
-local testing = require("@workspace/orion-testing/src")
 
-type Source = orionCommon.Source
+type Source = OrionCommon.Source
 
 local NOW = "2026-10-04T00:00:00Z"
 
 test.case("hop adapter merges worktree and session activity without writing cards", function(assert)
-	local doc = testing.createDoc({})
+	local doc = OrionTesting.createDoc({})
 	local source: Source = { id = "hop", kind = "hop" }
 	local records = collectAsync(source, function(argv)
 		if argv[2] == "list" then
-			return testing.result(
+			return OrionTesting.result(
 				true,
 				'{"worktrees":[{"branch":"feature/ABC-1","onDefaultBranch":false,"lastActivity":1791072000,'
 					.. '"repository":{"name":"owner/repo"}}]}'
 			)
 		end
 
-		return testing.result(
+		return OrionTesting.result(
 			true,
 			'[{"title":"Inspect","repository":"owner/repo","branch":"feature/ABC-1","updatedAt":1791072000}]'
 		)

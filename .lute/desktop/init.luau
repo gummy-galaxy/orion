@@ -22,13 +22,13 @@
 local process = require("@std/process")
 local system = require("@std/system")
 
-local orionCommon = require("@workspace/orion-common/src")
+local OrionCommon = require("@workspace/orion-common/src")
 local prepareSidecar = require("@self/sidecar")
 local project = require("@repository/project")
 local writeAcknowledgements = require("@self/acknowledgements")
 
-local run = orionCommon.run
-local runScript = orionCommon.runScript
+local run = OrionCommon.run
+local runScript = OrionCommon.runScript
 
 local bundle = if system.macos then "dmg" elseif system.win32 then "nsis" else "deb"
 

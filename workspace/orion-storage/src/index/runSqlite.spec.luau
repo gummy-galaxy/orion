@@ -3,14 +3,14 @@ local json = require("@std/json")
 local path = require("@std/path")
 local test = require("@std/test")
 
-local orionCommon = require("@workspace/orion-common/src")
+local OrionCommon = require("@workspace/orion-common/src")
+local OrionTesting = require("@workspace/orion-testing/src")
 local runSqlite = require("@root/index/runSqlite")
-local testing = require("@workspace/orion-testing/src")
 
-local ensureDirectory = orionCommon.ensureDirectory
+local ensureDirectory = OrionCommon.ensureDirectory
 
 local function createDatabase(name: string): string
-	local dir = testing.directory(name)
+	local dir = OrionTesting.directory(name)
 	ensureDirectory(dir)
 	return tostring(path.join(dir, "test.sqlite"))
 end

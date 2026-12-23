@@ -2,24 +2,24 @@ local fs = require("@std/fs")
 local path = require("@std/path")
 local test = require("@std/test")
 
+local OrionTesting = require("@workspace/orion-testing/src")
 local getTelemetryStatus = require("@root/getTelemetryStatus")
 local readTelemetryConsent = require("@root/readTelemetryConsent")
-local testing = require("@workspace/orion-testing/src")
 local writeTelemetryConsent = require("@root/writeTelemetryConsent")
 
 test.case("a machine with no telemetry.json is undecided", function(assert)
-	local root = testing.directory("telemetry-undecided")
+	local root = OrionTesting.directory("telemetry-undecided")
 
 	assert.eq(readTelemetryConsent(root).choice, "undecided")
 	assert.eq(getTelemetryStatus(root, {}).enabled, false)
 end)
 
 test.case("opting in creates an install id that opting out and back in keeps", function(assert)
-	local root = testing.directory("telemetry-opt-in")
+	local root = OrionTesting.directory("telemetry-opt-in")
 
 	local first = writeTelemetryConsent(root, true)
 	assert.eq(first.choice, "on")
-	assert.eq(testing.isRandomId(first.installId), true)
+	assert.eq(OrionTesting.isRandomId(first.installId), true)
 	assert.eq(writeTelemetryConsent(root, true).installId, first.installId)
 	assert.eq(readTelemetryConsent(root).installId, first.installId)
 	assert.eq(getTelemetryStatus(root, {}).enabled, true)
@@ -33,7 +33,7 @@ test.case("opting in creates an install id that opting out and back in keeps", f
 end)
 
 test.case("an override keeps an opted-in machine from sending", function(assert)
-	local root = testing.directory("telemetry-override")
+	local root = OrionTesting.directory("telemetry-override")
 	writeTelemetryConsent(root, true)
 
 	local status = getTelemetryStatus(root, { DO_NOT_TRACK = "1" })
@@ -44,7 +44,7 @@ test.case("an override keeps an opted-in machine from sending", function(assert)
 end)
 
 test.case("an unreadable or half-written telemetry.json reads as undecided", function(assert)
-	local root = testing.directory("telemetry-broken")
+	local root = OrionTesting.directory("telemetry-broken")
 	fs.createDirectory(root, { makeParents = true })
 
 	for _, text in { "{", '{"choice":"on"}', '{"choice":"maybe"}', "[]" } do

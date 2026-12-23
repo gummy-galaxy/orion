@@ -1,8 +1,8 @@
+local OrionCommon = require("@workspace/orion-common/src")
 local isComponent = require("@root/items/isComponent")
 local isNote = require("@root/items/isNote")
-local orionCommon = require("@workspace/orion-common/src")
 
-type Item = orionCommon.Item
+type Item = OrionCommon.Item
 
 -- Cards that count as work. Notes and components pass blocking through and
 -- never do.

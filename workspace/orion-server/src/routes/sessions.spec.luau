@@ -3,13 +3,13 @@ local json = require("@std/json")
 local net = require("@lute/net/server")
 local test = require("@std/test")
 
-local orionStorage = require("@workspace/orion-storage/src")
+local OrionStorage = require("@workspace/orion-storage/src")
+local OrionTesting = require("@workspace/orion-testing/src")
 local sessions = require("@root/routes/sessions")
-local testing = require("@workspace/orion-testing/src")
 
-local createWorkspace = orionStorage.createWorkspace
-local getWorkspaceDir = orionStorage.getWorkspaceDir
-local writeDoc = orionStorage.writeDoc
+local createWorkspace = OrionStorage.createWorkspace
+local getWorkspaceDir = OrionStorage.getWorkspaceDir
+local writeDoc = OrionStorage.writeDoc
 
 local function request(query: { [string]: string }, method: string?): net.ReceivedRequest
 	return { method = method or "GET", path = "/api/sessions/turns", body = "", query = query, headers = {} }
@@ -20,14 +20,14 @@ local function decode(response): json.Object
 end
 
 local function run()
-	return testing.result(false, "")
+	return OrionTesting.result(false, "")
 end
 
 test.case("a session's turns are read live from its agent", function(assert)
-	local root = testing.directory("route-sessions")
-	local claudeDir = testing.directory("route-sessions-claude")
-	local sessionId = testing.writeClaudeFixture(claudeDir, { branch = "agent/fix", stop = "end_turn" })
-	local doc = testing.createDoc({})
+	local root = OrionTesting.directory("route-sessions")
+	local claudeDir = OrionTesting.directory("route-sessions-claude")
+	local sessionId = OrionTesting.writeClaudeFixture(claudeDir, { branch = "agent/fix", stop = "end_turn" })
+	local doc = OrionTesting.createDoc({})
 	doc.settings.sources = { { id = "claude", kind = "claude", dir = claudeDir } }
 	createWorkspace(root, "work")
 	writeDoc(getWorkspaceDir(root, "work"), doc)

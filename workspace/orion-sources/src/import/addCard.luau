@@ -1,13 +1,13 @@
+local OrionCanvas = require("@workspace/orion-canvas/src")
+local OrionCommon = require("@workspace/orion-common/src")
 local adapterTypes = require("@root/types")
-local orionCanvas = require("@workspace/orion-canvas/src")
-local orionCommon = require("@workspace/orion-common/src")
 
-local addItem = orionCanvas.addItem
-local attachRef = orionCanvas.attachRef
+local addItem = OrionCanvas.addItem
+local attachRef = OrionCanvas.attachRef
 
 type Record = adapterTypes.Record
-type Doc = orionCommon.Doc
-type Item = orionCommon.Item
+type Doc = OrionCommon.Doc
+type Item = OrionCommon.Item
 
 -- Adds a card for a looked-up record, shaped the way ingest shapes the same
 -- record.

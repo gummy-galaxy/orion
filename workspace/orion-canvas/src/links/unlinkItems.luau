@@ -1,6 +1,6 @@
-local orionCommon = require("@workspace/orion-common/src")
+local OrionCommon = require("@workspace/orion-common/src")
 
-type Doc = orionCommon.Doc
+type Doc = OrionCommon.Doc
 
 local function unlinkItems(doc: Doc, from: string, to: string)
 	local before = #doc.links

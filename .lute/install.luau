@@ -20,10 +20,10 @@ local path = require("@std/path")
 local process = require("@std/process")
 local system = require("@std/system")
 
-local orionCommon = require("@workspace/orion-common/src")
+local OrionCommon = require("@workspace/orion-common/src")
 
-local run = orionCommon.run
-local runScript = orionCommon.runScript
+local run = OrionCommon.run
+local runScript = OrionCommon.runScript
 
 local isWindows = system.win32
 

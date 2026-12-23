@@ -2,12 +2,12 @@ local json = require("@std/json")
 local process = require("@std/process")
 local test = require("@std/test")
 
-local orionStorage = require("@workspace/orion-storage/src")
-local testing = require("@workspace/orion-testing/src")
+local OrionStorage = require("@workspace/orion-storage/src")
+local OrionTesting = require("@workspace/orion-testing/src")
 
-local loadDoc = orionStorage.loadDoc
-local readLog = orionStorage.readLog
-local writeDoc = orionStorage.writeDoc
+local loadDoc = OrionStorage.loadDoc
+local readLog = OrionStorage.readLog
+local writeDoc = OrionStorage.writeDoc
 
 local NOW = "2026-10-12T18:00:00Z"
 -- Entries without --agent are by the user running the CLI, which is $USER when
@@ -15,13 +15,13 @@ local NOW = "2026-10-12T18:00:00Z"
 local PERSON = process.env.USER or "person"
 
 local function createCanvas(name: string): string
-	local dir = testing.directory(name)
+	local dir = OrionTesting.directory(name)
 	writeDoc(
 		dir,
-		testing.createDoc({
-			testing.group("release", "Release"),
-			testing.task("moments", "Moments", "active", "release"),
-			testing.task("avatars", "Avatars", "todo", "release"),
+		OrionTesting.createDoc({
+			OrionTesting.group("release", "Release"),
+			OrionTesting.task("moments", "Moments", "active", "release"),
+			OrionTesting.task("avatars", "Avatars", "todo", "release"),
 		})
 	)
 	return dir
@@ -31,7 +31,7 @@ test.case("log add attaches one entry to several cards without touching the canv
 	local dir = createCanvas("log-attach")
 	local revision = loadDoc(dir).revision
 
-	testing.run(dir, { "log", "add", "Tested", "Moments", "--card", "moments,avatars" }, nil, NOW)
+	OrionTesting.run(dir, { "log", "add", "Tested", "Moments", "--card", "moments,avatars" }, nil, NOW)
 
 	local entries = readLog(dir)
 	assert.eq(#entries, 1)
@@ -48,8 +48,8 @@ end)
 test.case("log entries are appended as agents or people and never edited", function(assert)
 	local dir = createCanvas("log-authors")
 
-	testing.run(dir, { "log", "add", "First" }, nil, NOW)
-	testing.run(
+	OrionTesting.run(dir, { "log", "add", "First" }, nil, NOW)
+	OrionTesting.run(
 		dir,
 		{ "log", "add", "Correction:", "the", "first", "entry", "was", "wrong", "--agent", "claude" },
 		nil,
@@ -68,25 +68,25 @@ end)
 test.case("log list prints newest first and filters to one card", function(assert)
 	local dir = createCanvas("log-list")
 
-	testing.run(dir, { "log", "add", "Moments", "passed", "--card", "moments" }, nil, NOW)
-	testing.run(dir, { "log", "add", "Avatars", "next", "--card", "avatars", "--agent", "claude" }, nil, NOW)
+	OrionTesting.run(dir, { "log", "add", "Moments", "passed", "--card", "moments" }, nil, NOW)
+	OrionTesting.run(dir, { "log", "add", "Avatars", "next", "--card", "avatars", "--agent", "claude" }, nil, NOW)
 
-	local all = testing.run(dir, { "log", "list" })
+	local all = OrionTesting.run(dir, { "log", "list" })
 	assert.eq(
 		all,
 		"log-2  2026-10-12T18:00:00Z  claude (agent)  avatars  Avatars next\n"
 			.. `log-1  2026-10-12T18:00:00Z  {PERSON}  moments  Moments passed`
 	)
 
-	local onlyMoments = testing.run(dir, { "log", "list", "--card", "moments" })
+	local onlyMoments = OrionTesting.run(dir, { "log", "list", "--card", "moments" })
 	assert.eq(onlyMoments, `log-1  2026-10-12T18:00:00Z  {PERSON}  moments  Moments passed`)
 end)
 
 test.case("log list --json returns entries with their author and targets", function(assert)
 	local dir = createCanvas("log-json")
-	testing.run(dir, { "log", "add", "Ready", "to", "merge", "--card", "moments", "--agent", "claude" }, nil, NOW)
+	OrionTesting.run(dir, { "log", "add", "Ready", "to", "merge", "--card", "moments", "--agent", "claude" }, nil, NOW)
 
-	local value = json.asArray(json.deserialize(testing.run(dir, { "log", "list", "--json" })) :: json.Value)
+	local value = json.asArray(json.deserialize(OrionTesting.run(dir, { "log", "list", "--json" })) :: json.Value)
 	assert.eq(value ~= nil, true)
 	local entry = json.asObject((value :: json.Array)[1]) :: json.Object
 	assert.eq(entry.text, "Ready to merge")
@@ -98,13 +98,13 @@ test.case("log add refuses empty text, groups, and unknown cards without writing
 	local dir = createCanvas("log-refuse")
 
 	assert.throwsWith("log text must not be empty", function()
-		testing.run(dir, { "log", "add", "  ", "--card", "moments" }, nil, NOW)
+		OrionTesting.run(dir, { "log", "add", "  ", "--card", "moments" }, nil, NOW)
 	end)
 	assert.throwsWith("log against a card", function()
-		testing.run(dir, { "log", "add", "Nope", "--card", "release" }, nil, NOW)
+		OrionTesting.run(dir, { "log", "add", "Nope", "--card", "release" }, nil, NOW)
 	end)
 	assert.throwsWith('no item with id "missing"', function()
-		testing.run(dir, { "log", "add", "Nope", "--card", "missing" }, nil, NOW)
+		OrionTesting.run(dir, { "log", "add", "Nope", "--card", "missing" }, nil, NOW)
 	end)
 
 	assert.eq(#readLog(dir), 0)
@@ -114,15 +114,15 @@ test.case("log list --limit keeps only the newest entries", function(assert)
 	local dir = createCanvas("log-limit")
 
 	for index = 1, 3 do
-		testing.run(dir, { "log", "add", `Update {index}`, "--card", "moments" }, nil, NOW)
+		OrionTesting.run(dir, { "log", "add", `Update {index}`, "--card", "moments" }, nil, NOW)
 	end
 
-	local limited = testing.run(dir, { "log", "list", "--card", "moments", "--limit", "2" })
+	local limited = OrionTesting.run(dir, { "log", "list", "--card", "moments", "--limit", "2" })
 	assert.strContains(limited, "log-3  ")
 	assert.strContains(limited, "log-2  ")
 	assert.strNotContains(limited, "log-1  ")
 	assert.throwsWith("limit must be a positive integer", function()
-		testing.run(dir, { "log", "list", "--limit", "0" })
+		OrionTesting.run(dir, { "log", "list", "--limit", "0" })
 	end)
 end)
 
@@ -130,29 +130,29 @@ test.case("card timeline lists the card's most recent entries, newest first", fu
 	local dir = createCanvas("card-timeline")
 
 	for index = 1, 7 do
-		testing.run(dir, { "log", "add", `Update {index}`, "--card", "moments" }, nil, NOW)
+		OrionTesting.run(dir, { "log", "add", `Update {index}`, "--card", "moments" }, nil, NOW)
 	end
-	testing.run(dir, { "log", "add", "Elsewhere", "--card", "avatars" }, nil, NOW)
+	OrionTesting.run(dir, { "log", "add", "Elsewhere", "--card", "avatars" }, nil, NOW)
 
-	local output = testing.run(dir, { "card", "timeline", "moments" })
+	local output = OrionTesting.run(dir, { "card", "timeline", "moments" })
 	assert.strContains(output, `log-7  2026-10-12T18:00:00Z  {PERSON}  Update 7\n`)
 	assert.strContains(output, `log-3  2026-10-12T18:00:00Z  {PERSON}  Update 3`)
 	assert.strNotContains(output, "log-2 ")
 	assert.strNotContains(output, "Elsewhere")
 
-	local limited = testing.run(dir, { "card", "timeline", "moments", "--limit", "1" })
+	local limited = OrionTesting.run(dir, { "card", "timeline", "moments", "--limit", "1" })
 	assert.eq(limited, `log-7  2026-10-12T18:00:00Z  {PERSON}  Update 7`)
 
 	local value =
-		json.asArray(json.deserialize(testing.run(dir, { "card", "timeline", "moments", "--json" })) :: json.Value)
+		json.asArray(json.deserialize(OrionTesting.run(dir, { "card", "timeline", "moments", "--json" })) :: json.Value)
 	assert.eq(#(value :: json.Array), 5)
 end)
 
 test.case("card timeline without entries says so and refuses groups", function(assert)
 	local dir = createCanvas("card-timeline-empty")
 
-	assert.eq(testing.run(dir, { "card", "timeline", "avatars" }), "No entries yet.")
+	assert.eq(OrionTesting.run(dir, { "card", "timeline", "avatars" }), "No entries yet.")
 	assert.throwsWith("only cards have a timeline", function()
-		testing.run(dir, { "card", "timeline", "release" })
+		OrionTesting.run(dir, { "card", "timeline", "release" })
 	end)
 end)

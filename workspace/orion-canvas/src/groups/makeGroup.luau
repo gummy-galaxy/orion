@@ -1,16 +1,16 @@
 local json = require("@std/json")
 
+local OrionCommon = require("@workspace/orion-common/src")
 local findItem = require("@root/items/findItem")
 local getItem = require("@root/items/getItem")
 local getSize = require("@root/placement/getSize")
 local markForRefit = require("@root/placement/markForRefit")
-local orionCommon = require("@workspace/orion-common/src")
 
-local createId = orionCommon.createId
-local geometry = orionCommon.geometry
+local createId = OrionCommon.createId
+local geometry = OrionCommon.geometry
 
-type Doc = orionCommon.Doc
-type Item = orionCommon.Item
+type Doc = OrionCommon.Doc
+type Item = OrionCommon.Item
 
 -- Wraps items that share a parent in a new group, keeping their arrangement. An
 -- id the caller picks must be free.

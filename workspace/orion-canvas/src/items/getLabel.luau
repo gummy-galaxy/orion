@@ -1,8 +1,8 @@
-local orionCommon = require("@workspace/orion-common/src")
+local OrionCommon = require("@workspace/orion-common/src")
 
-local getStringField = orionCommon.getStringField
+local getStringField = OrionCommon.getStringField
 
-type Item = orionCommon.Item
+type Item = OrionCommon.Item
 
 local function getLabel(item: Item): string
 	return getStringField(item.data.label) or ""

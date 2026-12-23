@@ -1,3 +1,4 @@
+local OrionCommon = require("@workspace/orion-common/src")
 local findItem = require("@root/items/findItem")
 local getAncestors = require("@root/groups/getAncestors")
 local getGroup = require("@root/groups/getGroup")
@@ -5,10 +6,9 @@ local getItem = require("@root/items/getItem")
 local getSize = require("@root/placement/getSize")
 local isGroup = require("@root/groups/isGroup")
 local layoutTypes = require("@root/placement/layoutTypes")
-local orionCommon = require("@workspace/orion-common/src")
 
-type Doc = orionCommon.Doc
-type Item = orionCommon.Item
+type Doc = OrionCommon.Doc
+type Item = OrionCommon.Item
 type Box = layoutTypes.Box
 type Issue = layoutTypes.Issue
 

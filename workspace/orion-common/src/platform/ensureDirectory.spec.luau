@@ -2,18 +2,18 @@ local fs = require("@std/fs")
 local path = require("@std/path")
 local test = require("@std/test")
 
+local OrionTesting = require("@workspace/orion-testing/src")
 local ensureDirectory = require("@root/platform/ensureDirectory")
-local testing = require("@workspace/orion-testing/src")
 
 test.case("ensureDirectory creates a folder and its parents", function(assert)
-	local dir = path.join(testing.directory("ensure-new"), "nested", "deeper")
+	local dir = path.join(OrionTesting.directory("ensure-new"), "nested", "deeper")
 	ensureDirectory(dir)
 
 	assert.eq(fs.exists(dir), true)
 end)
 
 test.case("ensureDirectory leaves an existing folder and its contents alone", function(assert)
-	local dir = testing.directory("ensure-existing")
+	local dir = OrionTesting.directory("ensure-existing")
 	fs.createDirectory(dir, { makeParents = true })
 	fs.writeStringToFile(path.join(dir, "kept"), "kept")
 	ensureDirectory(dir)
@@ -22,7 +22,7 @@ test.case("ensureDirectory leaves an existing folder and its contents alone", fu
 end)
 
 test.case("ensureDirectory fails when a file is in the way", function(assert)
-	local root = testing.directory("ensure-blocked")
+	local root = OrionTesting.directory("ensure-blocked")
 	fs.createDirectory(root, { makeParents = true })
 	fs.writeStringToFile(path.join(root, "file"), "")
 

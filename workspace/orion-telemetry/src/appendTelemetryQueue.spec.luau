@@ -2,10 +2,10 @@ local fs = require("@std/fs")
 local path = require("@std/path")
 local test = require("@std/test")
 
+local OrionTesting = require("@workspace/orion-testing/src")
 local appendTelemetryQueue = require("@root/appendTelemetryQueue")
 local drainTelemetryQueue = require("@root/drainTelemetryQueue")
 local telemetryTypes = require("@root/types")
-local testing = require("@workspace/orion-testing/src")
 
 type PropertyValue = telemetryTypes.PropertyValue
 type QueuedEvent = telemetryTypes.QueuedEvent
@@ -17,7 +17,7 @@ local function event(name: string, properties: { [string]: PropertyValue }?): Qu
 end
 
 test.case("queued events come back in order and leave the queue empty", function(assert)
-	local root = testing.directory("telemetry-queue")
+	local root = OrionTesting.directory("telemetry-queue")
 
 	assert.eq(appendTelemetryQueue(root, { event("app_started", { card_count = 3 }) }), 1)
 	assert.eq(appendTelemetryQueue(root, { event("cli_command_ran", { command = "card set" }) }), 1)
@@ -32,7 +32,7 @@ test.case("queued events come back in order and leave the queue empty", function
 end)
 
 test.case("the queue stops growing once it's full", function(assert)
-	local root = testing.directory("telemetry-queue-full")
+	local root = OrionTesting.directory("telemetry-queue-full")
 	local large = event("cli_command_ran", { flags = string.rep("x", 1000) })
 	local queued = 0
 
@@ -47,7 +47,7 @@ test.case("the queue stops growing once it's full", function(assert)
 end)
 
 test.case("a line cut short is skipped and the rest still send", function(assert)
-	local root = testing.directory("telemetry-queue-broken")
+	local root = OrionTesting.directory("telemetry-queue-broken")
 	appendTelemetryQueue(root, { event("app_started") })
 
 	local file = path.join(root, "telemetry-queue.jsonl")
@@ -61,7 +61,7 @@ test.case("a line cut short is skipped and the rest still send", function(assert
 end)
 
 test.case("a queue left mid-send by a stopped server is sent next time", function(assert)
-	local root = testing.directory("telemetry-queue-leftover")
+	local root = OrionTesting.directory("telemetry-queue-leftover")
 	appendTelemetryQueue(root, { event("app_started") })
 	fs.move(path.join(root, "telemetry-queue.jsonl"), path.join(root, "telemetry-queue.sending.jsonl"))
 	appendTelemetryQueue(root, { event("cli_command_ran") })

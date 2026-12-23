@@ -1,8 +1,8 @@
 local syntax = require("@std/syntax")
 local test = require("@std/test")
 
+local OrionTesting = require("@workspace/orion-testing/src")
 local requireGroups = require("@repository/.lute/lints/requireGroups")
-local testing = require("@workspace/orion-testing/src")
 
 -- The fixes `lute lint --auto-fix` would make, in order.
 local function getFixes(source: string): { string }
@@ -27,13 +27,13 @@ local run = require("@root/common/process/run")
 local docs = require("@self/docs")
 ]]
 
-	assert.eq(testing.getLintedLines(requireGroups, source), {})
+	assert.eq(OrionTesting.getLintedLines(requireGroups, source), {})
 end)
 
 test.case("requireGroups allows files with only one kind of require", function(assert)
-	assert.eq(testing.getLintedLines(requireGroups, 'local fs = require("@std/fs")\n'), {})
-	assert.eq(testing.getLintedLines(requireGroups, 'local run = require("@root/run")\n'), {})
-	assert.eq(testing.getLintedLines(requireGroups, "local value = 1\n"), {})
+	assert.eq(OrionTesting.getLintedLines(requireGroups, 'local fs = require("@std/fs")\n'), {})
+	assert.eq(OrionTesting.getLintedLines(requireGroups, 'local run = require("@root/run")\n'), {})
+	assert.eq(OrionTesting.getLintedLines(requireGroups, "local value = 1\n"), {})
 end)
 
 test.case("requireGroups moves packages above Orion's own modules in one block", function(assert)
@@ -46,7 +46,7 @@ local path = require("@std/path")
 return nil
 ]]
 
-	assert.eq(testing.getLintedLines(requireGroups, source), { 1 })
+	assert.eq(OrionTesting.getLintedLines(requireGroups, source), { 1 })
 	assert.eq(getFixes(source), {
 		'local fs = require("@std/fs")\n'
 			.. 'local path = require("@std/path")\n\n'
@@ -64,7 +64,7 @@ local run = require("@root/run")
 local cli = require("@batteries/cli")
 ]]
 
-	assert.eq(testing.getLintedLines(requireGroups, source), { 1 })
+	assert.eq(OrionTesting.getLintedLines(requireGroups, source), { 1 })
 	assert.eq(getFixes(source), {
 		'local fs = require("@std/fs")\nlocal cli = require("@batteries/cli")\n\nlocal run = require("@root/run")',
 	})
@@ -86,7 +86,7 @@ local run = require("@root/run")
 local types = require("@root/types")
 ]]
 
-	assert.eq(testing.getLintedLines(requireGroups, packages), { 1 })
+	assert.eq(OrionTesting.getLintedLines(requireGroups, packages), { 1 })
 	assert.eq(getFixes(packages), {
 		'local test = require("@std/test")\n'
 			.. 'local json = require("@std/json")\n\n'
@@ -151,5 +151,5 @@ local function read()
 end
 ]]
 
-	assert.eq(testing.getLintedLines(requireGroups, source), {})
+	assert.eq(OrionTesting.getLintedLines(requireGroups, source), {})
 end)

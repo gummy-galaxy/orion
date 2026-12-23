@@ -1,13 +1,13 @@
 local test = require("@std/test")
 
-local orionCommon = require("@workspace/orion-common/src")
-local upsertCommentAsync = require("@root/github/api/upsertCommentAsync")
+local OrionCommon = require("@workspace/orion-common/src")
+local upsertCommentAsync = require("@repository/.lute/lib/github/upsertCommentAsync")
 
 local MARKER = "<!-- orion-test -->"
 
 test.case("upsertCommentAsync creates a comment when none carries the marker", function(assert)
 	local commands = {} :: { { string } }
-	local function run(argv: { string }): orionCommon.CommandResult
+	local function run(argv: { string }): OrionCommon.CommandResult
 		table.insert(commands, argv)
 		return { ok = true, exitCode = 0, stdout = "", stderr = "" }
 	end
@@ -22,7 +22,7 @@ end)
 
 test.case("upsertCommentAsync replaces the existing comment with the marker", function(assert)
 	local commands = {} :: { { string } }
-	local function run(argv: { string }): orionCommon.CommandResult
+	local function run(argv: { string }): OrionCommon.CommandResult
 		table.insert(commands, argv)
 		return { ok = true, exitCode = 0, stdout = "987\n", stderr = "" }
 	end
@@ -38,7 +38,7 @@ test.case("upsertCommentAsync replaces the existing comment with the marker", fu
 end)
 
 test.case("upsertCommentAsync reports GitHub's refusal to post", function(assert)
-	local function run(argv: { string }): orionCommon.CommandResult
+	local function run(argv: { string }): OrionCommon.CommandResult
 		local isPost = argv[4] ~= "--paginate"
 		return {
 			ok = not isPost,

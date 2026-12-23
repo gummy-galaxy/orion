@@ -1,13 +1,13 @@
+local OrionCanvas = require("@workspace/orion-canvas/src")
+local OrionCommon = require("@workspace/orion-common/src")
 local getAdapter = require("@root/getAdapter")
 local githubTypes = require("@root/github/types")
 local ingestTypes = require("@root/ingest/types")
-local orionCanvas = require("@workspace/orion-canvas/src")
-local orionCommon = require("@workspace/orion-common/src")
 
-local getRefs = orionCanvas.getRefs
+local getRefs = OrionCanvas.getRefs
 
-type Doc = orionCommon.Doc
-type CommandRunner = orionCommon.CommandRunner
+type Doc = OrionCommon.Doc
+type CommandRunner = OrionCommon.CommandRunner
 type RefreshReport = ingestTypes.RefreshReport
 
 -- The source kinds the workspace uses: those of its sources, and those its

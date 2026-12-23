@@ -2,15 +2,15 @@ local fs = require("@std/fs")
 local path = require("@std/path")
 local test = require("@std/test")
 
-local orionCommon = require("@workspace/orion-common/src")
+local OrionCommon = require("@workspace/orion-common/src")
+local OrionTesting = require("@workspace/orion-testing/src")
 local readRuntime = require("@root/runtime/readRuntime")
-local testing = require("@workspace/orion-testing/src")
 local writeRuntime = require("@root/runtime/writeRuntime")
 
-local fileNames = orionCommon.fileNames
+local fileNames = OrionCommon.fileNames
 
 test.case("writeRuntime atomically replaces the server record", function(assert)
-	local root = testing.directory("runtime-write")
+	local root = OrionTesting.directory("runtime-write")
 	local runtime: readRuntime.Runtime = {
 		pid = 123,
 		url = "http://127.0.0.1:5198",

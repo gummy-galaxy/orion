@@ -1,13 +1,13 @@
 local json = require("@std/json")
 local net = require("@lute/net/server")
 
-local orionCommon = require("@workspace/orion-common/src")
-local orionStorage = require("@workspace/orion-storage/src")
+local OrionCommon = require("@workspace/orion-common/src")
+local OrionStorage = require("@workspace/orion-storage/src")
 local shared = require("@root/routes/shared")
 
-local getStringField = orionCommon.getStringField
-local getWorkspaceDir = orionStorage.getWorkspaceDir
-local putFocus = orionStorage.putFocus
+local getStringField = OrionCommon.getStringField
+local getWorkspaceDir = OrionStorage.getWorkspaceDir
+local putFocus = OrionStorage.putFocus
 
 type Response = shared.Response
 

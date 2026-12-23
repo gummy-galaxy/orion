@@ -1,9 +1,9 @@
 local json = require("@std/json")
 
-local orionCommon = require("@workspace/orion-common/src")
+local OrionCommon = require("@workspace/orion-common/src")
 
-local getErrorCode = orionCommon.getErrorCode
-local getErrorText = orionCommon.getErrorText
+local getErrorCode = OrionCommon.getErrorCode
+local getErrorText = OrionCommon.getErrorText
 
 -- A failure as {"error": {"code": …, "message": …}}, leaving the code out
 -- when the failure has none.

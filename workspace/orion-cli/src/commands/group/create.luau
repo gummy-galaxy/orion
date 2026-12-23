@@ -1,23 +1,23 @@
 local cli = require("@batteries/cli")
 
+local OrionCanvas = require("@workspace/orion-canvas/src")
+local OrionCommon = require("@workspace/orion-common/src")
+local OrionStorage = require("@workspace/orion-storage/src")
 local addArgument = require("@root/arguments/addArgument")
 local context = require("@root/context")
 local joinWords = require("@root/output/joinWords")
-local orionCanvas = require("@workspace/orion-canvas/src")
-local orionCommon = require("@workspace/orion-common/src")
-local orionStorage = require("@workspace/orion-storage/src")
 local parseCommaList = require("@root/arguments/parseCommaList")
 local writeItem = require("@root/output/writeItem")
 
-local createGroup = orionCanvas.createGroup
-local makeGroup = orionCanvas.makeGroup
-local resolveId = orionCanvas.resolveId
-local runTransaction = orionStorage.runTransaction
+local createGroup = OrionCanvas.createGroup
+local makeGroup = OrionCanvas.makeGroup
+local resolveId = OrionCanvas.resolveId
+local runTransaction = OrionStorage.runTransaction
 
 type Command = context.Command
 type Context = context.Context
-type Doc = orionCommon.Doc
-type Item = orionCommon.Item
+type Doc = OrionCommon.Doc
+type Item = OrionCommon.Item
 
 local function resolveIds(doc: Doc, inputs: { string }): { string }
 	local ids: { string } = {}

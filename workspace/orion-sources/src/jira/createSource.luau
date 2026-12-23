@@ -1,9 +1,9 @@
+local OrionCommon = require("@workspace/orion-common/src")
 local checkOptions = require("@root/checkOptions")
 local getOne = require("@root/getOne")
-local orionCommon = require("@workspace/orion-common/src")
 local parseCommand = require("@root/parseCommand")
 
-type Source = orionCommon.Source
+type Source = OrionCommon.Source
 
 local function createSource(options: { [string]: { string } }): (Source, { string })
 	checkOptions("jira", options, { command = true, browse = true })

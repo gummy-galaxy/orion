@@ -1,18 +1,18 @@
 local test = require("@std/test")
 
+local OrionCommon = require("@workspace/orion-common/src")
+local OrionTelemetry = require("@workspace/orion-telemetry/src")
+local OrionTesting = require("@workspace/orion-testing/src")
 local createTelemetrySender = require("@root/createTelemetrySender")
-local orionCommon = require("@workspace/orion-common/src")
-local orionTelemetry = require("@workspace/orion-telemetry/src")
-local testing = require("@workspace/orion-testing/src")
 
-local appendTelemetryQueue = orionTelemetry.appendTelemetryQueue
-local drainTelemetryQueue = orionTelemetry.drainTelemetryQueue
-local getBuild = orionCommon.getBuild
-local writeTelemetryConsent = orionTelemetry.writeTelemetryConsent
+local appendTelemetryQueue = OrionTelemetry.appendTelemetryQueue
+local drainTelemetryQueue = OrionTelemetry.drainTelemetryQueue
+local getBuild = OrionCommon.getBuild
+local writeTelemetryConsent = OrionTelemetry.writeTelemetryConsent
 
-type Build = orionCommon.Build
-type TelemetryConfig = orionTelemetry.TelemetryConfig
-type QueuedEvent = orionTelemetry.QueuedEvent
+type Build = OrionCommon.Build
+type TelemetryConfig = OrionTelemetry.TelemetryConfig
+type QueuedEvent = OrionTelemetry.QueuedEvent
 
 type Sent = { endpoint: string, installId: string, build: Build, count: number }
 
@@ -59,7 +59,7 @@ local function offlineConfigAsync(_endpoint: string, _timeoutSeconds: number): (
 end
 
 test.case("an opted-in machine sends its queue in batches and empties it", function(assert)
-	local root = testing.directory("sender-send")
+	local root = OrionTesting.directory("sender-send")
 	local consent = writeTelemetryConsent(root, true)
 	queue(root, 150)
 	local sent, send = createFake(true)
@@ -81,7 +81,7 @@ test.case("an opted-in machine sends its queue in batches and empties it", funct
 end)
 
 test.case("a batch that fails is dropped, not retried", function(assert)
-	local root = testing.directory("sender-fail")
+	local root = OrionTesting.directory("sender-fail")
 	writeTelemetryConsent(root, true)
 	queue(root, 3)
 	local sent, send = createFake(false)
@@ -108,7 +108,7 @@ test.case("the queue is dropped unsent when sending isn't allowed", function(ass
 	}
 
 	for _, case in cases do
-		local root = testing.directory(`sender-quiet-{case.name}`)
+		local root = OrionTesting.directory(`sender-quiet-{case.name}`)
 		writeTelemetryConsent(root, case.consent)
 		queue(root, 2)
 		local sent, send = createFake(true)
@@ -127,7 +127,7 @@ test.case("the queue is dropped unsent when sending isn't allowed", function(ass
 end)
 
 test.case("ORION_TELEMETRY_URL points the sender at another backend", function(assert)
-	local root = testing.directory("sender-endpoint")
+	local root = OrionTesting.directory("sender-endpoint")
 	writeTelemetryConsent(root, true)
 	queue(root, 1)
 	local sent, send = createFake(true)
@@ -144,7 +144,7 @@ test.case("ORION_TELEMETRY_URL points the sender at another backend", function(a
 end)
 
 test.case("batches follow the backend's limits, asked for once a run", function(assert)
-	local root = testing.directory("sender-limits")
+	local root = OrionTesting.directory("sender-limits")
 	writeTelemetryConsent(root, true)
 	local sent, send = createFake(true)
 	local askedAt: { string } = {}
@@ -170,7 +170,7 @@ test.case("batches follow the backend's limits, asked for once a run", function(
 end)
 
 test.case("without the backend's limits, batches use the built-in ones and the next send asks again", function(assert)
-	local root = testing.directory("sender-limits-offline")
+	local root = OrionTesting.directory("sender-limits-offline")
 	writeTelemetryConsent(root, true)
 	local sent, send = createFake(true)
 	local asked = 0
@@ -194,7 +194,7 @@ test.case("without the backend's limits, batches use the built-in ones and the n
 end)
 
 test.case("opting out partway through a send stops the batches after it", function(assert)
-	local root = testing.directory("sender-opt-out")
+	local root = OrionTesting.directory("sender-opt-out")
 	writeTelemetryConsent(root, true)
 	queue(root, 150)
 	local batches = 0
@@ -220,7 +220,7 @@ test.case("opting out partway through a send stops the batches after it", functi
 end)
 
 test.case("a send stops at the batches the backend accepts in a minute and keeps the rest", function(assert)
-	local root = testing.directory("sender-batch-cap")
+	local root = OrionTesting.directory("sender-batch-cap")
 	writeTelemetryConsent(root, true)
 	queue(root, 30)
 	local sent, send = createFake(true)

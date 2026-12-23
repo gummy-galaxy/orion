@@ -1,10 +1,10 @@
 local json = require("@std/json")
 
+local OrionCommon = require("@workspace/orion-common/src")
 local isAbsent = require("@root/mcp/catalog/isAbsent")
-local orionCommon = require("@workspace/orion-common/src")
 local types = require("@root/commands/apply/types")
 
-local getErrorText = orionCommon.getErrorText
+local getErrorText = OrionCommon.getErrorText
 
 type Operation = types.Operation
 

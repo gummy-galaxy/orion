@@ -1,10 +1,10 @@
 local json = require("@std/json")
 
-local orionCommon = require("@workspace/orion-common/src")
+local OrionCommon = require("@workspace/orion-common/src")
 
-local getString = orionCommon.getStringField
+local getString = OrionCommon.getStringField
 
-type Ref = orionCommon.Ref
+type Ref = OrionCommon.Ref
 
 local REVIEW_LABEL = {
 	APPROVED = "Approved",

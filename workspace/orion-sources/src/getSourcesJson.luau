@@ -1,8 +1,8 @@
 local json = require("@std/json")
 
-local orionCommon = require("@workspace/orion-common/src")
+local OrionCommon = require("@workspace/orion-common/src")
 
-type Source = orionCommon.Source
+type Source = OrionCommon.Source
 
 -- Each source as JSON, with the command this machine runs for it from
 -- `commands`, by source id.

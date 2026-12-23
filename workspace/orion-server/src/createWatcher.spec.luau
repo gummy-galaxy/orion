@@ -3,18 +3,18 @@ local path = require("@std/path")
 local task = require("@std/task")
 local test = require("@std/test")
 
+local OrionStorage = require("@workspace/orion-storage/src")
+local OrionTesting = require("@workspace/orion-testing/src")
 local createWatcher = require("@root/createWatcher")
-local orionStorage = require("@workspace/orion-storage/src")
-local testing = require("@workspace/orion-testing/src")
 
-local appendLog = orionStorage.appendLog
-local createWorkspace = orionStorage.createWorkspace
-local getWorkspaceDir = orionStorage.getWorkspaceDir
-local runTransaction = orionStorage.runTransaction
-local useWorkspace = orionStorage.useWorkspace
-local writeDoc = orionStorage.writeDoc
+local appendLog = OrionStorage.appendLog
+local createWorkspace = OrionStorage.createWorkspace
+local getWorkspaceDir = OrionStorage.getWorkspaceDir
+local runTransaction = OrionStorage.runTransaction
+local useWorkspace = OrionStorage.useWorkspace
+local writeDoc = OrionStorage.writeDoc
 
-type WorkspaceList = orionStorage.WorkspaceList
+type WorkspaceList = OrionStorage.WorkspaceList
 
 local WAIT_STEP_SECONDS = 0.05
 local WAIT_LIMIT_SECONDS = 3
@@ -32,8 +32,8 @@ local function waitUntil(condition: () -> boolean)
 end
 
 test.case("watcher announces external edits and follows manifest switches", function(expect)
-	local root = testing.directory("server-watcher")
-	writeDoc(root, testing.createDoc({}, {}))
+	local root = OrionTesting.directory("server-watcher")
+	writeDoc(root, OrionTesting.createDoc({}, {}))
 	createWorkspace(root, "other")
 	local active = "default"
 	local revisions: { number } = {}
@@ -81,8 +81,8 @@ test.case("watcher announces external edits and follows manifest switches", func
 end)
 
 test.case("watcher announces log appends for the canvas they land in, not document revisions", function(expect)
-	local root = testing.directory("server-watcher-log")
-	writeDoc(root, testing.createDoc({}, {}))
+	local root = OrionTesting.directory("server-watcher-log")
+	writeDoc(root, OrionTesting.createDoc({}, {}))
 	createWorkspace(root, "other")
 	local active = "default"
 	local revisions: { number } = {}
@@ -137,10 +137,13 @@ test.case("watcher announces log appends for the canvas they land in, not docume
 end)
 
 test.case("watcher announces node and link files changed outside Orion without a new revision", function(expect)
-	local root = testing.directory("server-watcher-pull")
+	local root = OrionTesting.directory("server-watcher-pull")
 	writeDoc(
 		root,
-		testing.createDoc({ testing.task("a", "A", "todo"), testing.task("b", "B", "todo") }, { { "a", "b" } })
+		OrionTesting.createDoc(
+			{ OrionTesting.task("a", "A", "todo"), OrionTesting.task("b", "B", "todo") },
+			{ { "a", "b" } }
+		)
 	)
 	local announced: { { revision: number, labels: string, isReindexed: boolean } } = {}
 	local watcher = createWatcher(root, function()

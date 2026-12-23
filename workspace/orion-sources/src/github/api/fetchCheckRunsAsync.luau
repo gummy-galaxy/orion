@@ -1,14 +1,14 @@
 local json = require("@std/json")
 
+local OrionCommon = require("@workspace/orion-common/src")
 local getKey = require("@root/github/refs/getKey")
 local getString = require("@root/github/getString")
 local githubTypes = require("@root/github/types")
-local orionCommon = require("@workspace/orion-common/src")
 local queryAsync = require("@root/github/api/queryAsync")
 
 type CheckRun = githubTypes.CheckRun
 type PullState = githubTypes.PullState
-type CommandRunner = orionCommon.CommandRunner
+type CommandRunner = OrionCommon.CommandRunner
 
 local BATCH_SIZE = 25
 local NAME_PATTERN = "^[%w%-%._]+$"

@@ -2,18 +2,18 @@ local archivist = require("@lpm/Archivist@v0.3.1")
 local json = require("@std/json")
 local net = require("@lute/net/server")
 
-local orionCanvas = require("@workspace/orion-canvas/src")
-local orionCommon = require("@workspace/orion-common/src")
-local orionStorage = require("@workspace/orion-storage/src")
+local OrionCanvas = require("@workspace/orion-canvas/src")
+local OrionCommon = require("@workspace/orion-common/src")
+local OrionStorage = require("@workspace/orion-storage/src")
 local shared = require("@root/routes/shared")
 
-local applyOperations = orionCanvas.applyOperations
-local getErrorText = orionCommon.getErrorText
-local getWorkspaceDir = orionStorage.getWorkspaceDir
-local parseOperations = orionCanvas.parseOperations
-local runTransaction = orionStorage.runTransaction
+local applyOperations = OrionCanvas.applyOperations
+local getErrorText = OrionCommon.getErrorText
+local getWorkspaceDir = OrionStorage.getWorkspaceDir
+local parseOperations = OrionCanvas.parseOperations
+local runTransaction = OrionStorage.runTransaction
 
-type Doc = orionCommon.Doc
+type Doc = OrionCommon.Doc
 type Response = shared.Response
 
 local logger = archivist.getLogger("orion.operations")

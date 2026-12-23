@@ -1,11 +1,11 @@
+local OrionCommon = require("@workspace/orion-common/src")
 local getGithubKey = require("@root/refs/getGithubKey")
 local githubRefFromUrl = require("@root/refs/githubRefFromUrl")
 local jiraRefFromKey = require("@root/refs/jiraRefFromKey")
 local jiraRefFromUrl = require("@root/refs/jiraRefFromUrl")
-local orionCommon = require("@workspace/orion-common/src")
 
-type ResolvedRef = orionCommon.ResolvedRef
-type Source = orionCommon.Source
+type ResolvedRef = OrionCommon.ResolvedRef
+type Source = OrionCommon.Source
 
 -- Parsers that recognize pasted URLs, tried in this order.
 local URL_PARSERS: { (string, { Source }) -> ResolvedRef? } = { githubRefFromUrl, jiraRefFromUrl }

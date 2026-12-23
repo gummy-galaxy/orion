@@ -1,11 +1,11 @@
-local orionCanvas = require("@workspace/orion-canvas/src")
-local orionCommon = require("@workspace/orion-common/src")
+local OrionCanvas = require("@workspace/orion-canvas/src")
+local OrionCommon = require("@workspace/orion-common/src")
 
-type Doc = orionCommon.Doc
-type Item = orionCommon.Item
+type Doc = OrionCommon.Doc
+type Item = OrionCommon.Item
 
 -- The cards that pass keep, the ones that unblock the most first.
-local function sortTasks(doc: Doc, derived: orionCanvas.Derived, keep: (Item) -> boolean): { Item }
+local function sortTasks(doc: Doc, derived: OrionCanvas.Derived, keep: (Item) -> boolean): { Item }
 	local items: { Item } = {}
 
 	for _, item in doc.nodes do

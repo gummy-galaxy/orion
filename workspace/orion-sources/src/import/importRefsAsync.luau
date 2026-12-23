@@ -1,21 +1,21 @@
+local OrionCanvas = require("@workspace/orion-canvas/src")
+local OrionCommon = require("@workspace/orion-common/src")
+local OrionStorage = require("@workspace/orion-storage/src")
 local addCard = require("@root/import/addCard")
 local findExisting = require("@root/import/findExisting")
 local getSince = require("@root/import/getSince")
 local importTypes = require("@root/import/types")
 local lookupRecordsAsync = require("@root/import/lookupRecordsAsync")
-local orionCanvas = require("@workspace/orion-canvas/src")
-local orionCommon = require("@workspace/orion-common/src")
-local orionStorage = require("@workspace/orion-storage/src")
 local resolveInputs = require("@root/import/resolveInputs")
 
-local getGroup = orionCanvas.getGroup
-local getLabel = orionCanvas.getLabel
-local loadDoc = orionStorage.loadDoc
-local resolveId = orionCanvas.resolveId
-local runEdit = orionStorage.runEdit
+local getGroup = OrionCanvas.getGroup
+local getLabel = OrionCanvas.getLabel
+local loadDoc = OrionStorage.loadDoc
+local resolveId = OrionCanvas.resolveId
+local runEdit = OrionStorage.runEdit
 
-type Doc = orionCommon.Doc
-type CommandRunner = orionCommon.CommandRunner
+type Doc = OrionCommon.Doc
+type CommandRunner = OrionCommon.CommandRunner
 type Entry = importTypes.Entry
 type Outcome = importTypes.Outcome
 type Report = importTypes.Report
@@ -79,7 +79,7 @@ local function importRefsAsync(inputs: { string }, options: Options): Report
 				continue
 			end
 
-			local ref = (entry.resolved :: orionCommon.ResolvedRef).ref
+			local ref = (entry.resolved :: OrionCommon.ResolvedRef).ref
 			local existing = findExisting(current, ref)
 
 			if existing then

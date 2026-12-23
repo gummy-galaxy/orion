@@ -1,7 +1,7 @@
-local orionCommon = require("@workspace/orion-common/src")
+local OrionCommon = require("@workspace/orion-common/src")
 
-local assetExists = orionCommon.assetExists
-local isAssetId = orionCommon.isAssetId
+local assetExists = OrionCommon.assetExists
+local isAssetId = OrionCommon.isAssetId
 
 -- A cover or background that names an image must name one this workspace holds.
 -- Colors and token names pass.

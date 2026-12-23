@@ -2,11 +2,11 @@ local fs = require("@std/fs")
 local path = require("@std/path")
 local test = require("@std/test")
 
+local OrionTesting = require("@workspace/orion-testing/src")
 local getBackups = require("@root/backups/getBackups")
-local testing = require("@workspace/orion-testing/src")
 
 test.case("getBackups lists backups newest first and skips other files", function(assert)
-	local dir = testing.directory("list-backups")
+	local dir = OrionTesting.directory("list-backups")
 	local folder = path.join(dir, "backups")
 	fs.createDirectory(folder, { makeParents = true })
 	fs.writeStringToFile(path.join(folder, "orion-r1-20261003T120000Z.json"), "one")
@@ -23,5 +23,5 @@ test.case("getBackups lists backups newest first and skips other files", functio
 end)
 
 test.case("getBackups is empty without a backups folder", function(assert)
-	assert.eq(#getBackups(testing.directory("no-backups")), 0)
+	assert.eq(#getBackups(OrionTesting.directory("no-backups")), 0)
 end)

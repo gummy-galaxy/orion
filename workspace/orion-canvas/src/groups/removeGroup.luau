@@ -1,12 +1,12 @@
+local OrionCommon = require("@workspace/orion-common/src")
 local findItem = require("@root/items/findItem")
 local getContents = require("@root/groups/getContents")
 local getGroup = require("@root/groups/getGroup")
 local isGroup = require("@root/groups/isGroup")
-local orionCommon = require("@workspace/orion-common/src")
 local pruneEmptied = require("@root/groups/pruneEmptied")
 local removeItem = require("@root/items/removeItem")
 
-type Doc = orionCommon.Doc
+type Doc = OrionCommon.Doc
 
 -- Removes a group with everything inside it. Each card goes the way
 -- `removeItem` takes it, so a note's links reconnect around it, and a parent

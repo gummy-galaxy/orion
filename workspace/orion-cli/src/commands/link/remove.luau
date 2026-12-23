@@ -1,16 +1,16 @@
 local cli = require("@batteries/cli")
 local json = require("@std/json")
 
+local OrionCanvas = require("@workspace/orion-canvas/src")
+local OrionStorage = require("@workspace/orion-storage/src")
 local addIdPositional = require("@root/arguments/addIdPositional")
 local context = require("@root/context")
 local getRequired = require("@root/arguments/getRequired")
-local orionCanvas = require("@workspace/orion-canvas/src")
-local orionStorage = require("@workspace/orion-storage/src")
 local writeResult = require("@root/output/writeResult")
 
-local resolveId = orionCanvas.resolveId
-local runTransaction = orionStorage.runTransaction
-local unlinkItems = orionCanvas.unlinkItems
+local resolveId = OrionCanvas.resolveId
+local runTransaction = OrionStorage.runTransaction
+local unlinkItems = OrionCanvas.unlinkItems
 
 type Command = context.Command
 type Context = context.Context

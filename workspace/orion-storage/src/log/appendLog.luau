@@ -1,15 +1,15 @@
 local fs = require("@std/fs")
 local json = require("@std/json")
 
+local OrionCommon = require("@workspace/orion-common/src")
 local encodeEntry = require("@root/log/encodeEntry")
 local getLogPath = require("@root/log/getLogPath")
 local loadDoc = require("@root/canvases/loadDoc")
-local orionCommon = require("@workspace/orion-common/src")
 local readLog = require("@root/log/readLog")
 local runWithLock = require("@root/transactions/runWithLock")
 
-type Doc = orionCommon.Doc
-type LogEntry = orionCommon.LogEntry
+type Doc = OrionCommon.Doc
+type LogEntry = OrionCommon.LogEntry
 
 -- Appends one entry under the workspace lock. `build` gets the entries so far
 -- and the latest document, and returns the entry to add. Only the log file

@@ -5,9 +5,9 @@
 	describe what the parser accepts. Every example has to parse; the spec
 	checks.
 ]]
-local orionCommon = require("@workspace/orion-common/src")
+local OrionCommon = require("@workspace/orion-common/src")
 
-local fieldValues = orionCommon.fieldValues
+local fieldValues = OrionCommon.fieldValues
 
 export type Field = {
 	name: string,

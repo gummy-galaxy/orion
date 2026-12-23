@@ -1,9 +1,9 @@
-local orionCanvas = require("@workspace/orion-canvas/src")
-local orionCommon = require("@workspace/orion-common/src")
+local OrionCanvas = require("@workspace/orion-canvas/src")
+local OrionCommon = require("@workspace/orion-common/src")
 
-local resolveId = orionCanvas.resolveId
+local resolveId = OrionCanvas.resolveId
 
-type Doc = orionCommon.Doc
+type Doc = OrionCommon.Doc
 
 -- Resolves an optional id or selector, such as a --group, --after, or --before
 -- value.

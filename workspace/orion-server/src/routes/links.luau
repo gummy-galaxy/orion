@@ -1,22 +1,22 @@
 local json = require("@std/json")
 local net = require("@lute/net/server")
 
-local orionCanvas = require("@workspace/orion-canvas/src")
-local orionCommon = require("@workspace/orion-common/src")
-local orionSources = require("@workspace/orion-sources/src")
-local orionStorage = require("@workspace/orion-storage/src")
+local OrionCanvas = require("@workspace/orion-canvas/src")
+local OrionCommon = require("@workspace/orion-common/src")
+local OrionSources = require("@workspace/orion-sources/src")
+local OrionStorage = require("@workspace/orion-storage/src")
 local shared = require("@root/routes/shared")
 
-local getErrorText = orionCommon.getErrorText
-local getLabel = orionCanvas.getLabel
-local getStringField = orionCommon.getStringField
-local getWorkspaceDir = orionStorage.getWorkspaceDir
-local loadDoc = orionStorage.loadDoc
-local lookupCardAsync = orionSources.lookupCardAsync
-local readSourceCommands = orionSources.readSourceCommands
-local runCommand = orionCommon.command
+local getErrorText = OrionCommon.getErrorText
+local getLabel = OrionCanvas.getLabel
+local getStringField = OrionCommon.getStringField
+local getWorkspaceDir = OrionStorage.getWorkspaceDir
+local loadDoc = OrionStorage.loadDoc
+local lookupCardAsync = OrionSources.lookupCardAsync
+local readSourceCommands = OrionSources.readSourceCommands
+local runCommand = OrionCommon.command
 
-type CommandRunner = orionCommon.CommandRunner
+type CommandRunner = OrionCommon.CommandRunner
 type Response = shared.Response
 
 local links = {}

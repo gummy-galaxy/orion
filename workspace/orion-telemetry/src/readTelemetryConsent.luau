@@ -2,10 +2,10 @@ local fs = require("@std/fs")
 local json = require("@std/json")
 local path = require("@std/path")
 
-local orionCommon = require("@workspace/orion-common/src")
+local OrionCommon = require("@workspace/orion-common/src")
 local telemetryTypes = require("@root/types")
 
-local fileNames = orionCommon.fileNames
+local fileNames = OrionCommon.fileNames
 
 type Consent = telemetryTypes.Consent
 

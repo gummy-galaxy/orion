@@ -1,19 +1,19 @@
 local json = require("@std/json")
 local test = require("@std/test")
 
+local OrionCanvas = require("@workspace/orion-canvas/src")
+local OrionCommon = require("@workspace/orion-common/src")
+local OrionStorage = require("@workspace/orion-storage/src")
+local OrionTesting = require("@workspace/orion-testing/src")
 local buildTools = require("@root/mcp/catalog/buildTools")
 local cli = require("@root")
 local handleMessage = require("@root/mcp/server/handleMessage")
 local mcpTypes = require("@root/mcp/types")
-local orionCanvas = require("@workspace/orion-canvas/src")
-local orionCommon = require("@workspace/orion-common/src")
-local orionStorage = require("@workspace/orion-storage/src")
-local testing = require("@workspace/orion-testing/src")
 
-local getItem = orionCanvas.getItem
-local getVersion = orionCommon.getVersion
-local loadDoc = orionStorage.loadDoc
-local writeDoc = orionStorage.writeDoc
+local getItem = OrionCanvas.getItem
+local getVersion = OrionCommon.getVersion
+local loadDoc = OrionStorage.loadDoc
+local writeDoc = OrionStorage.writeDoc
 
 local need = assert
 local TOOLS = buildTools(cli.describe())
@@ -56,7 +56,7 @@ local function firstText(result: json.Object): string
 end
 
 test.case("initialize negotiates a protocol version and advertises tools", function(assert)
-	local run = runner(testing.directory("mcp-initialize"))
+	local run = runner(OrionTesting.directory("mcp-initialize"))
 	local response =
 		need(handleMessage(request(1, "initialize", json.object({ protocolVersion = "2025-06-18" })), TOOLS, run))
 	local result = need(json.asObject(response.result))
@@ -71,7 +71,7 @@ test.case("initialize negotiates a protocol version and advertises tools", funct
 end)
 
 test.case("initialize reports the same version and commit that orion --version prints", function(assert)
-	local run = runner(testing.directory("mcp-server-version"))
+	local run = runner(OrionTesting.directory("mcp-server-version"))
 	local response = need(handleMessage(request(1, "initialize", json.object({})), TOOLS, run))
 	local serverInfo = need(json.asObject(need(json.asObject(response.result)).serverInfo))
 
@@ -79,7 +79,7 @@ test.case("initialize reports the same version and commit that orion --version p
 end)
 
 test.case("a stale server answers each request with an update error instead of tools", function(assert)
-	local run = runner(testing.directory("mcp-stale-request"))
+	local run = runner(OrionTesting.directory("mcp-stale-request"))
 	local response = need(handleMessage(request(7, "tools/list"), TOOLS, run, true))
 	local failure = need(json.asObject(response.error))
 
@@ -90,7 +90,7 @@ test.case("a stale server answers each request with an update error instead of t
 end)
 
 test.case("initialize says what Orion is and where a card's branch goes", function(assert)
-	local run = runner(testing.directory("mcp-instructions"))
+	local run = runner(OrionTesting.directory("mcp-instructions"))
 	local response = need(handleMessage(request(1, "initialize", json.object({})), TOOLS, run))
 	local instructions = need(json.asObject(response.result)).instructions :: string
 
@@ -102,7 +102,7 @@ test.case("initialize says what Orion is and where a card's branch goes", functi
 end)
 
 test.case("tools round-trip through the CLI and workspace storage", function(assert)
-	local run = runner(testing.directory("mcp-round-trip"))
+	local run = runner(OrionTesting.directory("mcp-round-trip"))
 
 	local listed = need(handleMessage(request(1, "tools/list"), TOOLS, run))
 	local tools = need(json.asArray(need(json.asObject(listed.result)).tools))
@@ -129,15 +129,15 @@ test.case("tools round-trip through the CLI and workspace storage", function(ass
 end)
 
 test.case("tidy marks a group and check reports it waiting for layout without stopping the server", function(assert)
-	local group = testing.group("ws", "Release")
+	local group = OrionTesting.group("ws", "Release")
 	group.width = 600
 	group.height = 300
-	local first = testing.task("ci", "Report release health", "todo", "ws")
+	local first = OrionTesting.task("ci", "Report release health", "todo", "ws")
 	first.position = { x = 32, y = 78 }
-	local second = testing.task("pub", "Publish", "todo", "ws")
+	local second = OrionTesting.task("pub", "Publish", "todo", "ws")
 	second.position = { x = 280, y = 78 }
-	local dir = testing.directory("mcp-layout")
-	writeDoc(dir, testing.createDoc({ group, first, second }))
+	local dir = OrionTesting.directory("mcp-layout")
+	writeDoc(dir, OrionTesting.createDoc({ group, first, second }))
 	local run = runner(dir)
 
 	local clean = call(run, "orion_canvas_check", json.object({ group = "ws" }))
@@ -169,7 +169,7 @@ test.case("tidy marks a group and check reports it waiting for layout without st
 end)
 
 test.case("protocol errors use JSON-RPC error codes", function(assert)
-	local run = runner(testing.directory("mcp-errors"))
+	local run = runner(OrionTesting.directory("mcp-errors"))
 
 	local unknownTool = need(
 		handleMessage(
@@ -202,8 +202,8 @@ test.case("an old tool or argument name still calls the tool, and tools/list lea
 		{ kind = "command", from = "card new", to = "card create", added = "2026-10-19", pr = 1 },
 		{ kind = "option", command = "card create", from = "folder", to = "group", added = "2026-10-19", pr = 1 },
 	})
-	local dir = testing.directory("mcp-aliases")
-	writeDoc(dir, testing.createDoc({ testing.group("ws", "Release") }))
+	local dir = OrionTesting.directory("mcp-aliases")
+	writeDoc(dir, OrionTesting.createDoc({ OrionTesting.group("ws", "Release") }))
 	local run = runner(dir)
 
 	local listed = need(handleMessage(request(1, "tools/list"), tools, run))
@@ -249,7 +249,7 @@ test.case("an old tool or argument name still calls the tool, and tools/list lea
 end)
 
 test.case("hooks hear the client's name and each tool call under its current name", function(assert)
-	local run = runner(testing.directory("mcp-hooks"))
+	local run = runner(OrionTesting.directory("mcp-hooks"))
 	local clientName: string? = nil
 	local calls: { { name: string, failed: boolean } } = {}
 	local hooks: mcpTypes.Hooks = {

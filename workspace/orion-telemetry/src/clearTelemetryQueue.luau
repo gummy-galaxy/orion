@@ -1,9 +1,9 @@
 local fs = require("@std/fs")
 local path = require("@std/path")
 
-local orionCommon = require("@workspace/orion-common/src")
+local OrionCommon = require("@workspace/orion-common/src")
 
-local fileNames = orionCommon.fileNames
+local fileNames = OrionCommon.fileNames
 
 --[[
 	Deletes every event waiting to be sent, including a batch the server had

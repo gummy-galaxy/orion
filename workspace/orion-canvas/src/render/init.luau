@@ -1,5 +1,6 @@
 local json = require("@std/json")
 
+local OrionCommon = require("@workspace/orion-common/src")
 local findItem = require("@root/items/findItem")
 local getLabel = require("@root/items/getLabel")
 local getPrimaryRef = require("@root/refs/getPrimaryRef")
@@ -8,13 +9,12 @@ local isComponent = require("@root/items/isComponent")
 local isGate = require("@root/items/isGate")
 local isGroup = require("@root/groups/isGroup")
 local isNote = require("@root/items/isNote")
-local orionCommon = require("@workspace/orion-common/src")
 local renderGroup = require("@root/render/group")
 
-local pad = orionCommon.pad
+local pad = OrionCommon.pad
 
-type Doc = orionCommon.Doc
-type Item = orionCommon.Item
+type Doc = OrionCommon.Doc
+type Item = OrionCommon.Item
 
 local render = {}
 

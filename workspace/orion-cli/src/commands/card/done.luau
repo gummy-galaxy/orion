@@ -1,18 +1,18 @@
 local cli = require("@batteries/cli")
 
+local OrionCanvas = require("@workspace/orion-canvas/src")
+local OrionStorage = require("@workspace/orion-storage/src")
 local addBatchOptions = require("@root/arguments/addBatchOptions")
 local context = require("@root/context")
 local isBatchEdit = require("@root/edits/isBatchEdit")
-local orionCanvas = require("@workspace/orion-canvas/src")
-local orionStorage = require("@workspace/orion-storage/src")
 local requireItem = require("@root/edits/requireItem")
 local runBatchEdit = require("@root/edits/runBatchEdit")
 
-local getItem = orionCanvas.getItem
-local getLabel = orionCanvas.getLabel
-local resolveId = orionCanvas.resolveId
-local runTransaction = orionStorage.runTransaction
-local setFields = orionCanvas.setFields
+local getItem = OrionCanvas.getItem
+local getLabel = OrionCanvas.getLabel
+local resolveId = OrionCanvas.resolveId
+local runTransaction = OrionStorage.runTransaction
+local setFields = OrionCanvas.setFields
 
 type Command = context.Command
 type Context = context.Context

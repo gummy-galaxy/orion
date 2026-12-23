@@ -1,10 +1,10 @@
+local OrionCommon = require("@workspace/orion-common/src")
 local getFieldValue = require("@root/query/getFieldValue")
 local getRefs = require("@root/refs/getRefs")
-local orionCommon = require("@workspace/orion-common/src")
 local parseExpression = require("@root/query/parseExpression")
 local queryTypes = require("@root/query/types")
 
-type Item = orionCommon.Item
+type Item = OrionCommon.Item
 type Expression = parseExpression.Expression
 
 -- Whether a group's path of labels is the one named: a lone label names the

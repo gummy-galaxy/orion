@@ -1,24 +1,24 @@
 local json = require("@std/json")
 
+local OrionCanvas = require("@workspace/orion-canvas/src")
+local OrionCommon = require("@workspace/orion-common/src")
 local adapterTypes = require("@root/types")
 local findBranch = require("@root/findBranch")
 local getGithubId = require("@root/github/refs/getGithubId")
 local getInvolvedAsync = require("@root/github/api/getInvolvedAsync")
-local orionCanvas = require("@workspace/orion-canvas/src")
-local orionCommon = require("@workspace/orion-common/src")
 local setDesired = require("@root/github/pulls/setDesired")
 local setPullRef = require("@root/github/pulls/setPullRef")
 
-local findRef = orionCanvas.findRef
-local getGithubKey = orionCanvas.getGithubKey
+local findRef = OrionCanvas.findRef
+local getGithubKey = OrionCanvas.getGithubKey
 
 type Record = adapterTypes.Record
 type Context = adapterTypes.Context
-type Doc = orionCommon.Doc
-type Item = orionCommon.Item
-type Ref = orionCommon.Ref
-type Source = orionCommon.Source
-type CommandRunner = orionCommon.CommandRunner
+type Doc = OrionCommon.Doc
+type Item = OrionCommon.Item
+type Ref = OrionCommon.Ref
+type Source = OrionCommon.Source
+type CommandRunner = OrionCommon.CommandRunner
 
 local function collectAsync(source: Source, run: CommandRunner, context: Context): { Record }
 	local pulls, issues, viewer =

@@ -1,6 +1,6 @@
-local orionCommon = require("@workspace/orion-common/src")
+local OrionCommon = require("@workspace/orion-common/src")
 
-type Doc = orionCommon.Doc
+type Doc = OrionCommon.Doc
 
 export type CheckCounts = { total: number, finished: number, failed: number }
 

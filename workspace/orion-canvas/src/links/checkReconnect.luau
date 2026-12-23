@@ -1,6 +1,6 @@
-local orionCommon = require("@workspace/orion-common/src")
+local OrionCommon = require("@workspace/orion-common/src")
 
-type Doc = orionCommon.Doc
+type Doc = OrionCommon.Doc
 
 -- Refuses to reconnect around an item unless it has at most one incoming and
 -- one outgoing link.

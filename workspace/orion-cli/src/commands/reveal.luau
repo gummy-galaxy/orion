@@ -5,22 +5,22 @@ local path = require("@std/path")
 local process = require("@std/process")
 local task = require("@std/task")
 
+local OrionCommon = require("@workspace/orion-common/src")
+local OrionStorage = require("@workspace/orion-storage/src")
 local addArgument = require("@root/arguments/addArgument")
 local context = require("@root/context")
-local orionCommon = require("@workspace/orion-common/src")
-local orionStorage = require("@workspace/orion-storage/src")
 
-local getRunningRuntime = orionStorage.getRunningRuntime
-local getWorkspaceDir = orionStorage.getWorkspaceDir
-local getWorkspaces = orionStorage.getWorkspaces
-local isProcessAlive = orionCommon.isProcessAlive
-local loadDoc = orionStorage.loadDoc
-local readFocus = orionStorage.readFocus
+local getRunningRuntime = OrionStorage.getRunningRuntime
+local getWorkspaceDir = OrionStorage.getWorkspaceDir
+local getWorkspaces = OrionStorage.getWorkspaces
+local isProcessAlive = OrionCommon.isProcessAlive
+local loadDoc = OrionStorage.loadDoc
+local readFocus = OrionStorage.readFocus
 
 type Command = context.Command
 type Context = context.Context
-type Focus = orionCommon.Focus
-type Runtime = orionStorage.Runtime
+type Focus = OrionCommon.Focus
+type Runtime = OrionStorage.Runtime
 
 -- How long a reveal waits for a freshly opened app to start serving and
 -- connect, and then to report what it shows.

@@ -1,13 +1,13 @@
 local test = require("@std/test")
 
+local OrionTesting = require("@workspace/orion-testing/src")
 local loadDoc = require("@root/canvases/loadDoc")
 local runEdit = require("@root/transactions/runEdit")
-local testing = require("@workspace/orion-testing/src")
 local writeDoc = require("@root/canvases/writeDoc")
 
 test.case("shared edit runner previews and checks the locked revision", function(assert)
-	local dir = testing.directory("run-edit")
-	writeDoc(dir, testing.createDoc({ testing.task("one", "One", "todo") }))
+	local dir = OrionTesting.directory("run-edit")
+	writeDoc(dir, OrionTesting.createDoc({ OrionTesting.task("one", "One", "todo") }))
 	local preview, base = runEdit(dir, true, 0, function(doc)
 		doc.nodes[1].data.status = "done"
 	end)

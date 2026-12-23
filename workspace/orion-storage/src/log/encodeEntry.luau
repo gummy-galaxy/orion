@@ -1,8 +1,8 @@
 local json = require("@std/json")
 
-local orionCommon = require("@workspace/orion-common/src")
+local OrionCommon = require("@workspace/orion-common/src")
 
-type LogEntry = orionCommon.LogEntry
+type LogEntry = OrionCommon.LogEntry
 
 local function encodeEntry(entry: LogEntry): json.Object
 	local targets: json.Array = {}

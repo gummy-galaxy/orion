@@ -1,6 +1,6 @@
-local orionCommon = require("@workspace/orion-common/src")
+local OrionCommon = require("@workspace/orion-common/src")
 
-type LogEntry = orionCommon.LogEntry
+type LogEntry = OrionCommon.LogEntry
 
 -- One entry as a line: when it was logged, who logged it, the cards it's
 -- attached to, and its text.

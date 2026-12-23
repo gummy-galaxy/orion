@@ -1,11 +1,11 @@
 local json = require("@std/json")
 
-local orionCommon = require("@workspace/orion-common/src")
+local OrionCommon = require("@workspace/orion-common/src")
 local storeTypes = require("@root/types")
 
-local fileNames = orionCommon.fileNames
-local getStringField = orionCommon.getStringField
-local isOrderKey = orionCommon.isOrderKey
+local fileNames = OrionCommon.fileNames
+local getStringField = OrionCommon.getStringField
+local isOrderKey = OrionCommon.isOrderKey
 
 type StoredEntry = storeTypes.StoredEntry
 

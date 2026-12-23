@@ -1,12 +1,12 @@
 local json = require("@std/json")
 
+local OrionCommon = require("@workspace/orion-common/src")
 local findRef = require("@root/refs/findRef")
 local getRefs = require("@root/refs/getRefs")
 local isGroup = require("@root/groups/isGroup")
-local orionCommon = require("@workspace/orion-common/src")
 local queryTypes = require("@root/query/types")
 
-type Item = orionCommon.Item
+type Item = OrionCommon.Item
 
 -- A node's value for a query field, as text, or nil when it has none. For
 -- `ref` it's the first ref's key and for `group` and `within` the path of

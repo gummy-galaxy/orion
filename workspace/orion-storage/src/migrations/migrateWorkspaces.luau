@@ -3,10 +3,10 @@ local json = require("@std/json")
 local path = require("@std/path")
 local process = require("@std/process")
 
+local OrionCommon = require("@workspace/orion-common/src")
 local findOtherServer = require("@root/runtime/findOtherServer")
-local orionCommon = require("@workspace/orion-common/src")
 
-local fileNames = orionCommon.fileNames
+local fileNames = OrionCommon.fileNames
 
 type Server = findOtherServer.Server
 

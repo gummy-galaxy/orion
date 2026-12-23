@@ -1,10 +1,10 @@
-local orionCanvas = require("@workspace/orion-canvas/src")
-local orionCommon = require("@workspace/orion-common/src")
+local OrionCanvas = require("@workspace/orion-canvas/src")
+local OrionCommon = require("@workspace/orion-common/src")
 
-local attachRef = orionCanvas.attachRef
-local resolveRef = orionCanvas.resolveRef
+local attachRef = OrionCanvas.attachRef
+local resolveRef = OrionCanvas.resolveRef
 
-type Doc = orionCommon.Doc
+type Doc = OrionCommon.Doc
 
 -- Attaches the --ref given to add or set, resolving it against the document's
 -- sources.

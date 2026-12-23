@@ -2,12 +2,12 @@ local fs = require("@std/fs")
 local json = require("@std/json")
 local path = require("@std/path")
 
+local OrionCommon = require("@workspace/orion-common/src")
 local isValidWorkspace = require("@root/canvases/isValidWorkspace")
-local orionCommon = require("@workspace/orion-common/src")
 local storeTypes = require("@root/types")
 
-local fileNames = orionCommon.fileNames
-local getStringField = orionCommon.getStringField
+local fileNames = OrionCommon.fileNames
+local getStringField = OrionCommon.getStringField
 
 type WorkspaceList = storeTypes.WorkspaceList
 

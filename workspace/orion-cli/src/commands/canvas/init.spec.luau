@@ -3,13 +3,13 @@ local json = require("@std/json")
 local path = require("@std/path")
 local test = require("@std/test")
 
-local orionStorage = require("@workspace/orion-storage/src")
-local testing = require("@workspace/orion-testing/src")
+local OrionStorage = require("@workspace/orion-storage/src")
+local OrionTesting = require("@workspace/orion-testing/src")
 
-local loadDoc = orionStorage.loadDoc
+local loadDoc = OrionStorage.loadDoc
 
 test.case("workspace create and list use a temporary data root", function(assert)
-	local root, run = testing.createHarness("workspace-create")
+	local root, run = OrionTesting.createHarness("workspace-create")
 	local initial = json.asObject(json.deserialize(run({ "canvas", "list", "--json" })) :: json.Value)
 	assert.eq(initial and initial.active, "default")
 	assert.eq(initial and #(json.asArray(initial.canvases) or {}), 1)
@@ -40,7 +40,7 @@ test.case("workspace create and list use a temporary data root", function(assert
 end)
 
 test.case("workspace rename changes only the label", function(assert)
-	local root, run = testing.createHarness("workspace-rename")
+	local root, run = OrionTesting.createHarness("workspace-rename")
 	run({ "canvas", "create", "focus", "--label", "Focus areas" })
 	run({ "canvas", "use", "focus" })
 	assert.eq(
@@ -69,7 +69,7 @@ test.case("workspace rename changes only the label", function(assert)
 end)
 
 test.case("workspace selection follows option, environment, manifest, default", function(assert)
-	local root, run, setWorkspace = testing.createHarness("workspace-use")
+	local root, run, setWorkspace = OrionTesting.createHarness("workspace-use")
 	assert.eq(run({ "canvas", "current" }), "default")
 	run({ "canvas", "create", "roblox" })
 	run({ "canvas", "create", "docs" })
@@ -95,7 +95,7 @@ test.case("workspace selection follows option, environment, manifest, default", 
 end)
 
 test.case("workspace set stores the canvas cover and background and needs an image it holds", function(assert)
-	local root, run = testing.createHarness("workspace-style")
+	local root, run = OrionTesting.createHarness("workspace-style")
 	assert.throwsWith("give --cover, --background, or --header", function()
 		run({ "canvas", "set" })
 	end)
@@ -127,7 +127,7 @@ local function listNames(output: string): string
 end
 
 test.case("workspace create derives the name from a label when none is given", function(assert)
-	local root, run = testing.createHarness("workspace-derive")
+	local root, run = OrionTesting.createHarness("workspace-derive")
 	assert.eq(run({ "canvas", "create", "--label", "Focus areas" }), "Created canvas focus-areas")
 	assert.eq(listNames(run({ "canvas", "list", "--json" })), "default,focus-areas")
 	assert.eq(
@@ -158,7 +158,7 @@ test.case("workspace create derives the name from a label when none is given", f
 end)
 
 test.case("workspace archive hides a workspace and restore brings it back with its data", function(assert)
-	local root, run = testing.createHarness("workspace-archive")
+	local root, run = OrionTesting.createHarness("workspace-archive")
 	run({ "canvas", "create", "docs" })
 	run({ "canvas", "create", "roblox" })
 	run({ "--canvas", "roblox", "card", "create", "Kept on the canvas" })
@@ -193,7 +193,7 @@ test.case("workspace archive hides a workspace and restore brings it back with i
 end)
 
 test.case("workspace archive refuses the active, default, and unknown workspaces", function(assert)
-	local _, run = testing.createHarness("workspace-archive-refuse")
+	local _, run = OrionTesting.createHarness("workspace-archive-refuse")
 	run({ "canvas", "create", "docs" })
 	run({ "canvas", "use", "docs" })
 

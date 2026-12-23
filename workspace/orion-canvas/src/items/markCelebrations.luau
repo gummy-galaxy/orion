@@ -1,9 +1,9 @@
+local OrionCommon = require("@workspace/orion-common/src")
 local isNote = require("@root/items/isNote")
-local orionCommon = require("@workspace/orion-common/src")
 
-local getStringField = orionCommon.getStringField
+local getStringField = OrionCommon.getStringField
 
-type Doc = orionCommon.Doc
+type Doc = OrionCommon.Doc
 
 -- Sets `celebrate` on a card that changed to done, so it waits to be closed
 -- out, and clears it when the card is reopened. Cards created done and notes

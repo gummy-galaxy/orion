@@ -1,9 +1,9 @@
 local json = require("@std/json")
 
+local OrionCommon = require("@workspace/orion-common/src")
 local encodeStableJson = require("@root/files/encodeStableJson")
-local orionCommon = require("@workspace/orion-common/src")
 
-local fileNames = orionCommon.fileNames
+local fileNames = OrionCommon.fileNames
 
 type Sides = { ours: string, theirs: string, oursName: string, theirsName: string }
 

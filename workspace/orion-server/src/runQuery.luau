@@ -1,13 +1,13 @@
 local json = require("@std/json")
 
-local orionCanvas = require("@workspace/orion-canvas/src")
-local orionStorage = require("@workspace/orion-storage/src")
+local OrionCanvas = require("@workspace/orion-canvas/src")
+local OrionStorage = require("@workspace/orion-storage/src")
 
-local getWorkspaceDir = orionStorage.getWorkspaceDir
-local parseSort = orionCanvas.parseSort
-local queryItems = orionCanvas.queryItems
-local readDoc = orionStorage.readDoc
-local render = orionCanvas.render
+local getWorkspaceDir = OrionStorage.getWorkspaceDir
+local parseSort = OrionCanvas.parseSort
+local queryItems = OrionCanvas.queryItems
+local readDoc = OrionStorage.readDoc
+local render = OrionCanvas.render
 
 -- Reads an optional field of one type, refusing any other.
 local function readField(request: json.Object, name: string, kind: string): any

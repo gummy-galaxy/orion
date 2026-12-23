@@ -10,14 +10,13 @@ local fs = require("@std/fs")
 local path = require("@std/path")
 local process = require("@std/process")
 
+local OrionCommon = require("@workspace/orion-common/src")
 local findTouchedStories = require("@repository/.lute/lib/storybook/findTouchedStories")
 local formatStorybookComment = require("@repository/.lute/lib/storybook/formatStorybookComment")
-local orionCommon = require("@workspace/orion-common/src")
-local orionSources = require("@workspace/orion-sources/src")
 local parseStoryIndex = require("@repository/.lute/lib/storybook/parseStoryIndex")
+local upsertCommentAsync = require("@repository/.lute/lib/github/upsertCommentAsync")
 
-local command = orionCommon.command
-local upsertCommentAsync = orionSources.upsertCommentAsync
+local command = OrionCommon.command
 
 local MARKER = "<!-- orion-storybook -->"
 local STORYBOOK_ROOT = "workspace/orion-app"

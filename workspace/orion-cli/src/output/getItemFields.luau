@@ -1,9 +1,9 @@
 local cli = require("@batteries/cli")
 
-local orionCanvas = require("@workspace/orion-canvas/src")
+local OrionCanvas = require("@workspace/orion-canvas/src")
 
 -- The fields card and group commands set, read from their options.
-local function getItemFields(parser: cli.Parser): orionCanvas.ItemFields
+local function getItemFields(parser: cli.Parser): OrionCanvas.ItemFields
 	return {
 		label = parser:get("label"),
 		blurb = parser:get("blurb"),

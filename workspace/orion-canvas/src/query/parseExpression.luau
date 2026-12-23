@@ -1,7 +1,7 @@
-local orionCommon = require("@workspace/orion-common/src")
+local OrionCommon = require("@workspace/orion-common/src")
 local querySyntax = require("@root/query/querySyntax")
 
-local formatList = orionCommon.formatList
+local formatList = OrionCommon.formatList
 
 export type Expression = {
 	kind: string,

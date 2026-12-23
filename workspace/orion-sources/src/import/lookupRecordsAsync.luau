@@ -1,15 +1,15 @@
+local OrionCommon = require("@workspace/orion-common/src")
 local adapterTypes = require("@root/types")
 local getAdapter = require("@root/getAdapter")
 local getRefKey = require("@root/getRefKey")
 local importTypes = require("@root/import/types")
-local orionCommon = require("@workspace/orion-common/src")
 
-local getErrorText = orionCommon.getErrorText
+local getErrorText = OrionCommon.getErrorText
 
 type Entry = importTypes.Entry
-type Source = orionCommon.Source
-type CommandRunner = orionCommon.CommandRunner
-type ResolvedRef = orionCommon.ResolvedRef
+type Source = OrionCommon.Source
+type CommandRunner = OrionCommon.CommandRunner
+type ResolvedRef = OrionCommon.ResolvedRef
 
 type Pending = { entry: Entry, resolved: ResolvedRef }
 

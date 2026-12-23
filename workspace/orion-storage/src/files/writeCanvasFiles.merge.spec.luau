@@ -3,15 +3,15 @@ local path = require("@std/path")
 local process = require("@std/process")
 local test = require("@std/test")
 
+local OrionCanvas = require("@workspace/orion-canvas/src")
+local OrionTesting = require("@workspace/orion-testing/src")
 local loadDoc = require("@root/canvases/loadDoc")
-local orionCanvas = require("@workspace/orion-canvas/src")
 local runTransaction = require("@root/transactions/runTransaction")
-local testing = require("@workspace/orion-testing/src")
 local writeDoc = require("@root/canvases/writeDoc")
 
-local addItem = orionCanvas.addItem
-local getItem = orionCanvas.getItem
-local linkItems = orionCanvas.linkItems
+local addItem = OrionCanvas.addItem
+local getItem = OrionCanvas.getItem
+local linkItems = OrionCanvas.linkItems
 
 -- What stays on this machine, as a canvas folder in a repository would ignore
 -- it.
@@ -37,11 +37,14 @@ local function changedFiles(dir: string): string
 end
 
 test.case("two branches that edit and add separate cards merge in git without a conflict", function(assert)
-	local dir = testing.directory("canvas-git-merge")
+	local dir = OrionTesting.directory("canvas-git-merge")
 	fs.createDirectory(dir, { makeParents = true })
 	writeDoc(
 		dir,
-		testing.createDoc({ testing.task("a", "A", "todo"), testing.task("b", "B", "todo") }, { { "a", "b" } })
+		OrionTesting.createDoc(
+			{ OrionTesting.task("a", "A", "todo"), OrionTesting.task("b", "B", "todo") },
+			{ { "a", "b" } }
+		)
 	)
 	fs.writeStringToFile(path.join(dir, ".gitignore"), IGNORED)
 	git(dir, { "init", "--quiet", "--initial-branch", "main" })

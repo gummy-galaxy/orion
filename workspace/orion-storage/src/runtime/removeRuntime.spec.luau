@@ -2,16 +2,16 @@ local fs = require("@std/fs")
 local path = require("@std/path")
 local test = require("@std/test")
 
-local orionCommon = require("@workspace/orion-common/src")
+local OrionCommon = require("@workspace/orion-common/src")
+local OrionTesting = require("@workspace/orion-testing/src")
 local readRuntime = require("@root/runtime/readRuntime")
 local removeRuntime = require("@root/runtime/removeRuntime")
-local testing = require("@workspace/orion-testing/src")
 local writeRuntime = require("@root/runtime/writeRuntime")
 
-local fileNames = orionCommon.fileNames
+local fileNames = OrionCommon.fileNames
 
 test.case("removeRuntime keeps a newer server record", function(assert)
-	local root = testing.directory("runtime-remove")
+	local root = OrionTesting.directory("runtime-remove")
 	local runtime: readRuntime.Runtime = {
 		pid = 123,
 		url = "http://127.0.0.1:5198",

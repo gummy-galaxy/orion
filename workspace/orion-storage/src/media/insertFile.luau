@@ -1,17 +1,17 @@
 local fs = require("@std/fs")
 local path = require("@std/path")
 
+local OrionCanvas = require("@workspace/orion-canvas/src")
+local OrionCommon = require("@workspace/orion-common/src")
 local detectImageFormat = require("@root/media/detectImageFormat")
-local orionCanvas = require("@workspace/orion-canvas/src")
-local orionCommon = require("@workspace/orion-common/src")
 local runTransaction = require("@root/transactions/runTransaction")
 local validateImageSize = require("@root/media/validateImageSize")
 local writeImageAsset = require("@root/media/writeImageAsset")
 
-local addImage = orionCanvas.addImage
-local resolveId = orionCanvas.resolveId
+local addImage = OrionCanvas.addImage
+local resolveId = OrionCanvas.resolveId
 
-type Item = orionCommon.Item
+type Item = OrionCommon.Item
 
 -- Returns the image item along with the revision that added it.
 return function(dir: string, canvas: string, file: string, label: string?, group: string?): (Item, number)

@@ -1,15 +1,15 @@
 local json = require("@std/json")
 local test = require("@std/test")
 
-local orionCommon = require("@workspace/orion-common/src")
-local orionStorage = require("@workspace/orion-storage/src")
-local testing = require("@workspace/orion-testing/src")
+local OrionCommon = require("@workspace/orion-common/src")
+local OrionStorage = require("@workspace/orion-storage/src")
+local OrionTesting = require("@workspace/orion-testing/src")
 
-local loadDoc = orionStorage.loadDoc
-local parseUntil = orionCommon.parseUntil
+local loadDoc = OrionStorage.loadDoc
+local parseUntil = OrionCommon.parseUntil
 
 test.case("ci snooze, list, and unsnooze change the canvas's snoozed jobs", function(assert)
-	local dir, run = testing.createHarness("ci-snooze")
+	local dir, run = OrionTesting.createHarness("ci-snooze")
 	assert.eq(run({ "ci", "list" }), "No snoozed CI jobs.")
 
 	assert.strContains(run({ "ci", "snooze", "docs", "--repo", "vocksel/orion" }), "until it passes")
@@ -29,7 +29,7 @@ test.case("ci snooze, list, and unsnooze change the canvas's snoozed jobs", func
 end)
 
 test.case("ci snooze and card snooze end at the same moment for the same --until", function(assert)
-	local dir, run = testing.createHarness("ci-snooze-local")
+	local dir, run = OrionTesting.createHarness("ci-snooze-local")
 
 	for _, given in { "2099-01-01", "2099-01-01T09:30", "2099-01-01T09:30:00-07:00" } do
 		run({ "card", "snooze", "ci", "--until", given })
@@ -41,7 +41,7 @@ test.case("ci snooze and card snooze end at the same moment for the same --until
 end)
 
 test.case("ci snooze needs a repository and an end in the future", function(assert)
-	local _, run = testing.createHarness("ci-snooze-errors")
+	local _, run = OrionTesting.createHarness("ci-snooze-errors")
 	assert.throwsWith("missing --repo <owner/name>", function()
 		run({ "ci", "snooze", "docs" })
 	end)

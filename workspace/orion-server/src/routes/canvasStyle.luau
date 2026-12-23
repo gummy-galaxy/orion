@@ -1,13 +1,13 @@
 local json = require("@std/json")
 local net = require("@lute/net/server")
 
-local orionCanvas = require("@workspace/orion-canvas/src")
-local orionStorage = require("@workspace/orion-storage/src")
+local OrionCanvas = require("@workspace/orion-canvas/src")
+local OrionStorage = require("@workspace/orion-storage/src")
 local shared = require("@root/routes/shared")
 
-local applyCanvasStyle = orionCanvas.applyCanvasStyle
-local getWorkspaceDir = orionStorage.getWorkspaceDir
-local runTransaction = orionStorage.runTransaction
+local applyCanvasStyle = OrionCanvas.applyCanvasStyle
+local getWorkspaceDir = OrionStorage.getWorkspaceDir
+local runTransaction = OrionStorage.runTransaction
 
 type Response = shared.Response
 

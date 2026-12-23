@@ -9,11 +9,11 @@
 local fs = require("@std/fs")
 local path = require("@std/path")
 
-local orionTelemetry = require("@workspace/orion-telemetry/src")
+local OrionTelemetry = require("@workspace/orion-telemetry/src")
 
-local telemetryEvents = orionTelemetry.events
+local telemetryEvents = OrionTelemetry.events
 
-type Property = orionTelemetry.Property
+type Property = OrionTelemetry.Property
 
 local INDENT = "  "
 

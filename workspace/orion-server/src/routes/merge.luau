@@ -2,16 +2,16 @@ local json = require("@std/json")
 local net = require("@lute/net/server")
 local task = require("@std/task")
 
-local orionCommon = require("@workspace/orion-common/src")
-local orionSources = require("@workspace/orion-sources/src")
+local OrionCommon = require("@workspace/orion-common/src")
+local OrionSources = require("@workspace/orion-sources/src")
 local shared = require("@root/routes/shared")
 local sync = require("@root/routes/sync")
 
-local getStringField = orionCommon.getStringField
-local mergePullAsync = orionSources.mergePullAsync
-local runCommand = orionCommon.command
+local getStringField = OrionCommon.getStringField
+local mergePullAsync = OrionSources.mergePullAsync
+local runCommand = OrionCommon.command
 
-type CommandRunner = orionCommon.CommandRunner
+type CommandRunner = OrionCommon.CommandRunner
 type SyncLoop = sync.SyncLoop
 
 local PULL_URL = "^https://[%w.-]+/[%w_.-]+/[%w_.-]+/pull/[1-9]%d*/?$"

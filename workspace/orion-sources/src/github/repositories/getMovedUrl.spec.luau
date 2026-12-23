@@ -1,8 +1,8 @@
 local test = require("@std/test")
 
-local orionCanvas = require("@workspace/orion-canvas/src")
+local OrionCanvas = require("@workspace/orion-canvas/src")
 
-local getMovedUrl = orionCanvas.getMovedUrl
+local getMovedUrl = OrionCanvas.getMovedUrl
 
 test.case("a URL under the old name moves to the new one and keeps the rest", function(assert)
 	assert.eq(

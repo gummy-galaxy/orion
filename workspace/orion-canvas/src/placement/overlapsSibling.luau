@@ -1,9 +1,9 @@
+local OrionCommon = require("@workspace/orion-common/src")
 local getGap = require("@root/placement/getGap")
 local getSize = require("@root/placement/getSize")
-local orionCommon = require("@workspace/orion-common/src")
 
-type Doc = orionCommon.Doc
-type Position = orionCommon.Position
+type Doc = OrionCommon.Doc
+type Position = OrionCommon.Position
 
 -- Whether a box at `position` comes closer than one row gap to any of a
 -- parent's children, leaving out the ids in `skip`.

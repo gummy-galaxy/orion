@@ -1,13 +1,13 @@
+local OrionCommon = require("@workspace/orion-common/src")
 local applyPulls = require("@root/github/pulls/applyPulls")
 local collectChangedAsync = require("@root/github/api/collectChangedAsync")
 local githubTypes = require("@root/github/types")
-local orionCommon = require("@workspace/orion-common/src")
 
 type ChangedRefresh = githubTypes.ChangedRefresh
 type PollState = githubTypes.PollState
 type Want = githubTypes.Want
-type Doc = orionCommon.Doc
-type CommandRunner = orionCommon.CommandRunner
+type Doc = OrionCommon.Doc
+type CommandRunner = OrionCommon.CommandRunner
 
 -- Like `refreshAsync`, but fetches only the cards that changed and returns no
 -- apply step when nothing did.

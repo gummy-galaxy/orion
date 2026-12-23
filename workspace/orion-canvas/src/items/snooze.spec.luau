@@ -1,13 +1,13 @@
 local test = require("@std/test")
 
+local OrionTesting = require("@workspace/orion-testing/src")
 local snooze = require("@root/items/snooze")
-local testing = require("@workspace/orion-testing/src")
 
-local task = testing.task
+local task = OrionTesting.task
 
 test.case("snooze sets and clears a work item's wake time, and refuses groups and notes", function(assert)
-	local doc = testing.createDoc({
-		testing.group("g", "G"),
+	local doc = OrionTesting.createDoc({
+		OrionTesting.group("g", "G"),
 		task("a", "A", "todo"),
 		task("n", "Note", "todo", nil, { itemKind = "note" }),
 	})

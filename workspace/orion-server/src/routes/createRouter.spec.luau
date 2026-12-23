@@ -4,19 +4,19 @@ local net = require("@lute/net/server")
 local path = require("@std/path")
 local test = require("@std/test")
 
+local OrionStorage = require("@workspace/orion-storage/src")
+local OrionTesting = require("@workspace/orion-testing/src")
 local createRouter = require("@root/routes/createRouter")
-local orionStorage = require("@workspace/orion-storage/src")
-local testing = require("@workspace/orion-testing/src")
 
-local appendLog = orionStorage.appendLog
-local createWorkspace = orionStorage.createWorkspace
-local getBackups = orionStorage.getBackups
-local getDocPath = orionStorage.getDocPath
-local getWorkspaceDir = orionStorage.getWorkspaceDir
-local insertFile = orionStorage.insertFile
-local loadDoc = orionStorage.loadDoc
-local readDoc = orionStorage.readDoc
-local writeDoc = orionStorage.writeDoc
+local appendLog = OrionStorage.appendLog
+local createWorkspace = OrionStorage.createWorkspace
+local getBackups = OrionStorage.getBackups
+local getDocPath = OrionStorage.getDocPath
+local getWorkspaceDir = OrionStorage.getWorkspaceDir
+local insertFile = OrionStorage.insertFile
+local loadDoc = OrionStorage.loadDoc
+local readDoc = OrionStorage.readDoc
+local writeDoc = OrionStorage.writeDoc
 
 local function createRequest(
 	method: string,
@@ -44,7 +44,7 @@ local function decodeResponse(response): json.Object
 end
 
 local function createTestRouter(name: string)
-	local root = testing.directory(name)
+	local root = OrionTesting.directory(name)
 	local status = json.object({ state = "idle" })
 	local router
 	router = createRouter(root, "default", {
@@ -73,7 +73,7 @@ end
 test.case("GET returns the document with unknown root data", function(assert)
 	local root, router = createTestRouter("routes-unknown-data")
 	fs.createDirectory(root, { makeParents = true })
-	testing.writeCanvasText(
+	OrionTesting.writeCanvasText(
 		root,
 		[[{"version":2,"settings":{"githubOwner":"Vocksel","theme":"dark"},"nodes":[{"id":"a","type":"task",]]
 			.. [["data":{"repo":"Vocksel/orion","refs":[{"source":"github","kind":"pull",]]
@@ -95,7 +95,7 @@ end)
 test.case("GET sends derived values beside the document without storing them", function(assert)
 	local root, router = createTestRouter("routes-derived")
 	fs.createDirectory(root, { makeParents = true })
-	testing.writeCanvasText(
+	OrionTesting.writeCanvasText(
 		root,
 		[[{"version":2,"revision":3,"settings":{"sources":[]},"nodes":[{"id":"a","type":"task","position":{"x":0,]]
 			.. [["y":0},"data":{"kind":"task","label":"A","itemKind":"step","status":"todo"}},{"id":"b",]]
@@ -110,7 +110,7 @@ test.case("GET sends derived values beside the document without storing them", f
 	assert.eq(status.b, "blocked")
 	assert.eq(leverage.a, 1)
 	assert.eq(response.revision, 3)
-	assert.eq(testing.readCanvasText(root):find("derived"), nil)
+	assert.eq(OrionTesting.readCanvasText(root):find("derived"), nil)
 end)
 
 test.case("image routes import and serve workspace-local bytes", function(assert)
@@ -185,7 +185,7 @@ end)
 
 test.case("an operation list retains unknown top-level fields and rejects a stale workspace", function(assert)
 	local root, router = createTestRouter("routes-preserve")
-	local doc = testing.createDoc({}, {})
+	local doc = OrionTesting.createDoc({}, {})
 	doc.raw = json.object({ extra = json.object({ held = true }) })
 	writeDoc(root, doc)
 	local change = json.object({ baseRevision = 0, operations = { createOperation("a") } })
@@ -199,7 +199,7 @@ end)
 
 test.case("sticker operations save stickers, and other edits leave them alone", function(assert)
 	local root, router = createTestRouter("routes-stickers")
-	writeDoc(root, testing.createDoc({}, {}))
+	writeDoc(root, OrionTesting.createDoc({}, {}))
 	local stickers: json.Array = { json.object({ id = "one", emoji = "⭐" }) }
 	local loadout: json.Array = { "one", json.null }
 	local first = json.object({
@@ -233,7 +233,7 @@ end)
 
 test.case("focus reports use the workspace and tab without changing the document", function(assert)
 	local root, router = createTestRouter("routes-focus")
-	writeDoc(root, testing.createDoc({}, {}))
+	writeDoc(root, OrionTesting.createDoc({}, {}))
 	createWorkspace(root, "other")
 	local other = getWorkspaceDir(root, "other")
 	local focusFile = tostring(path.join(root, "focus.json"))
@@ -435,7 +435,7 @@ end)
 
 test.case("PUT /api/orion/style sets and clears the canvas cover and bumps the revision like a save", function(assert)
 	local root, router = createTestRouter("routes-canvas-style")
-	writeDoc(root, testing.createDoc({ testing.group("ws", "Workspace", nil) }))
+	writeDoc(root, OrionTesting.createDoc({ OrionTesting.group("ws", "Workspace", nil) }))
 	fs.createDirectory(path.join(root, "assets"), { makeParents = true })
 	fs.writeStringToFile(path.join(root, "assets", "image-logo.png"), "bytes")
 	local set = router.handleAsync(
@@ -468,7 +468,7 @@ end)
 
 test.case("PUT /api/orion/check-snoozes snoozes and unsnoozes a job and bumps the revision", function(assert)
 	local root, router = createTestRouter("routes-check-snoozes")
-	writeDoc(root, testing.createDoc({}))
+	writeDoc(root, OrionTesting.createDoc({}))
 	local snoozed = router.handleAsync(createRequest(
 		"PUT",
 		"/api/orion/check-snoozes",
@@ -515,7 +515,7 @@ test.case("the theme list route serves theme files from the data folder", functi
 end)
 
 local function createRevealRouter(name: string, openClients: number)
-	local root = testing.directory(name)
+	local root = OrionTesting.directory(name)
 	local published: { { name: string, data: json.Object } } = {}
 	local hub = {
 		count = function()
@@ -535,7 +535,7 @@ local function createRevealRouter(name: string, openClients: number)
 			return json.object({ state = "idle" })
 		end,
 	}, function() end, nil, hub)
-	writeDoc(getWorkspaceDir(root, "default"), testing.createDoc({ testing.task("ci", "Ship it", "todo") }))
+	writeDoc(getWorkspaceDir(root, "default"), OrionTesting.createDoc({ OrionTesting.task("ci", "Ship it", "todo") }))
 	return root, router, published
 end
 
@@ -558,7 +558,7 @@ end)
 test.case("reveal publishes to the open app and switches to the item's canvas", function(assert)
 	local root, router, published = createRevealRouter("routes-reveal-switch", 1)
 	createWorkspace(root, "planning", "Planning")
-	writeDoc(getWorkspaceDir(root, "planning"), testing.createDoc({ testing.group("plan", "Plan") }))
+	writeDoc(getWorkspaceDir(root, "planning"), OrionTesting.createDoc({ OrionTesting.group("plan", "Plan") }))
 	local response = router.handleAsync(
 		createRequest("POST", "/api/reveal", json.object({ canvas = "planning", ids = { "plan" }, selectOnly = true }))
 	)

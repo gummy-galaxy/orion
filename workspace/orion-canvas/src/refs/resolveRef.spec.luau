@@ -1,9 +1,9 @@
 local test = require("@std/test")
 
-local orionCommon = require("@workspace/orion-common/src")
+local OrionCommon = require("@workspace/orion-common/src")
 local resolveRef = require("@root/refs/resolveRef")
 
-type Source = orionCommon.Source
+type Source = OrionCommon.Source
 
 local ENTERPRISE: Source = { id = "gh-roblox", kind = "github", host = "github.example.com", owners = { "Roblox" } }
 local JIRA: Source = {

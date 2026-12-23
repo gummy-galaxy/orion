@@ -1,14 +1,14 @@
 local test = require("@std/test")
 
+local OrionTesting = require("@workspace/orion-testing/src")
 local checkReconnect = require("@root/links/checkReconnect")
-local testing = require("@workspace/orion-testing/src")
 
 test.case("checkReconnect allows one link in and one out, and refuses more", function(assert)
-	local doc = testing.createDoc({
-		testing.task("a", "A", "todo"),
-		testing.task("b", "B", "todo"),
-		testing.task("c", "C", "todo"),
-		testing.task("d", "D", "todo"),
+	local doc = OrionTesting.createDoc({
+		OrionTesting.task("a", "A", "todo"),
+		OrionTesting.task("b", "B", "todo"),
+		OrionTesting.task("c", "C", "todo"),
+		OrionTesting.task("d", "D", "todo"),
 	}, { { "a", "b" }, { "b", "c" }, { "d", "c" } })
 	checkReconnect(doc, "b")
 	checkReconnect(doc, "a")

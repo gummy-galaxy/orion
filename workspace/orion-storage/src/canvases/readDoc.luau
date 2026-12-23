@@ -1,8 +1,8 @@
+local OrionCommon = require("@workspace/orion-common/src")
 local decodeDocObject = require("@root/files/decodeDocObject")
-local orionCommon = require("@workspace/orion-common/src")
 local readCanvasFiles = require("@root/files/readCanvasFiles")
 
-type Doc = orionCommon.Doc
+type Doc = OrionCommon.Doc
 
 -- Nil when the canvas has no files yet.
 local function readDoc(dir: string): Doc?

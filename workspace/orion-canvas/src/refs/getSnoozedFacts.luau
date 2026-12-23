@@ -1,16 +1,16 @@
 local json = require("@std/json")
 
+local OrionCommon = require("@workspace/orion-common/src")
 local findRef = require("@root/refs/findRef")
 local getRefFor = require("@root/refs/getRefFor")
-local orionCommon = require("@workspace/orion-common/src")
 local setPullFacts = require("@root/refs/setPullFacts")
 
-local getString = orionCommon.getStringField
+local getString = OrionCommon.getStringField
 
-type CheckSnooze = orionCommon.CheckSnooze
-type Item = orionCommon.Item
-type Ref = orionCommon.Ref
-type SnoozedFacts = orionCommon.SnoozedFacts
+type CheckSnooze = OrionCommon.CheckSnooze
+type Item = OrionCommon.Item
+type Ref = OrionCommon.Ref
+type SnoozedFacts = OrionCommon.SnoozedFacts
 
 -- The snooze covering a job on a card: one for the job in the card's repository
 -- that hasn't ended, and that the job hasn't passed on the card since.

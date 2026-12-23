@@ -1,6 +1,6 @@
-local orionCommon = require("@workspace/orion-common/src")
+local OrionCommon = require("@workspace/orion-common/src")
 
-local isAssetId = orionCommon.isAssetId
+local isAssetId = OrionCommon.isAssetId
 
 local HEX_DIGIT_COUNTS: { [number]: boolean } = { [3] = true, [4] = true, [6] = true, [8] = true }
 

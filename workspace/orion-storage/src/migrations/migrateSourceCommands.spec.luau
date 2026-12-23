@@ -3,9 +3,9 @@ local json = require("@std/json")
 local path = require("@std/path")
 local test = require("@std/test")
 
+local OrionTesting = require("@workspace/orion-testing/src")
 local loadDoc = require("@root/canvases/loadDoc")
 local migrateSourceCommands = require("@root/migrations/migrateSourceCommands")
-local testing = require("@workspace/orion-testing/src")
 
 local function readCommandsFile(root: string, canvas: string): { [string]: { string } }
 	local file = path.join(root, "commands.json")
@@ -59,7 +59,7 @@ local HOP_CANVAS = [[{"version":2,"settings":{"sources":[{"id":"hop","kind":"hop
 -- A data folder whose canvases still keep their sources' commands in
 -- `canvas.json`.
 local function legacyRoot(name: string): string
-	local root = testing.directory(name)
+	local root = OrionTesting.directory(name)
 	local planning = path.join(root, "canvases", "planning")
 	fs.createDirectory(planning, { makeParents = true })
 	fs.writeStringToFile(path.join(root, "canvas.json"), JIRA_CANVAS)
@@ -83,7 +83,7 @@ test.case("commands move out of canvas.json into this machine's commands.json", 
 end)
 
 test.case("after the first run, a command a cloned canvas brings stays unread", function(assert)
-	local root = testing.directory("migrate-source-commands-once")
+	local root = OrionTesting.directory("migrate-source-commands-once")
 	fs.createDirectory(root, { makeParents = true })
 	assert.eq(migrateSourceCommands(root, OPTIONS), false)
 	assert.eq(fs.exists(path.join(root, "commands.json")), true)

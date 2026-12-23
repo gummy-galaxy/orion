@@ -1,24 +1,24 @@
 local json = require("@std/json")
 local test = require("@std/test")
 
+local OrionCanvas = require("@workspace/orion-canvas/src")
+local OrionStorage = require("@workspace/orion-storage/src")
+local OrionTesting = require("@workspace/orion-testing/src")
 local cli = require("@root")
-local orionCanvas = require("@workspace/orion-canvas/src")
-local orionStorage = require("@workspace/orion-storage/src")
-local testing = require("@workspace/orion-testing/src")
 
-local findItem = orionCanvas.findItem
-local getStored = orionCanvas.getStoredSuggestions
-local getWorkspaceDir = orionStorage.getWorkspaceDir
-local loadDoc = orionStorage.loadDoc
-local runTransaction = orionStorage.runTransaction
-local save = orionCanvas.saveSuggestions
-local writeDoc = orionStorage.writeDoc
+local findItem = OrionCanvas.findItem
+local getStored = OrionCanvas.getStoredSuggestions
+local getWorkspaceDir = OrionStorage.getWorkspaceDir
+local loadDoc = OrionStorage.loadDoc
+local runTransaction = OrionStorage.runTransaction
+local save = OrionCanvas.saveSuggestions
+local writeDoc = OrionStorage.writeDoc
 
 test.case("suggestions apply keeps links, marks layout pending, and prunes empty Unsorted", function(assert)
-	local dir = testing.directory("suggest-apply")
-	local doc = testing.createDoc({
-		testing.group("unsorted", "Unsorted"),
-		testing.task(
+	local dir = OrionTesting.directory("suggest-apply")
+	local doc = OrionTesting.createDoc({
+		OrionTesting.group("unsorted", "Unsorted"),
+		OrionTesting.task(
 			"a",
 			"Avatar one",
 			"todo",
@@ -28,7 +28,7 @@ test.case("suggestions apply keeps links, marks layout pending, and prunes empty
 				refs = { { source = "hop", kind = "branch", key = "vocksel/app@same" } },
 			})
 		),
-		testing.task(
+		OrionTesting.task(
 			"b",
 			"Avatar two",
 			"todo",
@@ -71,16 +71,16 @@ test.case("suggestions apply keeps links, marks layout pending, and prunes empty
 end)
 
 test.case("suggestions apply and dismiss select their workspace", function(assert)
-	local root, run = testing.createHarness("suggestions-workspace")
+	local root, run = OrionTesting.createHarness("suggestions-workspace")
 	run({ "canvas", "create", "roblox" })
 	local dir = getWorkspaceDir(root, "roblox")
 
 	local function saveSuggestion()
 		writeDoc(
 			dir,
-			testing.createDoc({
-				testing.task("a", "First work", "todo"),
-				testing.task("b", "Second work", "todo"),
+			OrionTesting.createDoc({
+				OrionTesting.task("a", "First work", "todo"),
+				OrionTesting.task("b", "Second work", "todo"),
 			})
 		)
 		runTransaction(dir, function(doc)

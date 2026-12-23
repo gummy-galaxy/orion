@@ -1,14 +1,14 @@
 local json = require("@std/json")
 local test = require("@std/test")
 
+local OrionTesting = require("@workspace/orion-testing/src")
 local attachRef = require("@root/refs/attachRef")
 local findRef = require("@root/refs/findRef")
 local getRefs = require("@root/refs/getRefs")
 local resolveRef = require("@root/refs/resolveRef")
-local testing = require("@workspace/orion-testing/src")
 
 test.case("attachRef adds a ref, fills in a missing repository, and refreshes the kind", function(assert)
-	local doc = testing.createDoc({ testing.task("a", "A", "todo") })
+	local doc = OrionTesting.createDoc({ OrionTesting.task("a", "A", "todo") })
 	local item = attachRef(doc, "a", {
 		ref = { source = "github", kind = "pull", key = "vocksel/orion#12" },
 		repo = "vocksel/orion",
@@ -22,15 +22,15 @@ test.case("attachRef adds a ref, fills in a missing repository, and refreshes th
 end)
 
 test.case("attachRef refuses groups", function(assert)
-	local doc = testing.createDoc({ testing.group("g", "Group") })
+	local doc = OrionTesting.createDoc({ OrionTesting.group("g", "Group") })
 	assert.throwsWith("groups don't take refs; attach it to an item", function()
 		attachRef(doc, "g", { ref = { source = "jira", kind = "issue", key = "ORN-1" } })
 	end)
 end)
 
 test.case("a ref named by its repository's old name merges into the one the card has", function(assert)
-	local doc = testing.createDoc({
-		testing.task("moved", "Moved", "active", nil, {
+	local doc = OrionTesting.createDoc({
+		OrionTesting.task("moved", "Moved", "active", nil, {
 			refs = {
 				json.object({
 					source = "github",
@@ -41,7 +41,7 @@ test.case("a ref named by its repository's old name merges into the one the card
 				}),
 			},
 		}),
-		testing.task("fresh", "Fresh", "todo"),
+		OrionTesting.task("fresh", "Fresh", "todo"),
 	})
 	doc.repositories = json.object({
 		["1"] = json.object({ name = "gummy-galaxy/orion", aliases = { "vocksel/orion" } }),

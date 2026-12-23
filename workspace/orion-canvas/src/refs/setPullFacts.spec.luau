@@ -1,10 +1,10 @@
 local json = require("@std/json")
 local test = require("@std/test")
 
-local orionCommon = require("@workspace/orion-common/src")
+local OrionCommon = require("@workspace/orion-common/src")
 local setPullFacts = require("@root/refs/setPullFacts")
 
-type Ref = orionCommon.Ref
+type Ref = OrionCommon.Ref
 
 local OPEN = {
 	state = "OPEN",

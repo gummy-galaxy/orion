@@ -1,3 +1,4 @@
+local OrionCanvas = require("@workspace/orion-canvas/src")
 local adapterTypes = require("@root/types")
 local claudeCreateSource = require("@root/claude/createSource")
 local claudeGetWatchPaths = require("@root/claude/getWatchPaths")
@@ -13,11 +14,10 @@ local hopCreateSource = require("@root/hop/createSource")
 local jiraCollectAsync = require("@root/jira/collectAsync")
 local jiraCreateSource = require("@root/jira/createSource")
 local jiraLookupRefsAsync = require("@root/jira/lookupRefsAsync")
-local orionCanvas = require("@workspace/orion-canvas/src")
 
-local githubRefFromUrl = orionCanvas.githubRefFromUrl
-local jiraRefFromKey = orionCanvas.jiraRefFromKey
-local jiraRefFromUrl = orionCanvas.jiraRefFromUrl
+local githubRefFromUrl = OrionCanvas.githubRefFromUrl
+local jiraRefFromKey = OrionCanvas.jiraRefFromKey
+local jiraRefFromUrl = OrionCanvas.jiraRefFromUrl
 
 type Adapter = adapterTypes.Adapter
 

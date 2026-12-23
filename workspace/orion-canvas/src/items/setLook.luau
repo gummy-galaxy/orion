@@ -1,8 +1,8 @@
+local OrionCommon = require("@workspace/orion-common/src")
 local graphTypes = require("@root/types")
 local isComponent = require("@root/items/isComponent")
-local orionCommon = require("@workspace/orion-common/src")
 
-type Item = orionCommon.Item
+type Item = OrionCommon.Item
 type ItemFields = graphTypes.ItemFields
 
 -- Sets or clears (with an empty value) a component's shape and color.

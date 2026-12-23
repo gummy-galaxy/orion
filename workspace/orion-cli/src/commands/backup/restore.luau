@@ -2,15 +2,15 @@ local cli = require("@batteries/cli")
 local fs = require("@std/fs")
 local json = require("@std/json")
 
+local OrionStorage = require("@workspace/orion-storage/src")
 local context = require("@root/context")
-local orionStorage = require("@workspace/orion-storage/src")
 local writeResult = require("@root/output/writeResult")
 
-local decodeDoc = orionStorage.decodeDoc
-local getBackups = orionStorage.getBackups
-local runTransaction = orionStorage.runTransaction
+local decodeDoc = OrionStorage.decodeDoc
+local getBackups = OrionStorage.getBackups
+local runTransaction = OrionStorage.runTransaction
 
-type Backup = orionStorage.Backup
+type Backup = OrionStorage.Backup
 type Command = context.Command
 type Context = context.Context
 

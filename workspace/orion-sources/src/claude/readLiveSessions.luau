@@ -1,13 +1,13 @@
 local fs = require("@std/fs")
 local json = require("@std/json")
 
+local OrionCommon = require("@workspace/orion-common/src")
 local claudeTypes = require("@root/claude/types")
-local orionCommon = require("@workspace/orion-common/src")
 
-local isProcessAlive = orionCommon.isProcessAlive
+local isProcessAlive = OrionCommon.isProcessAlive
 
 type LiveSession = claudeTypes.LiveSession
-type CommandRunner = orionCommon.CommandRunner
+type CommandRunner = OrionCommon.CommandRunner
 
 --[[
 	Running Claude Code processes by session id, or nil when this Claude Code

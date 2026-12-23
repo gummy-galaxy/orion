@@ -1,11 +1,11 @@
 local json = require("@std/json")
 local net = require("@lute/net/server")
 
-local orionCommon = require("@workspace/orion-common/src")
+local OrionCommon = require("@workspace/orion-common/src")
 local runQuery = require("@root/runQuery")
 local shared = require("@root/routes/shared")
 
-local getStringField = orionCommon.getStringField
+local getStringField = OrionCommon.getStringField
 
 type Socket = net.ServerWebSocket
 

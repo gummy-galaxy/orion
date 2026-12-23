@@ -1,19 +1,19 @@
 local json = require("@std/json")
 
+local OrionCommon = require("@workspace/orion-common/src")
 local findItem = require("@root/items/findItem")
 local getItem = require("@root/items/getItem")
 local getNextSlot = require("@root/placement/getNextSlot")
 local getStored = require("@root/suggestions/getStored")
 local moveItem = require("@root/placement/moveItem")
-local orionCommon = require("@workspace/orion-common/src")
 local save = require("@root/suggestions/save")
 local suggestTypes = require("@root/suggestions/types")
 
-local createId = orionCommon.createId
+local createId = OrionCommon.createId
 
-type Doc = orionCommon.Doc
+type Doc = OrionCommon.Doc
 type Group = suggestTypes.Group
-type Item = orionCommon.Item
+type Item = OrionCommon.Item
 
 local function change(doc: Doc, action: string, ids: { string }, isAll: boolean): { string }
 	local result = getStored(doc)

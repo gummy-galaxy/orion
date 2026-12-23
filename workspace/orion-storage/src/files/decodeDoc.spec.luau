@@ -1,11 +1,11 @@
 local json = require("@std/json")
 local test = require("@std/test")
 
+local OrionCanvas = require("@workspace/orion-canvas/src")
 local decodeDoc = require("@root/files/decodeDoc")
 local encodeDoc = require("@root/files/encodeDoc")
-local orionCanvas = require("@workspace/orion-canvas/src")
 
-local findRef = orionCanvas.findRef
+local findRef = OrionCanvas.findRef
 
 local VERSION_ONE_MESSAGE = "This canvas was saved as data version 1, which Orion no longer reads."
 

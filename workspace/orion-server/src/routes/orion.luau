@@ -1,16 +1,16 @@
 local json = require("@std/json")
 local net = require("@lute/net/server")
 
-local orionCanvas = require("@workspace/orion-canvas/src")
-local orionStorage = require("@workspace/orion-storage/src")
+local OrionCanvas = require("@workspace/orion-canvas/src")
+local OrionStorage = require("@workspace/orion-storage/src")
 local serializeDerived = require("@root/serializeDerived")
 local shared = require("@root/routes/shared")
 
-local derive = orionCanvas.derive
-local encodeDocObject = orionStorage.encodeDocObject
-local getDocPath = orionStorage.getDocPath
-local getWorkspaceDir = orionStorage.getWorkspaceDir
-local readDoc = orionStorage.readDoc
+local derive = OrionCanvas.derive
+local encodeDocObject = OrionStorage.encodeDocObject
+local getDocPath = OrionStorage.getDocPath
+local getWorkspaceDir = OrionStorage.getWorkspaceDir
+local readDoc = OrionStorage.readDoc
 
 type Response = shared.Response
 

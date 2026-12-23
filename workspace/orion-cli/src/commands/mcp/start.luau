@@ -2,17 +2,17 @@ local cli = require("@batteries/cli")
 local io = require("@lute/io")
 local process = require("@std/process")
 
+local OrionCommon = require("@workspace/orion-common/src")
+local OrionTelemetry = require("@workspace/orion-telemetry/src")
 local buildTools = require("@root/mcp/catalog/buildTools")
 local context = require("@root/context")
 local getBinaryFingerprint = require("@root/mcp/server/getBinaryFingerprint")
 local mcpTypes = require("@root/mcp/types")
-local orionCommon = require("@workspace/orion-common/src")
-local orionTelemetry = require("@workspace/orion-telemetry/src")
 local queueBehindLock = require("@root/mcp/server/queueBehindLock")
 local serve = require("@root/mcp/server/serve")
 
-local formatTimestamp = orionCommon.formatTimestamp
-local queueTelemetryEvents = orionTelemetry.queueTelemetryEvents
+local formatTimestamp = OrionCommon.formatTimestamp
+local queueTelemetryEvents = OrionTelemetry.queueTelemetryEvents
 
 type Command = context.Command
 type Context = context.Context

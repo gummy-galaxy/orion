@@ -1,8 +1,8 @@
-local orionCommon = require("@workspace/orion-common/src")
+local OrionCommon = require("@workspace/orion-common/src")
 
-local geometry = orionCommon.geometry
+local geometry = OrionCommon.geometry
 
-type Item = orionCommon.Item
+type Item = OrionCommon.Item
 type TextStyle = { read size: number, read lineHeight: number }
 
 local text = geometry.CARD_TEXT

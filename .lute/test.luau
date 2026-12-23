@@ -5,11 +5,11 @@
 ]]
 local process = require("@std/process")
 
-local orionCommon = require("@workspace/orion-common/src")
+local OrionCommon = require("@workspace/orion-common/src")
 local project = require("@repository/project")
 
-local run = orionCommon.run
-local runScript = orionCommon.runScript
+local run = OrionCommon.run
+local runScript = OrionCommon.runScript
 
 runScript(function()
 	local args: { string } = { "test" }

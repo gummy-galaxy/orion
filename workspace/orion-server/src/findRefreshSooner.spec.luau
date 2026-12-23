@@ -1,13 +1,13 @@
 local test = require("@std/test")
 
+local OrionTesting = require("@workspace/orion-testing/src")
 local findRefreshSooner = require("@root/findRefreshSooner")
-local testing = require("@workspace/orion-testing/src")
 
 test.case("the cards in view refresh sooner", function(assert)
-	local doc = testing.createDoc({
-		testing.task("api", "Land the API", "review"),
-		testing.task("ship", "Ship", "todo"),
-		testing.task("other", "Elsewhere", "todo"),
+	local doc = OrionTesting.createDoc({
+		OrionTesting.task("api", "Land the API", "review"),
+		OrionTesting.task("ship", "Ship", "todo"),
+		OrionTesting.task("other", "Elsewhere", "todo"),
 	}, { { "api", "ship" } })
 	local sooner = findRefreshSooner(doc, { open = nil, selected = { "ship" } })
 
@@ -17,7 +17,7 @@ test.case("the cards in view refresh sooner", function(assert)
 end)
 
 test.case("nothing refreshes sooner while the app is closed", function(assert)
-	local doc = testing.createDoc({ testing.task("api", "Land the API", "review") })
+	local doc = OrionTesting.createDoc({ OrionTesting.task("api", "Land the API", "review") })
 
 	assert.eq(next(findRefreshSooner(doc, nil)), nil)
 end)

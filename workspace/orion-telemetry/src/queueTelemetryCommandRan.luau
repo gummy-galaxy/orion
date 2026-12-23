@@ -1,12 +1,12 @@
+local OrionCommon = require("@workspace/orion-common/src")
 local canQueueTelemetry = require("@root/canQueueTelemetry")
-local orionCommon = require("@workspace/orion-common/src")
 local queueTelemetryEvents = require("@root/queueTelemetryEvents")
 local telemetryTypes = require("@root/types")
 
-local formatTimestamp = orionCommon.formatTimestamp
-local isInteractiveTerminal = orionCommon.isInteractiveTerminal
+local formatTimestamp = OrionCommon.formatTimestamp
+local isInteractiveTerminal = OrionCommon.isInteractiveTerminal
 
-type Build = orionCommon.Build
+type Build = OrionCommon.Build
 type PropertyValue = telemetryTypes.PropertyValue
 
 export type Run = {

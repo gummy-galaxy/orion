@@ -1,13 +1,13 @@
-local orionCanvas = require("@workspace/orion-canvas/src")
-local orionCommon = require("@workspace/orion-common/src")
+local OrionCanvas = require("@workspace/orion-canvas/src")
+local OrionCommon = require("@workspace/orion-common/src")
 
-local findItem = orionCanvas.findItem
-local isGroup = orionCanvas.isGroup
+local findItem = OrionCanvas.findItem
+local isGroup = OrionCanvas.isGroup
 
-type Doc = orionCommon.Doc
-type LogAuthor = orionCommon.LogAuthor
-type LogEntry = orionCommon.LogEntry
-type LogTarget = orionCommon.LogTarget
+type Doc = OrionCommon.Doc
+type LogAuthor = OrionCommon.LogAuthor
+type LogEntry = OrionCommon.LogEntry
+type LogTarget = OrionCommon.LogTarget
 
 export type Input = {
 	text: string,

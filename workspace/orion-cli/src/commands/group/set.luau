@@ -1,27 +1,27 @@
 local cli = require("@batteries/cli")
 
+local OrionCanvas = require("@workspace/orion-canvas/src")
+local OrionCommon = require("@workspace/orion-common/src")
+local OrionStorage = require("@workspace/orion-storage/src")
 local addArgument = require("@root/arguments/addArgument")
 local addIdPositional = require("@root/arguments/addIdPositional")
 local appendEmptyValue = require("@root/arguments/appendEmptyValue")
 local context = require("@root/context")
 local getItemFields = require("@root/output/getItemFields")
 local getRequired = require("@root/arguments/getRequired")
-local orionCanvas = require("@workspace/orion-canvas/src")
-local orionCommon = require("@workspace/orion-common/src")
-local orionStorage = require("@workspace/orion-storage/src")
 local writeItem = require("@root/output/writeItem")
 
-local checkStyleAssets = orionCanvas.checkStyleAssets
-local fieldValues = orionCommon.fieldValues
-local getItem = orionCanvas.getItem
-local isGroup = orionCanvas.isGroup
-local resolveId = orionCanvas.resolveId
-local runTransaction = orionStorage.runTransaction
-local setFields = orionCanvas.setFields
+local checkStyleAssets = OrionCanvas.checkStyleAssets
+local fieldValues = OrionCommon.fieldValues
+local getItem = OrionCanvas.getItem
+local isGroup = OrionCanvas.isGroup
+local resolveId = OrionCanvas.resolveId
+local runTransaction = OrionStorage.runTransaction
+local setFields = OrionCanvas.setFields
 
 type Command = context.Command
 type Context = context.Context
-type Item = orionCommon.Item
+type Item = OrionCommon.Item
 
 local command: Command = {
 	help = "Change a group's fields",

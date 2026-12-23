@@ -3,19 +3,19 @@ local fs = require("@std/fs")
 local path = require("@std/path")
 local task = require("@std/task")
 
-local orionCommon = require("@workspace/orion-common/src")
-local orionStorage = require("@workspace/orion-storage/src")
+local OrionCommon = require("@workspace/orion-common/src")
+local OrionStorage = require("@workspace/orion-storage/src")
 
-local decodeDocObject = orionStorage.decodeDocObject
-local ensureDirectory = orionCommon.ensureDirectory
-local fileNames = orionCommon.fileNames
-local getLogPath = orionStorage.getLogPath
-local getWorkspaceDir = orionStorage.getWorkspaceDir
-local getWorkspaces = orionStorage.getWorkspaces
-local readCanvasFiles = orionStorage.readCanvasFiles
+local decodeDocObject = OrionStorage.decodeDocObject
+local ensureDirectory = OrionCommon.ensureDirectory
+local fileNames = OrionCommon.fileNames
+local getLogPath = OrionStorage.getLogPath
+local getWorkspaceDir = OrionStorage.getWorkspaceDir
+local getWorkspaces = OrionStorage.getWorkspaces
+local readCanvasFiles = OrionStorage.readCanvasFiles
 
-type Doc = orionCommon.Doc
-type WorkspaceList = orionStorage.WorkspaceList
+type Doc = OrionCommon.Doc
+type WorkspaceList = OrionStorage.WorkspaceList
 type Stamp = { size: number, modified: number }
 type Watch = typeof(fs.watch(""))
 

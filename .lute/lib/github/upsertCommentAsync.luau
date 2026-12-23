@@ -1,6 +1,6 @@
-local orionCommon = require("@workspace/orion-common/src")
+local OrionCommon = require("@workspace/orion-common/src")
 
-type CommandRunner = orionCommon.CommandRunner
+type CommandRunner = OrionCommon.CommandRunner
 
 -- Posts `body` as a comment on a pull request or issue, replacing the first
 -- comment by the bot that starts with `marker`. The body should start with the

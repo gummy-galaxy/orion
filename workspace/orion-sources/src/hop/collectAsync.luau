@@ -1,21 +1,21 @@
 local json = require("@std/json")
 
+local OrionCanvas = require("@workspace/orion-canvas/src")
+local OrionCommon = require("@workspace/orion-common/src")
 local adapterTypes = require("@root/types")
 local findBranch = require("@root/findBranch")
 local getUnix = require("@root/getUnix")
-local orionCanvas = require("@workspace/orion-canvas/src")
-local orionCommon = require("@workspace/orion-common/src")
 local parseDataAsync = require("@root/hop/parseDataAsync")
 
-local findRef = orionCanvas.findRef
-local getGithubKey = orionCanvas.getGithubKey
+local findRef = OrionCanvas.findRef
+local getGithubKey = OrionCanvas.getGithubKey
 
 type Record = adapterTypes.Record
 type Context = adapterTypes.Context
-type Doc = orionCommon.Doc
-type Item = orionCommon.Item
-type Source = orionCommon.Source
-type CommandRunner = orionCommon.CommandRunner
+type Doc = OrionCommon.Doc
+type Item = OrionCommon.Item
+type Source = OrionCommon.Source
+type CommandRunner = OrionCommon.CommandRunner
 
 local function collectAsync(source: Source, run: CommandRunner, context: Context): { Record }
 	local worktrees, sessions = parseDataAsync(run, context.commands[source.id])

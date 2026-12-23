@@ -1,23 +1,23 @@
 local cli = require("@batteries/cli")
 
+local OrionCanvas = require("@workspace/orion-canvas/src")
+local OrionCommon = require("@workspace/orion-common/src")
+local OrionStorage = require("@workspace/orion-storage/src")
 local addArgument = require("@root/arguments/addArgument")
 local context = require("@root/context")
-local orionCanvas = require("@workspace/orion-canvas/src")
-local orionCommon = require("@workspace/orion-common/src")
-local orionStorage = require("@workspace/orion-storage/src")
 local sortTasks = require("@root/output/sortTasks")
 local writeItems = require("@root/output/writeItems")
 
-local derive = orionCanvas.derive
-local getAncestors = orionCanvas.getAncestors
-local getGroup = orionCanvas.getGroup
-local loadDoc = orionStorage.loadDoc
-local resolveId = orionCanvas.resolveId
+local derive = OrionCanvas.derive
+local getAncestors = OrionCanvas.getAncestors
+local getGroup = OrionCanvas.getGroup
+local loadDoc = OrionStorage.loadDoc
+local resolveId = OrionCanvas.resolveId
 
 type Command = context.Command
 type Context = context.Context
-type Doc = orionCommon.Doc
-type Item = orionCommon.Item
+type Doc = OrionCommon.Doc
+type Item = OrionCommon.Item
 
 local function isInsideGroup(doc: Doc, item: Item, groupId: string): boolean
 	return table.find(getAncestors(doc, item.id), groupId) ~= nil

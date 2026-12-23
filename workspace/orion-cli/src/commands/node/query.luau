@@ -1,34 +1,34 @@
 local cli = require("@batteries/cli")
 local json = require("@std/json")
 
+local OrionCanvas = require("@workspace/orion-canvas/src")
+local OrionCommon = require("@workspace/orion-common/src")
+local OrionStorage = require("@workspace/orion-storage/src")
 local addArgument = require("@root/arguments/addArgument")
 local context = require("@root/context")
 local getRequired = require("@root/arguments/getRequired")
-local orionCanvas = require("@workspace/orion-canvas/src")
-local orionCommon = require("@workspace/orion-common/src")
-local orionStorage = require("@workspace/orion-storage/src")
 local parseLimit = require("@root/arguments/parseLimit")
 
-local findItem = orionCanvas.findItem
-local formatList = orionCommon.formatList
-local getLabel = orionCanvas.getLabel
-local isGroup = orionCanvas.isGroup
-local loadDoc = orionStorage.loadDoc
-local pad = orionCommon.pad
-local parseSort = orionCanvas.parseSort
-local queryItems = orionCanvas.queryItems
-local querySyntax = orionCanvas.querySyntax
-local render = orionCanvas.render
+local findItem = OrionCanvas.findItem
+local formatList = OrionCommon.formatList
+local getLabel = OrionCanvas.getLabel
+local isGroup = OrionCanvas.isGroup
+local loadDoc = OrionStorage.loadDoc
+local pad = OrionCommon.pad
+local parseSort = OrionCanvas.parseSort
+local queryItems = OrionCanvas.queryItems
+local querySyntax = OrionCanvas.querySyntax
+local render = OrionCanvas.render
 
 type Command = context.Command
 type Context = context.Context
-type Doc = orionCommon.Doc
-type Item = orionCommon.Item
+type Doc = OrionCommon.Doc
+type Item = OrionCommon.Item
 
 local FIELD_NAMES = table.concat(querySyntax.fieldNames, ", ")
 local TEXT_FIELD_NAMES = formatList(querySyntax.textFieldNames)
 
-local function writeJson(options: Context, doc: Doc, derived: orionCanvas.Derived, items: { Item })
+local function writeJson(options: Context, doc: Doc, derived: OrionCanvas.Derived, items: { Item })
 	local values: json.Array = {}
 
 	for _, item in items do
@@ -38,7 +38,7 @@ local function writeJson(options: Context, doc: Doc, derived: orionCanvas.Derive
 	options.write(json.serialize(values, true))
 end
 
-local function writeLines(options: Context, doc: Doc, result: orionCanvas.QueryResult)
+local function writeLines(options: Context, doc: Doc, result: OrionCanvas.QueryResult)
 	local derived = result.derived
 	local lines: { string } = {}
 

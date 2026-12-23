@@ -1,13 +1,13 @@
 local test = require("@std/test")
 
+local OrionCanvas = require("@workspace/orion-canvas/src")
+local OrionCommon = require("@workspace/orion-common/src")
+local OrionTesting = require("@workspace/orion-testing/src")
 local lookupRefsAsync = require("@root/jira/lookupRefsAsync")
-local orionCanvas = require("@workspace/orion-canvas/src")
-local orionCommon = require("@workspace/orion-common/src")
-local testing = require("@workspace/orion-testing/src")
 
-local resolveRef = orionCanvas.resolveRef
+local resolveRef = OrionCanvas.resolveRef
 
-type Source = orionCommon.Source
+type Source = OrionCommon.Source
 
 local JIRA: Source = {
 	id = "jira",
@@ -19,13 +19,13 @@ local COMMANDS = { jira = { "acli", "jira", "workitem", "search" } }
 
 test.case("a Jira source runs once and matches each ref by key", function(assert)
 	local calls = 0
-	local doc = testing.createDoc({})
+	local doc = OrionTesting.createDoc({})
 	doc.settings.sources = { JIRA }
 	local resolved = { (resolveRef("jira:ABC-1", { JIRA })), (resolveRef("jira:ABC-2", { JIRA })) }
 	local result = lookupRefsAsync(resolved, { now = "", since = "", doc = doc, commands = COMMANDS }, function(argv)
 		calls += 1
 		assert.eq(argv, { "acli", "jira", "workitem", "search" })
-		return testing.result(true, '[{"key":"ABC-1","summary":"Ship","statusCategory":"new","type":"Task"}]')
+		return OrionTesting.result(true, '[{"key":"ABC-1","summary":"Ship","statusCategory":"new","type":"Task"}]')
 	end)
 
 	assert.eq(calls, 1)
@@ -39,7 +39,7 @@ test.case("a Jira source runs once and matches each ref by key", function(assert
 end)
 
 test.case("a failing Jira command fails the refs of that source with its reason", function(assert)
-	local doc = testing.createDoc({})
+	local doc = OrionTesting.createDoc({})
 	doc.settings.sources = { JIRA }
 	local resolved = { (resolveRef("jira:ABC-1", { JIRA })) }
 	local result = lookupRefsAsync(resolved, { now = "", since = "", doc = doc, commands = COMMANDS }, function()
@@ -52,7 +52,7 @@ test.case("a failing Jira command fails the refs of that source with its reason"
 end)
 
 test.case("a Jira source with no command on this machine fails its refs with how to set one", function(assert)
-	local doc = testing.createDoc({})
+	local doc = OrionTesting.createDoc({})
 	doc.settings.sources = { JIRA }
 	local resolved = { (resolveRef("jira:ABC-1", { JIRA })) }
 	local result = lookupRefsAsync(resolved, { now = "", since = "", doc = doc, commands = {} }, function()

@@ -1,9 +1,9 @@
+local OrionCommon = require("@workspace/orion-common/src")
 local getGap = require("@root/placement/getGap")
-local orionCommon = require("@workspace/orion-common/src")
 local overlapsSibling = require("@root/placement/overlapsSibling")
 
-type Doc = orionCommon.Doc
-type Position = orionCommon.Position
+type Doc = OrionCommon.Doc
+type Position = OrionCommon.Position
 
 -- The first spot at or below a preferred one that no sibling covers, for a box
 -- of the given size, stepping down one row at a time. Ids in `skip` don't count

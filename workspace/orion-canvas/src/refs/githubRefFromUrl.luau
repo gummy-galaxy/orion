@@ -1,8 +1,8 @@
+local OrionCommon = require("@workspace/orion-common/src")
 local getGithubKey = require("@root/refs/getGithubKey")
-local orionCommon = require("@workspace/orion-common/src")
 
-type ResolvedRef = orionCommon.ResolvedRef
-type Source = orionCommon.Source
+type ResolvedRef = OrionCommon.ResolvedRef
+type Source = OrionCommon.Source
 
 local PUBLIC_HOST = "github.com"
 

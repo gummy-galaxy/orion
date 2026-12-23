@@ -1,9 +1,9 @@
-local orionCanvas = require("@workspace/orion-canvas/src")
-local orionCommon = require("@workspace/orion-common/src")
+local OrionCanvas = require("@workspace/orion-canvas/src")
+local OrionCommon = require("@workspace/orion-common/src")
 
-local findRepository = orionCanvas.findRepository
+local findRepository = OrionCanvas.findRepository
 
-type Doc = orionCommon.Doc
+type Doc = OrionCommon.Doc
 
 export type Change = {
 	repo: string,

@@ -1,8 +1,8 @@
 local test = require("@std/test")
 
+local OrionTesting = require("@workspace/orion-testing/src")
 local fetchCheckRunsAsync = require("@root/github/api/fetchCheckRunsAsync")
 local githubTypes = require("@root/github/types")
-local testing = require("@workspace/orion-testing/src")
 
 type PullState = githubTypes.PullState
 
@@ -28,7 +28,7 @@ test.case("check runs list each job with its state and whether it's required", f
 	local query = ""
 	local found = fetchCheckRunsAsync(function(argv)
 		query = argv[5]
-		return testing.result(
+		return OrionTesting.result(
 			true,
 			[[{"data":{"c1":{"pullRequest":{"commits":{"nodes":[{"commit":{"statusCheckRollup":{"contexts":{"nodes":]]
 				.. [[[{"__typename":"CheckRun","name":"docs","status":"COMPLETED","conclusion":"FAILURE",]]
@@ -59,7 +59,7 @@ end)
 
 test.case("check runs skip a pull request the query couldn't find", function(assert)
 	local found = fetchCheckRunsAsync(function()
-		return testing.result(true, [[{"data":{"c1":{"pullRequest":null}}}]])
+		return OrionTesting.result(true, [[{"data":{"c1":{"pullRequest":null}}}]])
 	end, { pull })
 
 	assert.eq(found["vocksel/orion#341"], nil)

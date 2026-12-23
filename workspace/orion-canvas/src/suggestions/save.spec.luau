@@ -1,11 +1,11 @@
 local test = require("@std/test")
 
+local OrionTesting = require("@workspace/orion-testing/src")
 local getStored = require("@root/suggestions/getStored")
 local save = require("@root/suggestions/save")
-local testing = require("@workspace/orion-testing/src")
 
 test.case("saved suggestions read back unchanged", function(assert)
-	local doc = testing.createDoc({})
+	local doc = OrionTesting.createDoc({})
 	save(doc, {
 		createdAt = "2026-10-04T00:00:00Z",
 		groups = {

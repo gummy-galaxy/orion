@@ -3,12 +3,12 @@ local json = require("@std/json")
 local path = require("@std/path")
 local test = require("@std/test")
 
+local OrionTesting = require("@workspace/orion-testing/src")
 local getIndexPath = require("@root/index/getIndexPath")
 local joinCanvasFiles = require("@root/files/joinCanvasFiles")
 local readCanvasFolder = require("@root/files/readCanvasFolder")
 local readCanvasIndex = require("@root/index/readCanvasIndex")
 local runSqlite = require("@root/index/runSqlite")
-local testing = require("@workspace/orion-testing/src")
 local writeDoc = require("@root/canvases/writeDoc")
 
 local function read(dir: string): json.Object
@@ -41,8 +41,11 @@ local function findNode(document: json.Object, id: string): json.Object
 end
 
 local function createCanvas(name: string): string
-	local dir = testing.directory(name)
-	local doc = testing.createDoc({ testing.task("b", "B", "todo"), testing.task("a", "A", "todo") }, { { "b", "a" } })
+	local dir = OrionTesting.directory(name)
+	local doc = OrionTesting.createDoc(
+		{ OrionTesting.task("b", "B", "todo"), OrionTesting.task("a", "A", "todo") },
+		{ { "b", "a" } }
+	)
 	doc.github = json.object({ viewer = "vocksel" })
 	writeDoc(dir, doc)
 	return dir
@@ -66,7 +69,7 @@ test.case("readCanvasIndex reads the same canvas as joining its files", function
 end)
 
 test.case("readCanvasIndex is nil for a folder without a canvas", function(assert)
-	assert.eq(readCanvasIndex(testing.directory("index-missing"), false), nil)
+	assert.eq(readCanvasIndex(OrionTesting.directory("index-missing"), false), nil)
 end)
 
 test.case("readCanvasIndex reads again only the files whose time changed", function(assert)

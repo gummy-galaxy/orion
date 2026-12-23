@@ -1,14 +1,14 @@
 local json = require("@std/json")
 local test = require("@std/test")
 
+local OrionCanvas = require("@workspace/orion-canvas/src")
+local OrionTesting = require("@workspace/orion-testing/src")
 local healRefKeys = require("@root/github/refs/healRefKeys")
-local orionCanvas = require("@workspace/orion-canvas/src")
-local testing = require("@workspace/orion-testing/src")
 
-local getRefs = orionCanvas.getRefs
+local getRefs = OrionCanvas.getRefs
 
 local function card(id: string, refs: { json.Object }, repo: string?): any
-	return testing.task(id, id, "active", nil, json.object({ refs = refs, repo = repo }))
+	return OrionTesting.task(id, id, "active", nil, json.object({ refs = refs, repo = repo }))
 end
 
 local function moved(doc: any)
@@ -17,7 +17,7 @@ local function moved(doc: any)
 end
 
 test.case("refs take their repository's current name and keep their number, branch, and URL", function(assert)
-	local doc = moved(testing.createDoc({
+	local doc = moved(OrionTesting.createDoc({
 		card("a", {
 			json.object({
 				source = "github",
@@ -43,7 +43,7 @@ test.case("refs take their repository's current name and keep their number, bran
 end)
 
 test.case("refs with no id, or whose repository the directory doesn't know, stay as they are", function(assert)
-	local doc = moved(testing.createDoc({
+	local doc = moved(OrionTesting.createDoc({
 		card("a", {
 			json.object({ source = "github", kind = "pull", key = "vocksel/orion#12" }),
 			json.object({ source = "github", kind = "pull", key = "flipbook-labs/flipbook#2", id = "R_9#2" }),
@@ -57,7 +57,7 @@ test.case("refs with no id, or whose repository the directory doesn't know, stay
 end)
 
 test.case("a card left with the same ref twice keeps the first", function(assert)
-	local doc = moved(testing.createDoc({
+	local doc = moved(OrionTesting.createDoc({
 		card("a", {
 			json.object({ source = "github", kind = "pull", key = "vocksel/orion#12", id = "R_1#12", status = "open" }),
 			json.object({ source = "github", kind = "pull", key = "gummy-galaxy/orion#12", id = "R_1#12" }),
@@ -72,7 +72,7 @@ test.case("a card left with the same ref twice keeps the first", function(assert
 end)
 
 test.case("Enterprise refs keep their host", function(assert)
-	local doc = testing.createDoc({
+	local doc = OrionTesting.createDoc({
 		card("a", {
 			json.object({
 				source = "github",
@@ -90,7 +90,7 @@ test.case("Enterprise refs keep their host", function(assert)
 end)
 
 test.case("CI snoozes follow their repository's old name to its current one", function(assert)
-	local doc = testing.createDoc({})
+	local doc = OrionTesting.createDoc({})
 	doc.repositories = json.object({
 		["1"] = json.object({ name = "gummy-galaxy/orion", aliases = { "vocksel/orion" } }),
 	})

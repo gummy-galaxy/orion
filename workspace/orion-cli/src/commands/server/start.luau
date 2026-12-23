@@ -3,13 +3,13 @@ local json = require("@std/json")
 local process = require("@std/process")
 local task = require("@std/task")
 
+local OrionCommon = require("@workspace/orion-common/src")
+local OrionServer = require("@workspace/orion-server/src")
 local context = require("@root/context")
-local orionCommon = require("@workspace/orion-common/src")
-local orionServer = require("@workspace/orion-server/src")
 
-local getParentPid = orionCommon.getParentPid
-local isProcessAlive = orionCommon.isProcessAlive
-local server = orionServer
+local getParentPid = OrionCommon.getParentPid
+local isProcessAlive = OrionCommon.isProcessAlive
+local server = OrionServer
 
 type Command = context.Command
 type Context = context.Context

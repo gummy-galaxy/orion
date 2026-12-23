@@ -2,11 +2,11 @@ local json = require("@std/json")
 local net = require("@lute/net/server")
 local test = require("@std/test")
 
+local OrionStorage = require("@workspace/orion-storage/src")
+local OrionTesting = require("@workspace/orion-testing/src")
 local createRouter = require("@root/routes/createRouter")
-local orionStorage = require("@workspace/orion-storage/src")
-local testing = require("@workspace/orion-testing/src")
 
-local writeDoc = orionStorage.writeDoc
+local writeDoc = OrionStorage.writeDoc
 
 local function createRequest(method: string, value: json.Object?, canvas: string?): net.ReceivedRequest
 	return {
@@ -23,7 +23,7 @@ local function decodeResponse(response): json.Object
 end
 
 local function createTestRouter(name: string)
-	local root = testing.directory(name)
+	local root = OrionTesting.directory(name)
 	local status = json.object({ state = "idle" })
 	local router = createRouter(root, "default", {
 		getStatus = function()
@@ -37,11 +37,11 @@ local function createTestRouter(name: string)
 
 	writeDoc(
 		root,
-		testing.createDoc({
-			testing.group("ws", "Release"),
-			testing.task("ci", "Report release health", "active", "ws"),
-			testing.task("pub", "Publish v2.6.0", "todo", "ws"),
-			testing.task("old", "Archive the old site", "done", "ws"),
+		OrionTesting.createDoc({
+			OrionTesting.group("ws", "Release"),
+			OrionTesting.task("ci", "Report release health", "active", "ws"),
+			OrionTesting.task("pub", "Publish v2.6.0", "todo", "ws"),
+			OrionTesting.task("old", "Archive the old site", "done", "ws"),
 		}, { { "ci", "pub" } })
 	)
 

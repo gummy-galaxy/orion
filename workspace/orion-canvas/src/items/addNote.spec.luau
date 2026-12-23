@@ -1,14 +1,14 @@
 local test = require("@std/test")
 
+local OrionTesting = require("@workspace/orion-testing/src")
 local addNote = require("@root/items/addNote")
 local derive = require("@root/derive")
 local removeItem = require("@root/items/removeItem")
-local testing = require("@workspace/orion-testing/src")
 
-local task = testing.task
+local task = OrionTesting.task
 
 test.case("addNote splices into an existing link and remove reconnects it", function(assert)
-	local doc = testing.createDoc({ task("a", "A", "todo"), task("b", "B", "todo") }, { { "a", "b" } })
+	local doc = OrionTesting.createDoc({ task("a", "A", "todo"), task("b", "B", "todo") }, { { "a", "b" } })
 	local note = addNote(doc, "Check the hash", { after = "a", before = "b" })
 	assert.eq(#doc.links, 2)
 	assert.eq(derive(doc).status.b, "blocked")
@@ -19,7 +19,7 @@ test.case("addNote splices into an existing link and remove reconnects it", func
 end)
 
 test.case("notes share link insertion and preserve a related link", function(assert)
-	local doc = testing.createDoc({ task("a", "A", "todo"), task("b", "B", "todo") }, { { "a", "b", "related" } })
+	local doc = OrionTesting.createDoc({ task("a", "A", "todo"), task("b", "B", "todo") }, { { "a", "b", "related" } })
 	local note = addNote(doc, "Check the hash", { after = "a", before = "b" })
 	assert.eq(#doc.links, 2)
 	assert.eq(doc.links[1].kind, "related")
@@ -29,7 +29,7 @@ test.case("notes share link insertion and preserve a related link", function(ass
 end)
 
 test.case("addNote links both sides when the surrounding items are unlinked", function(assert)
-	local doc = testing.createDoc({ task("a", "A", "todo"), task("b", "B", "todo") })
+	local doc = OrionTesting.createDoc({ task("a", "A", "todo"), task("b", "B", "todo") })
 	local note = addNote(doc, "Check the hash", { after = "a", before = "b" })
 	assert.eq(#doc.links, 2)
 	assert.eq(doc.links[1].from, "a")
@@ -41,7 +41,7 @@ test.case("addNote links both sides when the surrounding items are unlinked", fu
 end)
 
 test.case("addNote after the same item finds a free spot for each note", function(assert)
-	local doc = testing.createDoc({ task("a", "A", "todo") })
+	local doc = OrionTesting.createDoc({ task("a", "A", "todo") })
 	local first = addNote(doc, "First", { after = "a" })
 	local second = addNote(doc, "Second", { after = "a" })
 	assert.eq(first.position.x, second.position.x)

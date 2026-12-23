@@ -1,15 +1,15 @@
+local OrionCommon = require("@workspace/orion-common/src")
 local derive = require("@root/derive")
 local getLabel = require("@root/items/getLabel")
 local isGroup = require("@root/groups/isGroup")
-local orionCommon = require("@workspace/orion-common/src")
 local queryTypes = require("@root/query/types")
 
-type Item = orionCommon.Item
+type Item = OrionCommon.Item
 type Scope = queryTypes.Scope
 
 -- Derives the graph and works out every group's path and parent once, so
 -- matching and sorting a whole canvas reads each from a table.
-local function createScope(doc: orionCommon.Doc, now: string?): Scope
+local function createScope(doc: OrionCommon.Doc, now: string?): Scope
 	local byId: { [string]: Item } = {}
 	local groupPaths: { [string]: { string } } = {}
 	local groupParents: { [string]: string } = {}

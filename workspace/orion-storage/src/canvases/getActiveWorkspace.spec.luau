@@ -1,12 +1,12 @@
 local test = require("@std/test")
 
+local OrionTesting = require("@workspace/orion-testing/src")
 local createWorkspace = require("@root/canvases/createWorkspace")
 local getActiveWorkspace = require("@root/canvases/getActiveWorkspace")
-local testing = require("@workspace/orion-testing/src")
 local useWorkspace = require("@root/canvases/useWorkspace")
 
 test.case("the requested workspace wins over the configured one, which wins over the list's", function(assert)
-	local root = testing.directory("active")
+	local root = OrionTesting.directory("active")
 	createWorkspace(root, "work", nil)
 	createWorkspace(root, "home", nil)
 	useWorkspace(root, "home")

@@ -1,8 +1,8 @@
+local OrionCommon = require("@workspace/orion-common/src")
 local findRepository = require("@root/refs/findRepository")
 local getKeyRepo = require("@root/refs/getKeyRepo")
-local orionCommon = require("@workspace/orion-common/src")
 
-type Doc = orionCommon.Doc
+type Doc = OrionCommon.Doc
 
 -- A GitHub key under its repository's current name, when the canvas's directory
 -- knows the name it uses, current or old. Any other key comes back as it is.

@@ -2,20 +2,20 @@ local cli = require("@batteries/cli")
 local json = require("@std/json")
 local process = require("@std/process")
 
+local OrionCommon = require("@workspace/orion-common/src")
+local OrionStorage = require("@workspace/orion-storage/src")
 local addArgument = require("@root/arguments/addArgument")
 local context = require("@root/context")
-local orionCommon = require("@workspace/orion-common/src")
-local orionStorage = require("@workspace/orion-storage/src")
 local parseCommaList = require("@root/arguments/parseCommaList")
 
-local appendLog = orionStorage.appendLog
-local createEntry = orionStorage.createEntry
-local encodeEntry = orionStorage.encodeEntry
-local formatEntry = orionStorage.formatEntry
+local appendLog = OrionStorage.appendLog
+local createEntry = OrionStorage.createEntry
+local encodeEntry = OrionStorage.encodeEntry
+local formatEntry = OrionStorage.formatEntry
 
 type Command = context.Command
 type Context = context.Context
-type LogAuthor = orionCommon.LogAuthor
+type LogAuthor = OrionCommon.LogAuthor
 
 local command: Command = {
 	help = "Log what happened, optionally attached to cards. Corrections are new entries.",

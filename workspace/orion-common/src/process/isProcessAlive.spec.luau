@@ -1,7 +1,7 @@
 local test = require("@std/test")
 
+local OrionTesting = require("@workspace/orion-testing/src")
 local isProcessAlive = require("@root/process/isProcessAlive")
-local testing = require("@workspace/orion-testing/src")
 
 test.case("isProcessAlive checks the pid with kill -0", function(assert)
 	local calls = 0
@@ -9,7 +9,7 @@ test.case("isProcessAlive checks the pid with kill -0", function(assert)
 	local function run(argv: { string })
 		calls += 1
 		assert.eq(table.concat(argv, " "), "kill -0 1234")
-		return testing.result(calls == 1, "")
+		return OrionTesting.result(calls == 1, "")
 	end
 
 	assert.eq(isProcessAlive(1234, run, false), true)
@@ -25,7 +25,7 @@ test.case("isProcessAlive looks for the pid in tasklist's output on Windows", fu
 	local function run(argv: { string })
 		calls += 1
 		assert.eq(table.concat(argv, " "), "tasklist /FI PID eq 1234 /FO CSV /NH")
-		return testing.result(true, outputs[calls])
+		return OrionTesting.result(true, outputs[calls])
 	end
 
 	assert.eq(isProcessAlive(1234, run, true), true)

@@ -23,7 +23,6 @@ local placeRecords = require("@root/ingest/placeRecords")
 local readSourceCommands = require("@root/readSourceCommands")
 local refreshAdaptersAsync = require("@root/ingest/refreshAdaptersAsync")
 local setSourceCommand = require("@root/setSourceCommand")
-local upsertCommentAsync = require("@root/github/api/upsertCommentAsync")
 
 export type Adapter = adapterTypes.Adapter
 export type AgentVerbs = adapterTypes.AgentVerbs
@@ -86,5 +85,4 @@ return table.freeze({
 	readSourceCommands = readSourceCommands,
 	refreshAdaptersAsync = refreshAdaptersAsync,
 	setSourceCommand = setSourceCommand,
-	upsertCommentAsync = upsertCommentAsync,
 })

@@ -1,13 +1,13 @@
 local cli = require("@batteries/cli")
 local json = require("@std/json")
 
+local OrionCanvas = require("@workspace/orion-canvas/src")
+local OrionStorage = require("@workspace/orion-storage/src")
 local context = require("@root/context")
-local orionCanvas = require("@workspace/orion-canvas/src")
-local orionStorage = require("@workspace/orion-storage/src")
 local writeResult = require("@root/output/writeResult")
 
-local change = orionCanvas.changeSuggestion
-local runTransaction = orionStorage.runTransaction
+local change = OrionCanvas.changeSuggestion
+local runTransaction = OrionStorage.runTransaction
 
 type Command = context.Command
 type Context = context.Context

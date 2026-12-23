@@ -1,18 +1,18 @@
 local json = require("@std/json")
 local test = require("@std/test")
 
-local orionCommon = require("@workspace/orion-common/src")
-local orionStorage = require("@workspace/orion-storage/src")
-local testing = require("@workspace/orion-testing/src")
+local OrionCommon = require("@workspace/orion-common/src")
+local OrionStorage = require("@workspace/orion-storage/src")
+local OrionTesting = require("@workspace/orion-testing/src")
 
-local loadDoc = orionStorage.loadDoc
-local parseUntil = orionCommon.parseUntil
+local loadDoc = OrionStorage.loadDoc
+local parseUntil = OrionCommon.parseUntil
 
 -- The harness's clock reads 2026-10-04, so these times are in the future.
 local LATER = "2026-10-12T17:00:00Z"
 
 test.case("snooze hides an item from next until it wakes and leaves its dependents blocked", function(assert)
-	local _, run = testing.createHarness("snooze-ready")
+	local _, run = OrionTesting.createHarness("snooze-ready")
 	assert.strContains(run({ "card", "snooze", "ci", "--until", LATER }), "Snoozed 1 item until 2026-10-12T17:00:00Z")
 	assert.strNotContains(run({ "next" }), "ci")
 	assert.strContains(run({ "node", "show", "pub" }), "waits on ci")
@@ -22,7 +22,7 @@ test.case("snooze hides an item from next until it wakes and leaves its dependen
 end)
 
 test.case("snooze reports the time it wakes in show and JSON", function(assert)
-	local _, run = testing.createHarness("snooze-show")
+	local _, run = OrionTesting.createHarness("snooze-show")
 	-- A date alone wakes at local midnight, so the UTC time depends on the
 	-- machine's zone.
 	local wakes = parseUntil("2026-10-12")
@@ -33,7 +33,7 @@ test.case("snooze reports the time it wakes in show and JSON", function(assert)
 end)
 
 test.case("snooze takes --where and --json and reports the target", function(assert)
-	local dir, run = testing.createHarness("snooze-where")
+	local dir, run = OrionTesting.createHarness("snooze-where")
 	local output = json.asObject(
 		json.deserialize(run({ "card", "snooze", "--where", `label ~ "publish"`, "--until", LATER, "--json" })) :: json.Value
 	) :: json.Object
@@ -44,7 +44,7 @@ test.case("snooze takes --where and --json and reports the target", function(ass
 end)
 
 test.case("snooze --dry-run previews without writing", function(assert)
-	local dir, run = testing.createHarness("snooze-dry")
+	local dir, run = OrionTesting.createHarness("snooze-dry")
 	assert.strContains(
 		run({ "card", "snooze", "ci", "--until", LATER, "--dry-run" }),
 		"Would snooze 1 item until 2026-10-12T17:00:00Z at revision 0"
@@ -54,7 +54,7 @@ test.case("snooze --dry-run previews without writing", function(assert)
 end)
 
 test.case("snooze refuses past times, groups, notes, and bad dates", function(assert)
-	local _, run = testing.createHarness("snooze-refuse")
+	local _, run = OrionTesting.createHarness("snooze-refuse")
 	assert.throws(function()
 		run({ "card", "snooze", "ci", "--until", "2026-10-01" })
 	end)
@@ -70,7 +70,7 @@ test.case("snooze refuses past times, groups, notes, and bad dates", function(as
 end)
 
 test.case("unsnooze wakes items at once and next lists them again", function(assert)
-	local dir, run = testing.createHarness("unsnooze")
+	local dir, run = OrionTesting.createHarness("unsnooze")
 	run({ "card", "snooze", "ci", "--until", LATER })
 	assert.strContains(run({ "card", "unsnooze", "ci" }), "Woke 1 item")
 	assert.eq(loadDoc(dir).nodes[2].data.snoozedUntil, nil)
@@ -78,7 +78,7 @@ test.case("unsnooze wakes items at once and next lists them again", function(ass
 end)
 
 test.case("unsnooze --where selects the snoozed items", function(assert)
-	local _, run = testing.createHarness("unsnooze-where")
+	local _, run = OrionTesting.createHarness("unsnooze-where")
 	run({ "card", "snooze", "ci", "--until", LATER })
 	assert.strContains(run({ "card", "unsnooze", "--where", `snoozed = "true"`, "--dry-run" }), "Would wake 1 item")
 end)

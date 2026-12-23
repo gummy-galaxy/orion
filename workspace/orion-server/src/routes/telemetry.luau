@@ -2,20 +2,20 @@ local json = require("@std/json")
 local net = require("@lute/net/server")
 local process = require("@std/process")
 
-local orionCommon = require("@workspace/orion-common/src")
-local orionTelemetry = require("@workspace/orion-telemetry/src")
+local OrionCommon = require("@workspace/orion-common/src")
+local OrionTelemetry = require("@workspace/orion-telemetry/src")
 local shared = require("@root/routes/shared")
 
-local chooseTelemetry = orionTelemetry.chooseTelemetry
-local formatTimestamp = orionCommon.formatTimestamp
-local getTelemetryStatus = orionTelemetry.getTelemetryStatus
-local parseTelemetryEvent = orionTelemetry.parseTelemetryEvent
-local queueTelemetryEvents = orionTelemetry.queueTelemetryEvents
-local serializeTelemetryStatus = orionTelemetry.serializeTelemetryStatus
-local telemetryConstants = orionTelemetry.constants
+local chooseTelemetry = OrionTelemetry.chooseTelemetry
+local formatTimestamp = OrionCommon.formatTimestamp
+local getTelemetryStatus = OrionTelemetry.getTelemetryStatus
+local parseTelemetryEvent = OrionTelemetry.parseTelemetryEvent
+local queueTelemetryEvents = OrionTelemetry.queueTelemetryEvents
+local serializeTelemetryStatus = OrionTelemetry.serializeTelemetryStatus
+local telemetryConstants = OrionTelemetry.constants
 
-type Build = orionCommon.Build
-type QueuedEvent = orionTelemetry.QueuedEvent
+type Build = OrionCommon.Build
+type QueuedEvent = OrionTelemetry.QueuedEvent
 type Response = shared.Response
 
 local telemetry = {}

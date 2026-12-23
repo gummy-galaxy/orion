@@ -1,12 +1,12 @@
 local test = require("@std/test")
 
-local orionStorage = require("@workspace/orion-storage/src")
-local testing = require("@workspace/orion-testing/src")
+local OrionStorage = require("@workspace/orion-storage/src")
+local OrionTesting = require("@workspace/orion-testing/src")
 
-local loadDoc = orionStorage.loadDoc
+local loadDoc = OrionStorage.loadDoc
 
 test.case("card create with --after links the card and puts it beside its neighbor, in its group", function(assert)
-	local dir, run = testing.createHarness("card-add-after")
+	local dir, run = OrionTesting.createHarness("card-add-after")
 	run({ "card", "create", "Announce", "it", "--after", "pub" })
 	local doc = loadDoc(dir)
 	local pub = doc.nodes[3]
@@ -20,7 +20,7 @@ test.case("card create with --after links the card and puts it beside its neighb
 end)
 
 test.case("card create with --after and --before splits their link", function(assert)
-	local dir, run = testing.createHarness("card-add-between")
+	local dir, run = OrionTesting.createHarness("card-add-between")
 	run({ "card", "create", "Check", "--after", "ci", "--before", "pub" })
 	local doc = loadDoc(dir)
 	assert.eq(#doc.links, 2)

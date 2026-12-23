@@ -1,7 +1,7 @@
+local OrionCanvas = require("@workspace/orion-canvas/src")
 local githubTypes = require("@root/github/types")
-local orionCanvas = require("@workspace/orion-canvas/src")
 
-local getGithubKey = orionCanvas.getGithubKey
+local getGithubKey = OrionCanvas.getGithubKey
 
 type Ref = githubTypes.Ref
 

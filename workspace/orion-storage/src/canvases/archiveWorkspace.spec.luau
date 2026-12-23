@@ -1,12 +1,12 @@
 local test = require("@std/test")
 
+local OrionTesting = require("@workspace/orion-testing/src")
 local archiveWorkspace = require("@root/canvases/archiveWorkspace")
 local createWorkspace = require("@root/canvases/createWorkspace")
 local getWorkspaces = require("@root/canvases/getWorkspaces")
-local testing = require("@workspace/orion-testing/src")
 
 test.case("archiveWorkspace moves a workspace to the archived list", function(assert)
-	local root = testing.directory("archive")
+	local root = OrionTesting.directory("archive")
 	createWorkspace(root, "work", nil)
 	archiveWorkspace(root, "work", "default")
 
@@ -16,7 +16,7 @@ test.case("archiveWorkspace moves a workspace to the archived list", function(as
 end)
 
 test.case("archiveWorkspace refuses the default workspace and the one in use", function(assert)
-	local root = testing.directory("archive-refused")
+	local root = OrionTesting.directory("archive-refused")
 	createWorkspace(root, "work", nil)
 
 	assert.throwsWith("the default canvas can't be archived", function()

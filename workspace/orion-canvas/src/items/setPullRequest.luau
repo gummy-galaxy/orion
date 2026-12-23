@@ -1,15 +1,15 @@
+local OrionCommon = require("@workspace/orion-common/src")
 local attachRef = require("@root/refs/attachRef")
 local findRef = require("@root/refs/findRef")
 local getItem = require("@root/items/getItem")
 local isGroup = require("@root/groups/isGroup")
-local orionCommon = require("@workspace/orion-common/src")
 local refreshItemKind = require("@root/items/refreshItemKind")
 local removeRef = require("@root/refs/removeRef")
 local resolveRef = require("@root/refs/resolveRef")
 
-local getStringField = orionCommon.getStringField
+local getStringField = OrionCommon.getStringField
 
-type Doc = orionCommon.Doc
+type Doc = OrionCommon.Doc
 
 -- Points a card at a pull request in its repository, resolved through the
 -- GitHub adapter, or takes its pull request off when `number` is nil. A pull

@@ -40,6 +40,7 @@ app:
   - workspace/orion-canvas/src/appearance/tokenContract.luau
   - .lute/report/init.luau
   - .lute/report/coverage.luau
+  - .lute/lib/github/**
 
 docs:
   - *shared
@@ -76,4 +77,5 @@ perf:
   - .lute/report/init.luau
   - .lute/report/perf.luau
   - .lute/report/perfHistory.luau
+  - .lute/lib/github/**
   - .lute/lib/perf/**

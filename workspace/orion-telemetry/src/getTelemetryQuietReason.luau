@@ -1,6 +1,6 @@
-local orionCommon = require("@workspace/orion-common/src")
+local OrionCommon = require("@workspace/orion-common/src")
 
-type Build = orionCommon.Build
+type Build = OrionCommon.Build
 
 -- Some runs of Orion aren't people using it: dev builds, perf runs
 -- (`ORION_PERF=1`), and CI. Their events would only muddy the usage charts, so

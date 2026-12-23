@@ -1,18 +1,18 @@
 local test = require("@std/test")
 
-local orionCanvas = require("@workspace/orion-canvas/src")
+local OrionCanvas = require("@workspace/orion-canvas/src")
+local OrionTesting = require("@workspace/orion-testing/src")
 local sortTasks = require("@root/output/sortTasks")
-local testing = require("@workspace/orion-testing/src")
 
-local derive = orionCanvas.derive
+local derive = OrionCanvas.derive
 
 test.case("sortTasks keeps cards that pass, the ones that unblock the most first", function(assert)
-	local doc = testing.createDoc({
-		testing.task("b", "B", "todo"),
-		testing.task("a", "A", "todo"),
-		testing.task("root", "Root", "todo"),
-		testing.task("skip", "Skip", "todo"),
-		testing.group("group", "Group"),
+	local doc = OrionTesting.createDoc({
+		OrionTesting.task("b", "B", "todo"),
+		OrionTesting.task("a", "A", "todo"),
+		OrionTesting.task("root", "Root", "todo"),
+		OrionTesting.task("skip", "Skip", "todo"),
+		OrionTesting.group("group", "Group"),
 	}, { { "root", "a" }, { "root", "b" } })
 
 	local items = sortTasks(doc, derive(doc), function(item)

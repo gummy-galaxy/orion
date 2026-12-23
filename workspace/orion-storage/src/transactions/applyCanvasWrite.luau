@@ -1,11 +1,11 @@
 local fs = require("@std/fs")
 local path = require("@std/path")
 
-local orionCommon = require("@workspace/orion-common/src")
+local OrionCommon = require("@workspace/orion-common/src")
 local storeTypes = require("@root/types")
 
-local fileNames = orionCommon.fileNames
-local replaceFile = orionCommon.replaceFile
+local fileNames = OrionCommon.fileNames
+local replaceFile = OrionCommon.replaceFile
 
 type CanvasWrite = storeTypes.CanvasWrite
 

@@ -3,6 +3,9 @@ local net = require("@lute/net/server")
 local process = require("@std/process")
 local task = require("@std/task")
 
+local OrionCanvas = require("@workspace/orion-canvas/src")
+local OrionCommon = require("@workspace/orion-common/src")
+local OrionStorage = require("@workspace/orion-storage/src")
 local createEventHub = require("@root/createEventHub")
 local createOpenQueries = require("@root/createOpenQueries")
 local createRouter = require("@root/routes/createRouter")
@@ -11,23 +14,20 @@ local createSyncLoop = require("@root/createSyncLoop")
 local createTelemetrySender = require("@root/createTelemetrySender")
 local createWatcher = require("@root/createWatcher")
 local isTrustedRequest = require("@root/isTrustedRequest")
-local orionCanvas = require("@workspace/orion-canvas/src")
-local orionCommon = require("@workspace/orion-common/src")
-local orionStorage = require("@workspace/orion-storage/src")
 local serializeDerived = require("@root/serializeDerived")
 local serverConstants = require("@root/constants")
 
-local clearFocus = orionStorage.clearFocus
-local derive = orionCanvas.derive
-local ensureDirectory = orionCommon.ensureDirectory
-local getVersion = orionCommon.getVersion
-local getWorkspaceDir = orionStorage.getWorkspaceDir
-local getWorkspaces = orionStorage.getWorkspaces
-local removeRuntime = orionStorage.removeRuntime
-local writeRuntime = orionStorage.writeRuntime
+local clearFocus = OrionStorage.clearFocus
+local derive = OrionCanvas.derive
+local ensureDirectory = OrionCommon.ensureDirectory
+local getVersion = OrionCommon.getVersion
+local getWorkspaceDir = OrionStorage.getWorkspaceDir
+local getWorkspaces = OrionStorage.getWorkspaces
+local removeRuntime = OrionStorage.removeRuntime
+local writeRuntime = OrionStorage.writeRuntime
 
-type Runtime = orionStorage.Runtime
-type WorkspaceList = orionStorage.WorkspaceList
+type Runtime = OrionStorage.Runtime
+type WorkspaceList = OrionStorage.WorkspaceList
 
 local server = {}
 
@@ -70,7 +70,7 @@ function server.start(root: string, workspace: string, host: string, port: numbe
 		root,
 		router.getActive,
 		router.switchTo,
-		function(revision: number, doc: orionCommon.Doc, isReindexed)
+		function(revision: number, doc: OrionCommon.Doc, isReindexed)
 			local event = json.object({ revision = revision, derived = serializeDerived(derive(doc)) })
 
 			-- Files changed outside Orion without a new revision, so the app

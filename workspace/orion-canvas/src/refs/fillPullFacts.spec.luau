@@ -1,12 +1,12 @@
 local json = require("@std/json")
 local test = require("@std/test")
 
+local OrionTesting = require("@workspace/orion-testing/src")
 local fillPullFacts = require("@root/refs/fillPullFacts")
 local findRef = require("@root/refs/findRef")
-local testing = require("@workspace/orion-testing/src")
 
 test.case("fillPullFacts gives a pull request recorded without facts the ones its details support", function(assert)
-	local item = testing.task("a", "A", "done")
+	local item = OrionTesting.task("a", "A", "done")
 	local refs: json.Array = {
 		json.object({
 			source = "github",
@@ -25,7 +25,7 @@ test.case("fillPullFacts gives a pull request recorded without facts the ones it
 end)
 
 test.case("fillPullFacts leaves refs that already carry facts alone", function(assert)
-	local item = testing.task("a", "A", "todo")
+	local item = OrionTesting.task("a", "A", "todo")
 	local refs: json.Array = {
 		json.object({
 			source = "github",

@@ -12,23 +12,23 @@ local json = require("@std/json")
 local path = require("@std/path")
 local process = require("@std/process")
 
-local orionCanvas = require("@workspace/orion-canvas/src")
-local orionCli = require("@workspace/orion-cli/src")
-local orionTelemetry = require("@workspace/orion-telemetry/src")
+local OrionCLI = require("@workspace/orion-cli/src")
+local OrionCanvas = require("@workspace/orion-canvas/src")
+local OrionTelemetry = require("@workspace/orion-telemetry/src")
 
-local buildTools = orionCli.buildTools
-local cliModule = orionCli
-local getArgumentLabel = orionCli.getArgumentLabel
-local querySyntax = orionCanvas.querySyntax
-local refForms = orionCanvas.refForms
-local selectors = orionCanvas.selectors
-local telemetryEvents = orionTelemetry.events
+local buildTools = OrionCLI.buildTools
+local cliModule = OrionCLI
+local getArgumentLabel = OrionCLI.getArgumentLabel
+local querySyntax = OrionCanvas.querySyntax
+local refForms = OrionCanvas.refForms
+local selectors = OrionCanvas.selectors
+local telemetryEvents = OrionTelemetry.events
 
-type CommandDescription = orionCli.CommandDescription
-type Argument = orionCli.Argument
-type Field = orionCli.McpField
-type Tool = orionCli.McpTool
-type TelemetryEvent = orionTelemetry.Event
+type CommandDescription = OrionCLI.CommandDescription
+type Argument = OrionCLI.Argument
+type Field = OrionCLI.McpField
+type Tool = OrionCLI.McpTool
+type TelemetryEvent = OrionTelemetry.Event
 
 type Page = {
 	file: path.Path,

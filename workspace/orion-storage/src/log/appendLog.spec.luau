@@ -2,15 +2,15 @@ local fs = require("@std/fs")
 local path = require("@std/path")
 local test = require("@std/test")
 
+local OrionTesting = require("@workspace/orion-testing/src")
 local appendLog = require("@root/log/appendLog")
 local loadDoc = require("@root/canvases/loadDoc")
 local readLog = require("@root/log/readLog")
-local testing = require("@workspace/orion-testing/src")
 local writeDoc = require("@root/canvases/writeDoc")
 
 test.case("appends entries without changing the canvas revision", function(assert)
-	local dir = testing.directory("log-append")
-	writeDoc(dir, testing.createDoc({ testing.task("a", "Card", "todo") }))
+	local dir = OrionTesting.directory("log-append")
+	writeDoc(dir, OrionTesting.createDoc({ OrionTesting.task("a", "Card", "todo") }))
 
 	appendLog(dir, function(entries, doc)
 		assert.eq(#entries, 0)

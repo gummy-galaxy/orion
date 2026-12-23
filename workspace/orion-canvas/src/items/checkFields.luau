@@ -1,10 +1,10 @@
+local OrionCommon = require("@workspace/orion-common/src")
 local checkBackground = require("@root/appearance/checkBackground")
 local checkHeader = require("@root/appearance/checkHeader")
 local graphTypes = require("@root/types")
-local orionCommon = require("@workspace/orion-common/src")
 
-local fieldValues = orionCommon.fieldValues
-local isAssetId = orionCommon.isAssetId
+local fieldValues = OrionCommon.fieldValues
+local isAssetId = OrionCommon.isAssetId
 
 type ItemFields = graphTypes.ItemFields
 

@@ -1,9 +1,9 @@
+local OrionCommon = require("@workspace/orion-common/src")
 local githubTypes = require("@root/github/types")
 local isListed = require("@root/github/pulls/isListed")
-local orionCommon = require("@workspace/orion-common/src")
 
 type PullState = githubTypes.PullState
-type Doc = orionCommon.Doc
+type Doc = OrionCommon.Doc
 
 -- Your own open pull requests only belong on a canvas whose GitHub sources
 -- cover their repository. A canvas without GitHub sources takes them all.

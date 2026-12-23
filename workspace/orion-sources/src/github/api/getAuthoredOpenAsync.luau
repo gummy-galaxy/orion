@@ -1,15 +1,15 @@
 local json = require("@std/json")
 
+local OrionCommon = require("@workspace/orion-common/src")
 local getListFields = require("@root/github/pulls/getListFields")
 local getString = require("@root/github/getString")
 local githubTypes = require("@root/github/types")
 local isTimeout = require("@root/github/api/isTimeout")
-local orionCommon = require("@workspace/orion-common/src")
 local parsePull = require("@root/github/pulls/parsePull")
 local queryAsync = require("@root/github/api/queryAsync")
 
 type PullState = githubTypes.PullState
-type CommandRunner = orionCommon.CommandRunner
+type CommandRunner = OrionCommon.CommandRunner
 
 local PAGE_SIZE = 100
 local SMALLEST_PAGE = 25

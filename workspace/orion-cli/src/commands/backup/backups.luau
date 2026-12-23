@@ -1,10 +1,10 @@
 local cli = require("@batteries/cli")
 local json = require("@std/json")
 
+local OrionStorage = require("@workspace/orion-storage/src")
 local context = require("@root/context")
-local orionStorage = require("@workspace/orion-storage/src")
 
-local getBackups = orionStorage.getBackups
+local getBackups = OrionStorage.getBackups
 
 type Command = context.Command
 type Context = context.Context

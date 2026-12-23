@@ -1,17 +1,17 @@
+local OrionCanvas = require("@workspace/orion-canvas/src")
+local OrionCommon = require("@workspace/orion-common/src")
 local createEmptyDoc = require("@root/canvases/createEmptyDoc")
 local decodeDocObject = require("@root/files/decodeDocObject")
 local encodeDocObject = require("@root/files/encodeDocObject")
-local orionCanvas = require("@workspace/orion-canvas/src")
-local orionCommon = require("@workspace/orion-common/src")
 local readCanvasFiles = require("@root/files/readCanvasFiles")
 local recoverCanvasWrite = require("@root/transactions/recoverCanvasWrite")
 local runWithLock = require("@root/transactions/runWithLock")
 local writeCanvasFiles = require("@root/files/writeCanvasFiles")
 
-local getRecordedStatuses = orionCanvas.getRecordedStatuses
-local markCelebrations = orionCanvas.markCelebrations
+local getRecordedStatuses = OrionCanvas.getRecordedStatuses
+local markCelebrations = OrionCanvas.markCelebrations
 
-type Doc = orionCommon.Doc
+type Doc = OrionCommon.Doc
 
 -- Reads the latest data under the lock, applies `mutate`, and writes the next
 -- revision.

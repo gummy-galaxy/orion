@@ -1,15 +1,15 @@
 local test = require("@std/test")
 
+local OrionTesting = require("@workspace/orion-testing/src")
 local findItem = require("@root/items/findItem")
 local pruneEmptied = require("@root/groups/pruneEmptied")
-local testing = require("@workspace/orion-testing/src")
 
 test.case("pruneEmptied removes an empty group and each empty group above it", function(assert)
-	local doc = testing.createDoc({
-		testing.group("top", "Top"),
-		testing.group("outer", "Outer", "top"),
-		testing.group("inner", "Inner", "outer"),
-		testing.task("a", "A", "todo", "top"),
+	local doc = OrionTesting.createDoc({
+		OrionTesting.group("top", "Top"),
+		OrionTesting.group("outer", "Outer", "top"),
+		OrionTesting.group("inner", "Inner", "outer"),
+		OrionTesting.task("a", "A", "todo", "top"),
 	})
 	pruneEmptied(doc, "inner")
 	assert.eq(findItem(doc, "inner"), nil)
@@ -18,7 +18,7 @@ test.case("pruneEmptied removes an empty group and each empty group above it", f
 end)
 
 test.case("pruneEmptied keeps a group with something inside and ignores cards and nil", function(assert)
-	local doc = testing.createDoc({ testing.group("g", "Group"), testing.task("a", "A", "todo", "g") })
+	local doc = OrionTesting.createDoc({ OrionTesting.group("g", "Group"), OrionTesting.task("a", "A", "todo", "g") })
 	pruneEmptied(doc, "g")
 	pruneEmptied(doc, "a")
 	pruneEmptied(doc, nil)

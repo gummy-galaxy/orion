@@ -1,9 +1,9 @@
 local json = require("@std/json")
 
-local orionCanvas = require("@workspace/orion-canvas/src")
+local OrionCanvas = require("@workspace/orion-canvas/src")
 
-type Derived = orionCanvas.Derived
-type GroupStats = orionCanvas.GroupStats
+type Derived = OrionCanvas.Derived
+type GroupStats = OrionCanvas.GroupStats
 
 local function copyValues<T>(values: { [string]: T }): json.Object
 	local object = json.object({})

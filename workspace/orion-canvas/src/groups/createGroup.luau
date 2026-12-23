@@ -1,14 +1,14 @@
 local json = require("@std/json")
 
+local OrionCommon = require("@workspace/orion-common/src")
 local findPlacement = require("@root/placement/findPlacement")
 local getGroup = require("@root/groups/getGroup")
-local orionCommon = require("@workspace/orion-common/src")
 
-local createId = orionCommon.createId
-local geometry = orionCommon.geometry
+local createId = OrionCommon.createId
+local geometry = OrionCommon.geometry
 
-type Doc = orionCommon.Doc
-type Item = orionCommon.Item
+type Doc = OrionCommon.Doc
+type Item = OrionCommon.Item
 
 -- Makes an empty group, inside `parentId` when given. Its size is one card's
 -- worth, so layout checks leave room for it.

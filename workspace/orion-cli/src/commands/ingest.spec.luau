@@ -2,26 +2,29 @@ local fs = require("@std/fs")
 local json = require("@std/json")
 local test = require("@std/test")
 
-local orionSources = require("@workspace/orion-sources/src")
-local orionStorage = require("@workspace/orion-storage/src")
-local testing = require("@workspace/orion-testing/src")
+local OrionSources = require("@workspace/orion-sources/src")
+local OrionStorage = require("@workspace/orion-storage/src")
+local OrionTesting = require("@workspace/orion-testing/src")
 
-local loadDoc = orionStorage.loadDoc
-local setSourceCommand = orionSources.setSourceCommand
-local writeDoc = orionStorage.writeDoc
+local loadDoc = OrionStorage.loadDoc
+local setSourceCommand = OrionSources.setSourceCommand
+local writeDoc = OrionStorage.writeDoc
 
 local NOW = "2026-10-04T00:00:00Z"
 
 test.case("ingest dry run reports changes without writing", function(assert)
-	local dir = testing.directory("ingest-dry-run")
-	local doc = testing.createDoc({})
+	local dir = OrionTesting.directory("ingest-dry-run")
+	local doc = OrionTesting.createDoc({})
 	doc.settings.sources = { { id = "jira", kind = "jira" } }
 	writeDoc(dir, doc)
 	setSourceCommand(dir, "default", "jira", { "acli", "jira", "workitem", "search" })
 
 	local function run(args: { string }): string
-		return testing.run(dir, args, function()
-			return testing.result(true, [[ [{"key":"ABC-9","summary":"Ship","statusCategory":"new","type":"Task"}] ]])
+		return OrionTesting.run(dir, args, function()
+			return OrionTesting.result(
+				true,
+				[[ [{"key":"ABC-9","summary":"Ship","statusCategory":"new","type":"Task"}] ]]
+			)
 		end, NOW)
 	end
 
@@ -36,9 +39,9 @@ test.case("ingest dry run reports changes without writing", function(assert)
 end)
 
 test.case("ingest keeps a card whose repository moved, under its new name", function(assert)
-	local dir = testing.directory("ingest-moved-repository")
-	local doc = testing.createDoc({
-		testing.task(
+	local dir = OrionTesting.directory("ingest-moved-repository")
+	local doc = OrionTesting.createDoc({
+		OrionTesting.task(
 			"tracked",
 			"Tracked",
 			"active",
@@ -64,11 +67,11 @@ test.case("ingest keeps a card whose repository moved, under its new name", func
 		local query = argv[#argv]
 
 		if query:find("r1: repository(", 1, true) then
-			return testing.result(true, '{"data":{"r1":{"databaseId":1,"nameWithOwner":"gummy-galaxy/orion"}}}')
+			return OrionTesting.result(true, '{"data":{"r1":{"databaseId":1,"nameWithOwner":"gummy-galaxy/orion"}}}')
 		elseif query:find("viewer { login }", 1, true) then
-			return testing.result(true, '{"data":{"viewer":{"login":"me"}}}')
+			return OrionTesting.result(true, '{"data":{"viewer":{"login":"me"}}}')
 		elseif query:find("is:open is:pr", 1, true) then
-			return testing.result(
+			return OrionTesting.result(
 				true,
 				'{"data":{"search":{"nodes":[{"number":12,"title":"Fix",'
 					.. '"url":"https://github.com/gummy-galaxy/orion/pull/12","state":"OPEN","headRefName":"fix",'
@@ -78,10 +81,10 @@ test.case("ingest keeps a card whose repository moved, under its new name", func
 			)
 		end
 
-		return testing.result(true, '{"data":{"search":{"nodes":[],"pageInfo":{"hasNextPage":false}}}}')
+		return OrionTesting.result(true, '{"data":{"search":{"nodes":[],"pageInfo":{"hasNextPage":false}}}}')
 	end
 
-	testing.run(dir, { "ingest" }, runner, NOW)
+	OrionTesting.run(dir, { "ingest" }, runner, NOW)
 
 	local loaded = loadDoc(dir)
 	assert.eq(#loaded.nodes, 1)
@@ -98,16 +101,16 @@ test.case("ingest keeps a card whose repository moved, under its new name", func
 end)
 
 test.case("ingest puts a Claude Code session on the card for its branch", function(assert)
-	local dir = testing.directory("ingest-claude")
-	local claudeDir = testing.directory("ingest-claude-data")
-	testing.writeClaudeFixture(claudeDir, { branch = "agent/fix", stop = "end_turn" })
-	local card = testing.task("fix", "Fix", "active", nil, json.object({ repo = "owner/repo" }))
+	local dir = OrionTesting.directory("ingest-claude")
+	local claudeDir = OrionTesting.directory("ingest-claude-data")
+	OrionTesting.writeClaudeFixture(claudeDir, { branch = "agent/fix", stop = "end_turn" })
+	local card = OrionTesting.task("fix", "Fix", "active", nil, json.object({ repo = "owner/repo" }))
 	card.data.refs = { json.object({ source = "branch", kind = "branch", key = "owner/repo@agent/fix" }) } :: json.Array
-	writeDoc(dir, testing.createDoc({ card }))
+	writeDoc(dir, OrionTesting.createDoc({ card }))
 
 	local function run(args: { string }): string
-		return testing.run(dir, args, function(argv)
-			return testing.result(argv[1] == "git", "git@github.com:owner/repo.git\n")
+		return OrionTesting.run(dir, args, function(argv)
+			return OrionTesting.result(argv[1] == "git", "git@github.com:owner/repo.git\n")
 		end, NOW)
 	end
 

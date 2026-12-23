@@ -1,5 +1,6 @@
 local json = require("@std/json")
 
+local OrionCommon = require("@workspace/orion-common/src")
 local captureDoc = require("@root/operations/captureDoc")
 local closeChain = require("@root/links/closeChain")
 local closeOut = require("@root/items/closeOut")
@@ -14,7 +15,6 @@ local makeGroup = require("@root/groups/makeGroup")
 local markForTidy = require("@root/placement/markForTidy")
 local moveItem = require("@root/placement/moveItem")
 local operationTypes = require("@root/operations/types")
-local orionCommon = require("@workspace/orion-common/src")
 local placeItem = require("@root/placement/placeItem")
 local removeGroup = require("@root/groups/removeGroup")
 local removeItem = require("@root/items/removeItem")
@@ -25,7 +25,7 @@ local setRawValue = require("@root/operations/setRawValue")
 local ungroup = require("@root/groups/ungroup")
 local unlinkItems = require("@root/links/unlinkItems")
 
-type Doc = orionCommon.Doc
+type Doc = OrionCommon.Doc
 type Operation = operationTypes.Operation
 type Restore = operationTypes.Restore
 
@@ -135,7 +135,7 @@ local function addItem(doc: Doc, operation: Operation)
 		getGroup(doc, operation.group)
 	end
 
-	local item: orionCommon.Item = {
+	local item: OrionCommon.Item = {
 		id = id,
 		type = required(operation.nodeType, "type"),
 		position = { x = required(operation.x, "x"), y = required(operation.y, "y") },

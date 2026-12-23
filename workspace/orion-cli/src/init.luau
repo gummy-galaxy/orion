@@ -4,6 +4,10 @@ local json = require("@std/json")
 local process = require("@std/process")
 local time = require("@std/time")
 
+local OrionCanvas = require("@workspace/orion-canvas/src")
+local OrionCommon = require("@workspace/orion-common/src")
+local OrionStorage = require("@workspace/orion-storage/src")
+local OrionTelemetry = require("@workspace/orion-telemetry/src")
 local aliasEntries = require("@root/aliases/entries")
 local aliasTypes = require("@root/aliases/types")
 local apply = require("@root/commands/apply")
@@ -29,10 +33,6 @@ local nextCommand = require("@root/commands/next")
 local node = require("@root/commands/node")
 local note = require("@root/commands/note")
 local orientation = require("@root/orientation")
-local orionCanvas = require("@workspace/orion-canvas/src")
-local orionCommon = require("@workspace/orion-common/src")
-local orionStorage = require("@workspace/orion-storage/src")
-local orionTelemetry = require("@workspace/orion-telemetry/src")
 local ref = require("@root/commands/ref")
 local reportFailure = require("@root/output/reportFailure")
 local resolveArguments = require("@root/aliases/resolveArguments")
@@ -45,16 +45,16 @@ local suggestion = require("@root/commands/suggestion")
 local telemetry = require("@root/commands/telemetry")
 local theme = require("@root/commands/theme")
 
-local collectTelemetryFlagNames = orionTelemetry.collectTelemetryFlagNames
-local defaultRun = orionCommon.command
-local formatList = orionCommon.formatList
-local formatTimestamp = orionCommon.formatTimestamp
-local getActiveWorkspace = orionStorage.getActiveWorkspace
-local getDataRoot = orionStorage.getDataRoot
-local getVersion = orionCommon.getVersion
-local getWorkspaceDir = orionStorage.getWorkspaceDir
-local querySyntax = orionCanvas.querySyntax
-local queueTelemetryCommandRan = orionTelemetry.queueTelemetryCommandRan
+local collectTelemetryFlagNames = OrionTelemetry.collectTelemetryFlagNames
+local defaultRun = OrionCommon.command
+local formatList = OrionCommon.formatList
+local formatTimestamp = OrionCommon.formatTimestamp
+local getActiveWorkspace = OrionStorage.getActiveWorkspace
+local getDataRoot = OrionStorage.getDataRoot
+local getVersion = OrionCommon.getVersion
+local getWorkspaceDir = OrionStorage.getWorkspaceDir
+local querySyntax = OrionCanvas.querySyntax
+local queueTelemetryCommandRan = OrionTelemetry.queueTelemetryCommandRan
 
 type Context = context.Context
 type Command = context.Command
@@ -66,7 +66,7 @@ export type McpField = mcpTypes.Field
 export type McpTool = mcpTypes.Tool
 
 type Resolved = {
-	runner: orionCommon.CommandRunner,
+	runner: OrionCommon.CommandRunner,
 	write: (string) -> (),
 	warn: (string) -> (),
 	aliases: { aliasTypes.Alias },
@@ -480,13 +480,13 @@ local function run(argv: { string })
 			return
 		end
 
-		local finished: orionTelemetry.CommandRanRun = {
+		local finished: OrionTelemetry.CommandRanRun = {
 			command = ran.command,
 			flags = ran.flags,
 			durationMs = math.floor(time.since(startedAt) * 1000),
 			exitCode = exitCode,
 		}
-		local options: orionTelemetry.CommandRanOptions = { environment = process.env }
+		local options: OrionTelemetry.CommandRanOptions = { environment = process.env }
 
 		pcall(queueTelemetryCommandRan, getDataRoot(), finished, options)
 	end

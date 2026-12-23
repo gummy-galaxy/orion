@@ -1,8 +1,8 @@
 local path = require("@std/path")
 
-local orionCommon = require("@workspace/orion-common/src")
+local OrionCommon = require("@workspace/orion-common/src")
 
-local fileNames = orionCommon.fileNames
+local fileNames = OrionCommon.fileNames
 
 -- A canvas folder's `canvas.json`. Every write replaces it last, so a change to
 -- it marks a finished write.

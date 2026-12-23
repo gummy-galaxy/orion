@@ -1,9 +1,9 @@
+local OrionCommon = require("@workspace/orion-common/src")
 local getItem = require("@root/items/getItem")
-local orionCommon = require("@workspace/orion-common/src")
 
-type Doc = orionCommon.Doc
-type Item = orionCommon.Item
-type Position = orionCommon.Position
+type Doc = OrionCommon.Doc
+type Item = OrionCommon.Item
+type Position = OrionCommon.Position
 
 -- Sets where an item sits. A child's position is relative to its group, as the
 -- app stores it.

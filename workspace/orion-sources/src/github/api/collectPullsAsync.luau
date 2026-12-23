@@ -1,5 +1,7 @@
 local json = require("@std/json")
 
+local OrionCanvas = require("@workspace/orion-canvas/src")
+local OrionCommon = require("@workspace/orion-common/src")
 local applyCheckRuns = require("@root/github/checks/applyCheckRuns")
 local fetchCheckRunsAsync = require("@root/github/api/fetchCheckRunsAsync")
 local fetchPullsAsync = require("@root/github/api/fetchPullsAsync")
@@ -9,19 +11,17 @@ local getKey = require("@root/github/refs/getKey")
 local getString = require("@root/github/getString")
 local githubTypes = require("@root/github/types")
 local isInSources = require("@root/github/repositories/isInSources")
-local orionCanvas = require("@workspace/orion-canvas/src")
-local orionCommon = require("@workspace/orion-common/src")
 local queryAsync = require("@root/github/api/queryAsync")
 
-local findRef = orionCanvas.findRef
-local getRefFor = orionCanvas.getRefFor
+local findRef = OrionCanvas.findRef
+local getRefFor = OrionCanvas.getRefFor
 
 type Ref = githubTypes.Ref
 type PullState = githubTypes.PullState
 type Fetched = githubTypes.Fetched
 type Scope = githubTypes.Scope
-type Doc = orionCommon.Doc
-type CommandRunner = orionCommon.CommandRunner
+type Doc = OrionCommon.Doc
+type CommandRunner = OrionCommon.CommandRunner
 
 local function getViewerAsync(doc: Doc, run: CommandRunner): string
 	local recorded = json.asObject(doc.github)

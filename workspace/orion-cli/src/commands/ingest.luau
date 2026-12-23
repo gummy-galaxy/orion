@@ -1,28 +1,28 @@
 local cli = require("@batteries/cli")
 local json = require("@std/json")
 
+local OrionCommon = require("@workspace/orion-common/src")
+local OrionSources = require("@workspace/orion-sources/src")
+local OrionStorage = require("@workspace/orion-storage/src")
 local context = require("@root/context")
-local orionCommon = require("@workspace/orion-common/src")
-local orionSources = require("@workspace/orion-sources/src")
-local orionStorage = require("@workspace/orion-storage/src")
 
-local applyRepositories = orionSources.applyRepositories
-local collectSourcesAsync = orionSources.collectSourcesAsync
-local fetchRepositoriesAsync = orionSources.fetchRepositoriesAsync
-local formatRefreshReport = orionSources.formatRefreshReport
-local getReportJson = orionSources.getReportJson
-local healRefKeys = orionSources.healRefKeys
-local loadDoc = orionStorage.loadDoc
-local placeRecords = orionSources.placeRecords
-local readSourceCommands = orionSources.readSourceCommands
-local refreshAdaptersAsync = orionSources.refreshAdaptersAsync
-local runTransaction = orionStorage.runTransaction
+local applyRepositories = OrionSources.applyRepositories
+local collectSourcesAsync = OrionSources.collectSourcesAsync
+local fetchRepositoriesAsync = OrionSources.fetchRepositoriesAsync
+local formatRefreshReport = OrionSources.formatRefreshReport
+local getReportJson = OrionSources.getReportJson
+local healRefKeys = OrionSources.healRefKeys
+local loadDoc = OrionStorage.loadDoc
+local placeRecords = OrionSources.placeRecords
+local readSourceCommands = OrionSources.readSourceCommands
+local refreshAdaptersAsync = OrionSources.refreshAdaptersAsync
+local runTransaction = OrionStorage.runTransaction
 
 type Command = context.Command
 type Context = context.Context
-type Doc = orionCommon.Doc
+type Doc = OrionCommon.Doc
 
-local function getReport(report: orionSources.IngestReport, isDryRun: boolean): string
+local function getReport(report: OrionSources.IngestReport, isDryRun: boolean): string
 	local lines = { if isDryRun then "Ingest dry run:" else "Ingested:" }
 
 	for _, source in report.sources do
@@ -72,7 +72,7 @@ local command: Command = {
 			selected
 		)
 		local applyRefreshes = refreshAdaptersAsync(snapshot, options.runner, now, selected)
-		local report: orionSources.IngestReport
+		local report: OrionSources.IngestReport
 
 		-- Fetching happens above, outside the lock. Refreshing after placing
 		-- skips the cards this run added when listing what's unplaced.

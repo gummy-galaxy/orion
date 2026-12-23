@@ -1,14 +1,14 @@
 local test = require("@std/test")
 
+local OrionTesting = require("@workspace/orion-testing/src")
 local addItem = require("@root/items/addItem")
 local getItem = require("@root/items/getItem")
 local setFields = require("@root/items/setFields")
-local testing = require("@workspace/orion-testing/src")
 
-local task = testing.task
+local task = OrionTesting.task
 
 test.case("a shape makes a component, and components and groups take a color", function(assert)
-	local doc = testing.createDoc({ testing.group("g", "System") })
+	local doc = OrionTesting.createDoc({ OrionTesting.group("g", "System") })
 	local item = addItem(doc, "orion.json", { shape = "store", color = "amber" })
 	assert.eq(item.data.itemKind, "component")
 	assert.eq(item.data.shape, "store")
@@ -35,9 +35,9 @@ test.case("a shape makes a component, and components and groups take a color", f
 end)
 
 test.case("addItem gives every item a random id", function(assert)
-	local doc = testing.createDoc({ testing.group("g", "Group"), task("x", "X", "todo", "g") })
+	local doc = OrionTesting.createDoc({ OrionTesting.group("g", "Group"), task("x", "X", "todo", "g") })
 	local item = addItem(doc, "Release notes", { group = "g", repo = "flipbook-labs/flipbook" })
-	assert.eq(testing.isRandomId(item.id), true)
+	assert.eq(OrionTesting.isRandomId(item.id), true)
 	assert.eq(item.data.itemKind, "placeholder")
 	assert.eq(item.parentId, "g")
 	assert.eq(item.position.y > 0, true)
@@ -45,14 +45,14 @@ test.case("addItem gives every item a random id", function(assert)
 end)
 
 test.case("addItem rejects unknown statuses", function(assert)
-	local doc = testing.createDoc({})
+	local doc = OrionTesting.createDoc({})
 	assert.throws(function()
 		addItem(doc, "X", { status = "maybe" })
 	end)
 end)
 
 test.case("a card added to a group with a header starts below the header band", function(assert)
-	local doc = testing.createDoc({ testing.group("ws", "Workspace", nil) })
+	local doc = OrionTesting.createDoc({ OrionTesting.group("ws", "Workspace", nil) })
 	setFields(doc, "ws", { header = "# Sprint 14" })
 	local added = addItem(doc, "Next", { group = "ws" })
 	assert.eq(added.position.y, 78 + 112)

@@ -1,15 +1,15 @@
 local test = require("@std/test")
 
+local OrionTesting = require("@workspace/orion-testing/src")
 local closeChain = require("@root/links/closeChain")
 local getItem = require("@root/items/getItem")
 local getRecordedStatuses = require("@root/items/getRecordedStatuses")
 local markCelebrations = require("@root/items/markCelebrations")
-local testing = require("@workspace/orion-testing/src")
 
-local task = testing.task
+local task = OrionTesting.task
 
 test.case("closeChain closes out a waiting chain both ways and reports each card's hops", function(assert)
-	local doc = testing.createDoc({
+	local doc = OrionTesting.createDoc({
 		task("a", "A", "done", nil, { celebrate = true }),
 		task("b", "B", "done", nil, { celebrate = true }),
 		task("c", "C", "done"),
@@ -38,7 +38,7 @@ test.case("closeChain closes out a waiting chain both ways and reports each card
 end)
 
 test.case("closeChain stops at related links and passes through finished notes", function(assert)
-	local doc = testing.createDoc({
+	local doc = OrionTesting.createDoc({
 		task("a", "A", "done", nil, { celebrate = true }),
 		task("n", "Note", "todo", nil, { itemKind = "note" }),
 		task("b", "B", "done", nil, { celebrate = true }),
@@ -53,7 +53,7 @@ test.case("closeChain stops at related links and passes through finished notes",
 end)
 
 test.case("closeChain closes out a done card that isn't waiting, and one finished in the same write", function(assert)
-	local doc = testing.createDoc({
+	local doc = OrionTesting.createDoc({
 		task("a", "A", "done"),
 		task("b", "B", "active"),
 		task("c", "C", "done", nil, { celebrate = true }),
@@ -73,10 +73,10 @@ test.case("closeChain closes out a done card that isn't waiting, and one finishe
 end)
 
 test.case("closeChain refuses open work, notes, and groups", function(assert)
-	local doc = testing.createDoc({
+	local doc = OrionTesting.createDoc({
 		task("open", "Open", "active"),
 		task("n", "Note", "todo", nil, { itemKind = "note" }),
-		testing.group("g", "Group"),
+		OrionTesting.group("g", "Group"),
 	})
 
 	assert.throwsWith(`"open" isn't done yet; finish it before closing it out`, function()

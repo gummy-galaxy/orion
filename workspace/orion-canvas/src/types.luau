@@ -1,4 +1,4 @@
-local orionCommon = require("@workspace/orion-common/src")
+local OrionCommon = require("@workspace/orion-common/src")
 
 -- components counts the components inside, which are parts of a system rather
 -- than work.
@@ -27,7 +27,7 @@ export type Derived = {
 	attention: { [string]: boolean },
 	-- Pull request facts for cards where a CI job snooze leaves out a failure,
 	-- which the app shows over the card's own.
-	pulls: { [string]: orionCommon.SnoozedFacts },
+	pulls: { [string]: OrionCommon.SnoozedFacts },
 }
 
 export type ItemFields = {

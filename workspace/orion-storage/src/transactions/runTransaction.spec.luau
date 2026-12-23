@@ -4,25 +4,25 @@ local path = require("@std/path")
 local process = require("@std/process")
 local test = require("@std/test")
 
+local OrionCanvas = require("@workspace/orion-canvas/src")
+local OrionTesting = require("@workspace/orion-testing/src")
 local decodeDoc = require("@root/files/decodeDoc")
 local getBackups = require("@root/backups/getBackups")
 local getDocPath = require("@root/canvases/getDocPath")
 local getWorkspaceDir = require("@root/canvases/getWorkspaceDir")
 local loadDoc = require("@root/canvases/loadDoc")
-local orionCanvas = require("@workspace/orion-canvas/src")
 local project = require("@repository/project")
 local runTransaction = require("@root/transactions/runTransaction")
-local testing = require("@workspace/orion-testing/src")
 local writeDoc = require("@root/canvases/writeDoc")
 
-local applyOperations = orionCanvas.applyOperations
-local parseOperations = orionCanvas.parseOperations
-local setFields = orionCanvas.setFields
+local applyOperations = OrionCanvas.applyOperations
+local parseOperations = OrionCanvas.parseOperations
+local setFields = OrionCanvas.setFields
 
 test.case("transaction writes the data file on the first change", function(assert)
-	local dir = testing.directory("first-change")
+	local dir = OrionTesting.directory("first-change")
 	runTransaction(dir, function(doc)
-		table.insert(doc.nodes, testing.task("a", "A", "todo"))
+		table.insert(doc.nodes, OrionTesting.task("a", "A", "todo"))
 	end)
 
 	local reread = loadDoc(dir)
@@ -33,8 +33,8 @@ test.case("transaction writes the data file on the first change", function(asser
 end)
 
 test.case("transaction bumps the revision and keeps fields it doesn't know about", function(assert)
-	local dir = testing.directory("roundtrip")
-	local doc = testing.createDoc({ testing.task("a", "A", "todo", nil, { future = "kept" }) })
+	local dir = OrionTesting.directory("roundtrip")
+	local doc = OrionTesting.createDoc({ OrionTesting.task("a", "A", "todo", nil, { future = "kept" }) })
 	writeDoc(dir, doc)
 	local after = runTransaction(dir, function(current)
 		current.nodes[1].data.status = "done"
@@ -49,8 +49,8 @@ test.case("transaction bumps the revision and keeps fields it doesn't know about
 end)
 
 test.case("transaction releases the lock when the change fails", function(assert)
-	local dir = testing.directory("failure")
-	writeDoc(dir, testing.createDoc({}))
+	local dir = OrionTesting.directory("failure")
+	writeDoc(dir, OrionTesting.createDoc({}))
 	assert.throws(function()
 		runTransaction(dir, function()
 			error("nope")
@@ -62,7 +62,7 @@ test.case("transaction releases the lock when the change fails", function(assert
 end)
 
 test.case("store keeps the canvas cover and background across later saves", function(assert)
-	local dir = testing.directory("canvas-style-store")
+	local dir = OrionTesting.directory("canvas-style-store")
 	fs.createDirectory(path.join(dir, "assets"), { makeParents = true })
 	fs.writeStringToFile(path.join(dir, "assets", "image-logo.png"), "bytes")
 	runTransaction(dir, function(doc)
@@ -84,10 +84,13 @@ test.case("store keeps the canvas cover and background across later saves", func
 end)
 
 test.case("a transaction flags a card that turns done and clears the flag on reopen", function(assert)
-	local dir = testing.directory("celebrate-transaction")
+	local dir = OrionTesting.directory("celebrate-transaction")
 	writeDoc(
 		dir,
-		testing.createDoc({ testing.task("a", "A", "active"), testing.task("b", "B", "todo") }, { { "a", "b" } })
+		OrionTesting.createDoc(
+			{ OrionTesting.task("a", "A", "active"), OrionTesting.task("b", "B", "todo") },
+			{ { "a", "b" } }
+		)
 	)
 
 	runTransaction(dir, function(doc)
@@ -104,8 +107,11 @@ test.case("a transaction flags a card that turns done and clears the flag on reo
 end)
 
 test.case("a save flags the cards it finishes and leaves the rest without the flag", function(assert)
-	local dir = testing.directory("celebrate-save")
-	writeDoc(dir, testing.createDoc({ testing.task("a", "A", "active"), testing.task("b", "B", "todo") }))
+	local dir = OrionTesting.directory("celebrate-save")
+	writeDoc(
+		dir,
+		OrionTesting.createDoc({ OrionTesting.task("a", "A", "active"), OrionTesting.task("b", "B", "todo") })
+	)
 	runTransaction(dir, function(doc)
 		doc.nodes[1].data.status = "done"
 	end)
@@ -115,7 +121,7 @@ test.case("a save flags the cards it finishes and leaves the rest without the fl
 end)
 
 test.case("concurrent CLI writers never lose a change", function(assert)
-	local root = testing.directory("concurrent-writers")
+	local root = OrionTesting.directory("concurrent-writers")
 	local writers, writesEach = 6, 3
 	local environment: { [string]: string } = {}
 
@@ -176,13 +182,13 @@ test.case("a data file that can't be read refuses writes and stays as it was", f
 	local unreadable: { [string]: string } = { truncated = '{"nodes": [', empty = "", array = "[]", null = "null" }
 
 	for name, contents in unreadable do
-		local dir = testing.directory(`unreadable-{name}`)
+		local dir = OrionTesting.directory(`unreadable-{name}`)
 		fs.createDirectory(dir, { makeParents = true })
 		fs.writeStringToFile(getDocPath(dir), contents)
 
 		assert.throws(function()
 			runTransaction(dir, function(doc)
-				table.insert(doc.nodes, testing.task("a", "A", "todo"))
+				table.insert(doc.nodes, OrionTesting.task("a", "A", "todo"))
 			end)
 		end)
 
@@ -193,9 +199,9 @@ test.case("a data file that can't be read refuses writes and stays as it was", f
 end)
 
 test.case("an operation list from the app keeps what other writers own", function(assert)
-	local dir = testing.directory("save-keeps-others")
+	local dir = OrionTesting.directory("save-keeps-others")
 	fs.createDirectory(dir, { makeParents = true })
-	testing.writeCanvasText(
+	OrionTesting.writeCanvasText(
 		dir,
 		[[{"version":2,"revision":4,"settings":{"sources":[{"id":"gh","kind":"github","owners":["vocksel"]}]},]]
 			.. [["github":{"viewer":"vocksel"},"future":{"kept":true},"nodes":[],"links":[]}]]
@@ -211,7 +217,7 @@ test.case("an operation list from the app keeps what other writers own", functio
 	end)
 	assert.eq(doc.revision, 5)
 
-	local saved = json.asObject(json.deserialize(testing.readCanvasText(dir)) :: json.Value) :: json.Object
+	local saved = json.asObject(json.deserialize(OrionTesting.readCanvasText(dir)) :: json.Value) :: json.Object
 	local settings = json.asObject(saved.settings) :: json.Object
 	local sources = json.asArray(settings.sources) :: json.Array
 	assert.eq((json.asObject(sources[1]) :: json.Object).id, "gh")
@@ -221,12 +227,12 @@ test.case("an operation list from the app keeps what other writers own", functio
 end)
 
 test.case("an operation list closes out the cards the app finished and closed out at once", function(assert)
-	local dir = testing.directory("celebrate-closed-out")
+	local dir = OrionTesting.directory("celebrate-closed-out")
 	writeDoc(
 		dir,
-		testing.createDoc({
-			testing.task("a", "A", "active"),
-			testing.task("b", "B", "done", nil, { celebrate = true }),
+		OrionTesting.createDoc({
+			OrionTesting.task("a", "A", "active"),
+			OrionTesting.task("b", "B", "done", nil, { celebrate = true }),
 		})
 	)
 	local edits: json.Array = {}
@@ -242,12 +248,12 @@ test.case("an operation list closes out the cards the app finished and closed ou
 	local saved = loadDoc(dir)
 	assert.eq(saved.nodes[1].data.celebrate, nil)
 	assert.eq(saved.nodes[2].data.celebrate, nil)
-	assert.strNotContains(testing.readCanvasText(dir), "celebrate")
+	assert.strNotContains(OrionTesting.readCanvasText(dir), "celebrate")
 end)
 
 test.case("a transaction backs up the revision it replaces", function(assert)
-	local dir = testing.directory("transaction-backup")
-	writeDoc(dir, testing.createDoc({ testing.task("a", "Before", "todo") }))
+	local dir = OrionTesting.directory("transaction-backup")
+	writeDoc(dir, OrionTesting.createDoc({ OrionTesting.task("a", "Before", "todo") }))
 	runTransaction(dir, function(doc)
 		doc.nodes[1].data.label = "After"
 	end)

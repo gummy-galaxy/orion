@@ -1,10 +1,10 @@
 local json = require("@std/json")
 
+local OrionCommon = require("@workspace/orion-common/src")
 local adapterTypes = require("@root/types")
 local claudeTypes = require("@root/claude/types")
-local orionCommon = require("@workspace/orion-common/src")
 
-local trimText = orionCommon.trimText
+local trimText = OrionCommon.trimText
 
 type Transcript = claudeTypes.Transcript
 type Turn = adapterTypes.Turn

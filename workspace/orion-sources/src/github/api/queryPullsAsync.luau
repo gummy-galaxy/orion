@@ -1,13 +1,13 @@
 local json = require("@std/json")
 
+local OrionCommon = require("@workspace/orion-common/src")
 local getKey = require("@root/github/refs/getKey")
 local githubTypes = require("@root/github/types")
 local isTimeout = require("@root/github/api/isTimeout")
-local orionCommon = require("@workspace/orion-common/src")
 local queryAsync = require("@root/github/api/queryAsync")
 
 type Ref = githubTypes.Ref
-type CommandRunner = orionCommon.CommandRunner
+type CommandRunner = OrionCommon.CommandRunner
 
 export type QueryResult = {
 	objects: { [string]: json.Object },

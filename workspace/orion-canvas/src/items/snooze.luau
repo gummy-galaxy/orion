@@ -1,9 +1,9 @@
+local OrionCommon = require("@workspace/orion-common/src")
 local getItem = require("@root/items/getItem")
 local isGroup = require("@root/groups/isGroup")
 local isWork = require("@root/items/isWork")
-local orionCommon = require("@workspace/orion-common/src")
 
-type Doc = orionCommon.Doc
+type Doc = OrionCommon.Doc
 
 -- Hides a work item until `untilTime`, a UTC time in the form Orion stores, or
 -- shows it again when nil.

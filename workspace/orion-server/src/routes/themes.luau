@@ -1,10 +1,10 @@
 local json = require("@std/json")
 local net = require("@lute/net/server")
 
-local orionCanvas = require("@workspace/orion-canvas/src")
+local OrionCanvas = require("@workspace/orion-canvas/src")
 local shared = require("@root/routes/shared")
 
-local readThemeFiles = orionCanvas.readThemeFiles
+local readThemeFiles = OrionCanvas.readThemeFiles
 
 type Response = shared.Response
 

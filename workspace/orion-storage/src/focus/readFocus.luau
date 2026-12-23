@@ -1,12 +1,12 @@
 local fs = require("@std/fs")
 local path = require("@std/path")
 
+local OrionCommon = require("@workspace/orion-common/src")
 local decodeFocus = require("@root/focus/decodeFocus")
-local orionCommon = require("@workspace/orion-common/src")
 
-local fileNames = orionCommon.fileNames
+local fileNames = OrionCommon.fileNames
 
-type Focus = orionCommon.Focus
+type Focus = OrionCommon.Focus
 
 -- Nil when the app isn't open, or caught the file mid-replace.
 local function readFocus(dir: string): Focus?

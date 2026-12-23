@@ -1,6 +1,7 @@
 local json = require("@std/json")
 local net = require("@lute/net/server")
 
+local OrionStorage = require("@workspace/orion-storage/src")
 local canvasStyle = require("@root/routes/canvasStyle")
 local canvases = require("@root/routes/canvases")
 local checkSnoozes = require("@root/routes/checkSnoozes")
@@ -12,7 +13,6 @@ local log = require("@root/routes/log")
 local merge = require("@root/routes/merge")
 local operations = require("@root/routes/operations")
 local orion = require("@root/routes/orion")
-local orionStorage = require("@workspace/orion-storage/src")
 local query = require("@root/routes/query")
 local reveal = require("@root/routes/reveal")
 local sessions = require("@root/routes/sessions")
@@ -23,8 +23,8 @@ local sync = require("@root/routes/sync")
 local telemetry = require("@root/routes/telemetry")
 local themes = require("@root/routes/themes")
 
-local clearFocus = orionStorage.clearFocus
-local getWorkspaceDir = orionStorage.getWorkspaceDir
+local clearFocus = OrionStorage.clearFocus
+local getWorkspaceDir = OrionStorage.getWorkspaceDir
 
 type Request = net.ReceivedRequest
 type Response = shared.Response

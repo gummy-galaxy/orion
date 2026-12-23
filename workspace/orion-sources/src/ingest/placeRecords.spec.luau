@@ -1,18 +1,18 @@
 local json = require("@std/json")
 local test = require("@std/test")
 
+local OrionCanvas = require("@workspace/orion-canvas/src")
+local OrionCommon = require("@workspace/orion-common/src")
+local OrionTesting = require("@workspace/orion-testing/src")
 local adapterTypes = require("@root/types")
 local ingestTypes = require("@root/ingest/types")
-local orionCanvas = require("@workspace/orion-canvas/src")
-local orionCommon = require("@workspace/orion-common/src")
 local placeRecords = require("@root/ingest/placeRecords")
-local testing = require("@workspace/orion-testing/src")
 
-local findRef = orionCanvas.findRef
+local findRef = OrionCanvas.findRef
 
 type Record = adapterTypes.Record
 type Result = ingestTypes.Result
-type Source = orionCommon.Source
+type Source = OrionCommon.Source
 
 local SOURCE: Source = { id = "example", kind = "example" }
 
@@ -21,7 +21,7 @@ local function result(records: { Record }): Result
 end
 
 test.case("placeRecords creates in Unsorted and updates by ref", function(assert)
-	local doc = testing.createDoc({})
+	local doc = OrionTesting.createDoc({})
 	local record: Record = {
 		ref = { source = "example", kind = "issue", key = "ABC-1" },
 		label = "First",
@@ -49,8 +49,8 @@ test.case("placeRecords creates in Unsorted and updates by ref", function(assert
 end)
 
 test.case("placeRecords uses fallback, skips missing update-only, and computes status", function(assert)
-	local existing = testing.task("branch", "Branch", "blocked", nil, { repo = "owner/repo" })
-	local doc = testing.createDoc({ existing })
+	local existing = OrionTesting.task("branch", "Branch", "blocked", nil, { repo = "owner/repo" })
+	local doc = OrionTesting.createDoc({ existing })
 	local skipped = result({
 		{
 			ref = { source = "example", kind = "branch", key = "owner/repo@missing" },
@@ -86,7 +86,7 @@ test.case("placeRecords uses fallback, skips missing update-only, and computes s
 end)
 
 test.case("placeRecords updates the card whose ref has the record's id, under the record's new key", function(assert)
-	local doc = testing.createDoc({})
+	local doc = OrionTesting.createDoc({})
 	local record: Record = {
 		ref = { source = "example", kind = "pull", key = "vocksel/orion#12", id = "R_1#12" },
 		label = "Fix",
@@ -105,8 +105,8 @@ test.case("placeRecords updates the card whose ref has the record's id, under th
 end)
 
 test.case("placeRecords matches a record that names a moved repository's old name", function(assert)
-	local doc = testing.createDoc({
-		testing.task("moved", "Moved", "active", nil, {
+	local doc = OrionTesting.createDoc({
+		OrionTesting.task("moved", "Moved", "active", nil, {
 			repo = "gummy-galaxy/orion",
 			refs = {
 				{ source = "hop", kind = "branch", key = "gummy-galaxy/orion@agent/fix", id = "1@agent/fix" },

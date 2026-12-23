@@ -1,13 +1,13 @@
 local test = require("@std/test")
 
+local OrionCommon = require("@workspace/orion-common/src")
 local mergePullAsync = require("@root/github/api/mergePullAsync")
-local orionCommon = require("@workspace/orion-common/src")
 
 local URL = "https://github.com/vocksel/orion/pull/142"
 
 test.case("mergePullAsync uses the viewer's merge method and pins the head commit", function(assert)
 	local commands = {} :: { { string } }
-	local function run(argv: { string }): orionCommon.CommandResult
+	local function run(argv: { string }): OrionCommon.CommandResult
 		table.insert(commands, argv)
 		return { ok = true, exitCode = 0, stdout = if argv[2] == "repo" then "REBASE\n" else "", stderr = "" }
 	end
@@ -21,7 +21,7 @@ test.case("mergePullAsync uses the viewer's merge method and pins the head commi
 end)
 
 test.case("mergePullAsync reports GitHub's refusal", function(assert)
-	local function run(argv: { string }): orionCommon.CommandResult
+	local function run(argv: { string }): OrionCommon.CommandResult
 		local isMerge = argv[2] == "pr"
 		return {
 			ok = not isMerge,

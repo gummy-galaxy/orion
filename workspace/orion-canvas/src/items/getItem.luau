@@ -1,10 +1,10 @@
+local OrionCommon = require("@workspace/orion-common/src")
 local findItem = require("@root/items/findItem")
-local orionCommon = require("@workspace/orion-common/src")
 
-local raiseFailure = orionCommon.raiseFailure
+local raiseFailure = OrionCommon.raiseFailure
 
-type Doc = orionCommon.Doc
-type Item = orionCommon.Item
+type Doc = OrionCommon.Doc
+type Item = OrionCommon.Item
 
 local function getItem(doc: Doc, id: string): Item
 	local item = findItem(doc, id)

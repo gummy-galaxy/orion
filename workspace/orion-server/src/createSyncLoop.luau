@@ -3,21 +3,21 @@ local json = require("@std/json")
 local task = require("@std/task")
 local time = require("@std/time")
 
+local OrionCommon = require("@workspace/orion-common/src")
+local OrionSources = require("@workspace/orion-sources/src")
+local OrionStorage = require("@workspace/orion-storage/src")
 local findRefreshSooner = require("@root/findRefreshSooner")
-local orionCommon = require("@workspace/orion-common/src")
-local orionSources = require("@workspace/orion-sources/src")
-local orionStorage = require("@workspace/orion-storage/src")
 
-local getAdapter = orionSources.getAdapter
-local getWorkspaceDir = orionStorage.getWorkspaceDir
-local loadDoc = orionStorage.loadDoc
-local readFocus = orionStorage.readFocus
-local runCommand = orionCommon.command
-local runTransaction = orionStorage.runTransaction
+local getAdapter = OrionSources.getAdapter
+local getWorkspaceDir = OrionStorage.getWorkspaceDir
+local loadDoc = OrionStorage.loadDoc
+local readFocus = OrionStorage.readFocus
+local runCommand = OrionCommon.command
+local runTransaction = OrionStorage.runTransaction
 
-type Runner = orionCommon.CommandRunner
-type PollState = orionSources.PollState
-type Want = orionSources.Want
+type Runner = OrionCommon.CommandRunner
+type PollState = OrionSources.PollState
+type Want = OrionSources.Want
 
 -- An unforced request waits this long after the last sweep.
 local THROTTLE_SECONDS = 60
@@ -103,7 +103,7 @@ local function createSyncLoop(
 			local verbs = assert(getAdapter("github").source)
 			local snapshot = loadDoc(dir)
 			local timestamp = os.date("!%Y-%m-%dT%H:%M:%SZ") :: string
-			local apply: ((orionCommon.Doc) -> orionSources.GithubReport)?
+			local apply: ((OrionCommon.Doc) -> OrionSources.GithubReport)?
 
 			if want == nil then
 				apply = assert(verbs.refreshAsync)(snapshot, runner or runCommand, { now = timestamp })

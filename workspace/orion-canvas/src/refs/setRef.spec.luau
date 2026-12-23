@@ -1,11 +1,11 @@
 local test = require("@std/test")
 
+local OrionTesting = require("@workspace/orion-testing/src")
 local getRefs = require("@root/refs/getRefs")
 local setRef = require("@root/refs/setRef")
-local testing = require("@workspace/orion-testing/src")
 
 test.case("setRef puts new pulls first and merges an existing identity in place", function(assert)
-	local item = testing.task("a", "A", "todo")
+	local item = OrionTesting.task("a", "A", "todo")
 	setRef(item, { source = "jira", kind = "issue", key = "ORN-1", url = "first" })
 	setRef(item, { source = "hop", kind = "branch", key = "vocksel/orion@main" })
 	setRef(item, { source = "github", kind = "pull", key = "vocksel/orion#2" })
@@ -19,7 +19,7 @@ test.case("setRef puts new pulls first and merges an existing identity in place"
 end)
 
 test.case("setRef merges a ref with the same id and takes its new key", function(assert)
-	local item = testing.task("a", "A", "todo")
+	local item = OrionTesting.task("a", "A", "todo")
 	setRef(item, { source = "github", kind = "pull", key = "vocksel/orion#2", id = "R_1#2", status = "open" })
 	setRef(item, { source = "github", kind = "pull", key = "gummy-galaxy/orion#2", id = "R_1#2" })
 	local refs = getRefs(item)
@@ -29,7 +29,7 @@ test.case("setRef merges a ref with the same id and takes its new key", function
 end)
 
 test.case("setRef keeps a ref with a different id apart, even under the same key", function(assert)
-	local item = testing.task("a", "A", "todo")
+	local item = OrionTesting.task("a", "A", "todo")
 	setRef(item, { source = "github", kind = "pull", key = "vocksel/orion#2", id = "R_1#2" })
 	setRef(item, { source = "github", kind = "pull", key = "vocksel/orion#2", id = "R_2#2" })
 	assert.eq(#getRefs(item), 2)

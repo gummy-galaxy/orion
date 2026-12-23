@@ -1,11 +1,11 @@
 local json = require("@std/json")
 local test = require("@std/test")
 
+local OrionTesting = require("@workspace/orion-testing/src")
 local findSameRef = require("@root/refs/findSameRef")
-local testing = require("@workspace/orion-testing/src")
 
 test.case("findSameRef finds a card's ref by id after its key changed", function(assert)
-	local item = testing.task(
+	local item = OrionTesting.task(
 		"a",
 		"A",
 		"active",

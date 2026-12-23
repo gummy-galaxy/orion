@@ -1,17 +1,17 @@
+local OrionCommon = require("@workspace/orion-common/src")
 local freeSpotBelow = require("@root/placement/freeSpotBelow")
 local getGap = require("@root/placement/getGap")
 local getHeaderHeight = require("@root/groups/getHeaderHeight")
 local getItem = require("@root/items/getItem")
 local getNextSlot = require("@root/placement/getNextSlot")
 local getSize = require("@root/placement/getSize")
-local orionCommon = require("@workspace/orion-common/src")
 local overlapsSibling = require("@root/placement/overlapsSibling")
 
-local geometry = orionCommon.geometry
+local geometry = OrionCommon.geometry
 
-type Doc = orionCommon.Doc
-type Item = orionCommon.Item
-type Position = orionCommon.Position
+type Doc = OrionCommon.Doc
+type Item = OrionCommon.Item
+type Position = OrionCommon.Position
 
 -- Two numbers this close sit on the same row, so rounding in a stored position
 -- doesn't split a row.

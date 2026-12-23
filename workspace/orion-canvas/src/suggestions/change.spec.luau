@@ -1,35 +1,35 @@
 local json = require("@std/json")
 local test = require("@std/test")
 
+local OrionCommon = require("@workspace/orion-common/src")
+local OrionTesting = require("@workspace/orion-testing/src")
 local change = require("@root/suggestions/change")
 local computeAsync = require("@root/suggestions/computeAsync")
 local getItem = require("@root/items/getItem")
 local getStored = require("@root/suggestions/getStored")
-local orionCommon = require("@workspace/orion-common/src")
 local save = require("@root/suggestions/save")
-local testing = require("@workspace/orion-testing/src")
 
-local function runUnexpected(_argv: { string }, _stdin: string?): orionCommon.CommandResult
+local function runUnexpected(_argv: { string }, _stdin: string?): OrionCommon.CommandResult
 	error("unexpected command call")
 end
 
-local function getSuggestions(doc: orionCommon.Doc)
+local function getSuggestions(doc: OrionCommon.Doc)
 	return computeAsync(doc, "unsorted", nil, runUnexpected, "2026-10-04T00:00:00Z")
 end
 
 local function getPair(extraA: json.Object?, extraB: json.Object?)
-	return testing.createDoc({
-		testing.task("a", "First work", "todo", nil, extraA),
-		testing.task("b", "Second work", "todo", nil, extraB),
+	return OrionTesting.createDoc({
+		OrionTesting.task("a", "First work", "todo", nil, extraA),
+		OrionTesting.task("b", "Second work", "todo", nil, extraB),
 	})
 end
 
 test.case("suggestions apply asks the app to tidy groups that lost cards", function(assert)
-	local doc = testing.createDoc({
-		testing.group("unsorted", "Unsorted"),
-		testing.task("a", "Avatar one", "todo", "unsorted"),
-		testing.task("b", "Avatar two", "todo", "unsorted"),
-		testing.task("c", "Something else", "todo", "unsorted"),
+	local doc = OrionTesting.createDoc({
+		OrionTesting.group("unsorted", "Unsorted"),
+		OrionTesting.task("a", "Avatar one", "todo", "unsorted"),
+		OrionTesting.task("b", "Avatar two", "todo", "unsorted"),
+		OrionTesting.task("c", "Something else", "todo", "unsorted"),
 	}, {})
 	save(doc, {
 		createdAt = "2026-10-04T00:00:00Z",

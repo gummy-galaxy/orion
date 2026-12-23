@@ -1,11 +1,11 @@
 local json = require("@std/json")
 local test = require("@std/test")
 
+local OrionTesting = require("@workspace/orion-testing/src")
 local findRepository = require("@root/refs/findRepository")
-local testing = require("@workspace/orion-testing/src")
 
 local function withDirectory(entries: { [string]: json.Object }): any
-	local doc = testing.createDoc({})
+	local doc = OrionTesting.createDoc({})
 	doc.repositories = json.object(entries :: any)
 	return doc
 end
@@ -41,5 +41,5 @@ test.case("Enterprise names are found only on their own host", function(assert)
 end)
 
 test.case("a canvas with no directory finds nothing", function(assert)
-	assert.eq(findRepository(testing.createDoc({}), "vocksel/orion"), nil)
+	assert.eq(findRepository(OrionTesting.createDoc({}), "vocksel/orion"), nil)
 end)

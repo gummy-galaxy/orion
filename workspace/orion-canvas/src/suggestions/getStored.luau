@@ -1,9 +1,9 @@
 local json = require("@std/json")
 
-local orionCommon = require("@workspace/orion-common/src")
+local OrionCommon = require("@workspace/orion-common/src")
 local suggestTypes = require("@root/suggestions/types")
 
-type Doc = orionCommon.Doc
+type Doc = OrionCommon.Doc
 type Group = suggestTypes.Group
 type Result = suggestTypes.Result
 

@@ -2,8 +2,8 @@ local json = require("@std/json")
 local net = require("@lute/net/server")
 local test = require("@std/test")
 
+local OrionCommon = require("@workspace/orion-common/src")
 local editor = require("@root/routes/editor")
-local orionCommon = require("@workspace/orion-common/src")
 
 local URL = "https://github.com/vocksel/orion/pull/142"
 
@@ -19,7 +19,7 @@ end
 
 test.case("editor reports availability and passes the exact PR URL to Hop", function(assert)
 	local commands = {} :: { { string } }
-	local function run(argv: { string }): orionCommon.CommandResult
+	local function run(argv: { string }): OrionCommon.CommandResult
 		table.insert(commands, argv)
 		return { ok = true, exitCode = 0, stdout = "", stderr = "" }
 	end
@@ -35,7 +35,7 @@ end)
 
 test.case("editor rejects unsafe references and missing launchers", function(assert)
 	local calls = 0
-	local function missingHop(argv: { string }): orionCommon.CommandResult
+	local function missingHop(argv: { string }): OrionCommon.CommandResult
 		calls += 1
 		return { ok = argv[2] ~= "hop", exitCode = 1, stdout = "", stderr = "" }
 	end

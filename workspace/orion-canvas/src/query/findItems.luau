@@ -1,12 +1,12 @@
+local OrionCommon = require("@workspace/orion-common/src")
 local createScope = require("@root/query/createScope")
 local getLabel = require("@root/items/getLabel")
 local graphTypes = require("@root/types")
 local matchesExpression = require("@root/query/matchesExpression")
-local orionCommon = require("@workspace/orion-common/src")
 local parseExpression = require("@root/query/parseExpression")
 
-type Doc = orionCommon.Doc
-type Item = orionCommon.Item
+type Doc = OrionCommon.Doc
+type Item = OrionCommon.Item
 
 export type Canvas = { name: string, doc: Doc }
 export type Hit = { name: string, doc: Doc, derived: graphTypes.Derived, item: Item }

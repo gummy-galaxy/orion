@@ -1,3 +1,4 @@
+local OrionCommon = require("@workspace/orion-common/src")
 local getSnoozedFacts = require("@root/refs/getSnoozedFacts")
 local graphTypes = require("@root/types")
 local isComponent = require("@root/items/isComponent")
@@ -5,15 +6,14 @@ local isGate = require("@root/items/isGate")
 local isGroup = require("@root/groups/isGroup")
 local isNote = require("@root/items/isNote")
 local isWork = require("@root/items/isWork")
-local orionCommon = require("@workspace/orion-common/src")
 
-local getStringField = orionCommon.getStringField
+local getStringField = OrionCommon.getStringField
 
 type Derived = graphTypes.Derived
-type Doc = orionCommon.Doc
+type Doc = OrionCommon.Doc
 type GroupStats = graphTypes.GroupStats
-type Item = orionCommon.Item
-type SnoozedFacts = orionCommon.SnoozedFacts
+type Item = OrionCommon.Item
+type SnoozedFacts = OrionCommon.SnoozedFacts
 
 local UNCOMMON_UPSTREAM = 4
 local RARE_UPSTREAM = 8

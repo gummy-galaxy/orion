@@ -1,14 +1,14 @@
 local json = require("@std/json")
 local test = require("@std/test")
 
+local OrionCommon = require("@workspace/orion-common/src")
+local OrionTesting = require("@workspace/orion-testing/src")
 local collectChangedAsync = require("@root/github/api/collectChangedAsync")
 local githubTypes = require("@root/github/types")
-local orionCommon = require("@workspace/orion-common/src")
-local testing = require("@workspace/orion-testing/src")
 
 type PollState = githubTypes.PollState
 type Want = githubTypes.Want
-type Doc = orionCommon.Doc
+type Doc = OrionCommon.Doc
 
 local LAST_MODIFIED = "Sun, 18 Oct 2026 15:53:33 GMT"
 local RECORDED = "2026-10-01T00:00:00Z"
@@ -17,8 +17,8 @@ local SWEEP: Want = { notifications = true, sweep = true, checks = false }
 local AUTHORED =
 	[[{"data":{"viewer":{"login":"vocksel","pullRequests":{"nodes":[],"pageInfo":{"hasNextPage":false}}}}}]]
 
-local function card(id: string, number: number, status: string): orionCommon.Item
-	return testing.task(id, `Card {number}`, "review", nil, {
+local function card(id: string, number: number, status: string): OrionCommon.Item
+	return OrionTesting.task(id, `Card {number}`, "review", nil, {
 		refs = {
 			{
 				source = "github",
@@ -32,7 +32,7 @@ local function card(id: string, number: number, status: string): orionCommon.Ite
 end
 
 local function fixture(): (Doc, PollState)
-	local doc = testing.createDoc({ card("a", 1, "open"), card("b", 2, "open"), card("m", 3, "merged") })
+	local doc = OrionTesting.createDoc({ card("a", 1, "open"), card("b", 2, "open"), card("m", 3, "merged") })
 	doc.github = json.object({ viewer = "vocksel", unplaced = {} })
 	return doc, { lastModified = { ["github.com"] = "Sat, 17 Oct 2026 01:02:03 GMT" }, interval = 60 }
 end
@@ -42,13 +42,13 @@ end
 local function createRunner(notifications: string?, sweep: string?, checks: string?)
 	local queries: { [string]: { string } } = { full = {}, sweep = {}, authored = {}, checks = {} }
 
-	local function run(argv: { string }): orionCommon.CommandResult
+	local function run(argv: { string }): OrionCommon.CommandResult
 		if argv[3] == "--include" then
 			if notifications then
-				return testing.result(true, `HTTP/2.0 200 OK\nLast-Modified: {LAST_MODIFIED}\n\n{notifications}`)
+				return OrionTesting.result(true, `HTTP/2.0 200 OK\nLast-Modified: {LAST_MODIFIED}\n\n{notifications}`)
 			end
 
-			return testing.result(
+			return OrionTesting.result(
 				false,
 				`HTTP/2.0 304 Not Modified\nLast-Modified: {LAST_MODIFIED}\n\n`,
 				"gh: HTTP 304"
@@ -59,17 +59,17 @@ local function createRunner(notifications: string?, sweep: string?, checks: stri
 
 		if query:find("pullRequests(first:", 1, true) then
 			table.insert(queries.authored, query)
-			return testing.result(true, AUTHORED)
+			return OrionTesting.result(true, AUTHORED)
 		elseif query:find("{ updatedAt }", 1, true) then
 			table.insert(queries.sweep, query)
-			return testing.result(true, sweep or [[{"data":{}}]])
+			return OrionTesting.result(true, sweep or [[{"data":{}}]])
 		elseif query:find("{ number state url headRefOid commits", 1, true) then
 			table.insert(queries.checks, query)
-			return testing.result(true, checks or [[{"data":{}}]])
+			return OrionTesting.result(true, checks or [[{"data":{}}]])
 		end
 
 		table.insert(queries.full, query)
-		return testing.result(true, [[{"data":{"p1":{"pullRequest":{"number":2,"state":"OPEN","url":"u2"}}}}]])
+		return OrionTesting.result(true, [[{"data":{"p1":{"pullRequest":{"number":2,"state":"OPEN","url":"u2"}}}}]])
 	end
 
 	return run, queries
@@ -165,8 +165,8 @@ test.case("a sweep of chosen cards with none on the canvas fetches nothing", fun
 	assert.eq(#queries.full + #queries.sweep + #queries.authored, 0)
 end)
 
-local function pendingCard(id: string, number: number, finished: number): orionCommon.Item
-	return testing.task(id, `Card {number}`, "review", nil, {
+local function pendingCard(id: string, number: number, finished: number): OrionCommon.Item
+	return OrionTesting.task(id, `Card {number}`, "review", nil, {
 		refs = {
 			{
 				source = "github",
@@ -196,7 +196,7 @@ local function checksResponse(finished: number): string
 end
 
 test.case("a checks pass refetches only pending cards whose checks moved", function(assert)
-	local doc = testing.createDoc({ card("a", 1, "open"), pendingCard("p", 4, 1) })
+	local doc = OrionTesting.createDoc({ card("a", 1, "open"), pendingCard("p", 4, 1) })
 	doc.github = json.object({ viewer = "vocksel", unplaced = {} })
 	local poll = { lastModified = {}, interval = 60 }
 	local want: Want = { notifications = false, sweep = false, checks = true }

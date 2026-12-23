@@ -17,13 +17,13 @@
 ]]
 local process = require("@std/process")
 
+local OrionCommon = require("@workspace/orion-common/src")
 local commentStorybook = require("@self/storybook")
-local orionCommon = require("@workspace/orion-common/src")
 local recordPerfHistory = require("@self/perfHistory")
 local reportCoverage = require("@self/coverage")
 local reportPerf = require("@self/perf")
 
-local runScript = orionCommon.runScript
+local runScript = OrionCommon.runScript
 
 local REPORTS: { [string]: () -> () } = {
 	coverage = reportCoverage,

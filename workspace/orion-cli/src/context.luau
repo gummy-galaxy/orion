@@ -1,12 +1,12 @@
 local cli = require("@batteries/cli")
 
+local OrionCommon = require("@workspace/orion-common/src")
 local aliasTypes = require("@root/aliases/types")
 local cliTypes = require("@root/types")
 local describeCommands = require("@root/describeCommands")
-local orionCommon = require("@workspace/orion-common/src")
 
 export type Dependencies = {
-	runner: orionCommon.CommandRunner?,
+	runner: OrionCommon.CommandRunner?,
 	write: ((string) -> ())?,
 	-- Where notices go, such as an old command name being rewritten. Defaults
 	-- to stderr.
@@ -32,7 +32,7 @@ export type Context = {
 	requestedWorkspace: string?,
 	write: (string) -> (),
 	asJson: boolean,
-	runner: orionCommon.CommandRunner,
+	runner: OrionCommon.CommandRunner,
 	now: () -> string,
 	-- Ends the process with a status, for commands such as canvas check that
 	-- report findings through it.

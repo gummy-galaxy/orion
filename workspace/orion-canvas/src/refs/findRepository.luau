@@ -1,8 +1,8 @@
 local json = require("@std/json")
 
-local orionCommon = require("@workspace/orion-common/src")
+local OrionCommon = require("@workspace/orion-common/src")
 
-type Doc = orionCommon.Doc
+type Doc = OrionCommon.Doc
 
 export type FoundEntry = {
 	-- The directory's key for the repository: its id, with the host in front on

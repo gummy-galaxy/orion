@@ -2,18 +2,18 @@ local fs = require("@std/fs")
 local path = require("@std/path")
 local test = require("@std/test")
 
+local OrionTesting = require("@workspace/orion-testing/src")
 local readThemeFiles = require("@root/appearance/readThemeFiles")
-local testing = require("@workspace/orion-testing/src")
 
 test.case("reads nothing when the themes folder is missing", function(assert)
-	local root = testing.directory("theme-files-missing")
+	local root = OrionTesting.directory("theme-files-missing")
 	fs.createDirectory(root, { makeParents = true })
 
 	assert.eq(#readThemeFiles(root), 0)
 end)
 
 test.case("lists only json files in the themes folder, sorted by name", function(assert)
-	local root = testing.directory("theme-files-list")
+	local root = OrionTesting.directory("theme-files-list")
 	local folder = path.join(root, "themes")
 	fs.createDirectory(path.join(folder, "nested.json"), { makeParents = true })
 	fs.writeStringToFile(path.join(folder, "zebra.json"), '{"name":"Zebra"}')
@@ -30,7 +30,7 @@ test.case("lists only json files in the themes folder, sorted by name", function
 end)
 
 test.case("reports a file too large to read instead of reading it", function(assert)
-	local root = testing.directory("theme-files-large")
+	local root = OrionTesting.directory("theme-files-large")
 	local folder = path.join(root, "themes")
 	fs.createDirectory(folder, { makeParents = true })
 	fs.writeStringToFile(path.join(folder, "huge.json"), string.rep("x", 256 * 1024 + 1))

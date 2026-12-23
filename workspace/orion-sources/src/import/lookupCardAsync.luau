@@ -1,14 +1,14 @@
+local OrionCommon = require("@workspace/orion-common/src")
 local addCard = require("@root/import/addCard")
 local findExisting = require("@root/import/findExisting")
 local getSince = require("@root/import/getSince")
 local importTypes = require("@root/import/types")
 local lookupRecordsAsync = require("@root/import/lookupRecordsAsync")
-local orionCommon = require("@workspace/orion-common/src")
 local resolveInputs = require("@root/import/resolveInputs")
 
 type CardLookup = importTypes.CardLookup
-type CommandRunner = orionCommon.CommandRunner
-type Doc = orionCommon.Doc
+type CommandRunner = OrionCommon.CommandRunner
+type Doc = OrionCommon.Doc
 
 -- Finds the card a URL or source:key would import, without saving it: the card
 -- already tracking it, or a new card shaped the way `orion card import` shapes
@@ -27,7 +27,7 @@ local function lookupCardAsync(
 		error(entry.error, 0)
 	end
 
-	local existing = findExisting(doc, (entry.resolved :: orionCommon.ResolvedRef).ref)
+	local existing = findExisting(doc, (entry.resolved :: OrionCommon.ResolvedRef).ref)
 	if existing then
 		return { status = "existing", item = existing }
 	end

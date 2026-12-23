@@ -1,17 +1,17 @@
 local json = require("@std/json")
 
+local OrionCommon = require("@workspace/orion-common/src")
 local adapterTypes = require("@root/types")
 local collectSessionsAsync = require("@root/ingest/collectSessionsAsync")
 local getAdapter = require("@root/getAdapter")
 local getUnix = require("@root/getUnix")
 local ingestTypes = require("@root/ingest/types")
-local orionCommon = require("@workspace/orion-common/src")
 local placeRecords = require("@root/ingest/placeRecords")
 
 type Adapter = adapterTypes.Adapter
-type Doc = orionCommon.Doc
-type Source = orionCommon.Source
-type CommandRunner = orionCommon.CommandRunner
+type Doc = OrionCommon.Doc
+type Source = OrionCommon.Source
+type CommandRunner = OrionCommon.CommandRunner
 type Result = ingestTypes.Result
 
 -- Sessions attach to cards that already exist, so agents collect after every

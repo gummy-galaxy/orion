@@ -22,7 +22,7 @@ local function lintLines(source: string, filePath: string?): { number }
 end
 
 test.case("allows requiring a declared dependency through its public entry point", function(assert)
-	local source = 'local orionCommon = require("@workspace/orion-common/src")\n'
+	local source = 'local OrionCommon = require("@workspace/orion-common/src")\n'
 	assert.eq(lintLines(source, "workspace/orion-canvas/src/derive.luau"), {})
 end)
 
@@ -33,12 +33,12 @@ test.case("flags reaching into a workspace package's internal modules", function
 end)
 
 test.case("flags requiring an undeclared workspace dependency", function(assert)
-	local source = 'local orionStorage = require("@workspace/orion-storage/src")\n'
+	local source = 'local OrionStorage = require("@workspace/orion-storage/src")\n'
 	assert.eq(lintLines(source, "workspace/orion-canvas/src/derive.luau"), { 1 })
 end)
 
 test.case("flags requiring a package's own modules via @workspace", function(assert)
-	local source = 'local orionCanvas = require("@workspace/orion-canvas/src")\n'
+	local source = 'local OrionCanvas = require("@workspace/orion-canvas/src")\n'
 	assert.eq(lintLines(source, "workspace/orion-canvas/src/derive.luau"), { 1 })
 
 	local internal = 'local derive = require("@workspace/orion-canvas/src/derive")\n'
@@ -53,7 +53,7 @@ test.case("flags requiring a package's own modules via @workspace", function(ass
 end)
 
 test.case("allows dev_dependencies such as orion-testing in specs only", function(assert)
-	local source = 'local testing = require("@workspace/orion-testing/src")\n'
+	local source = 'local OrionTesting = require("@workspace/orion-testing/src")\n'
 	assert.eq(lintLines(source, "workspace/orion-canvas/src/derive.spec.luau"), {})
 	assert.eq(lintLines(source, "workspace/orion-canvas/src/derive.luau"), { 1 })
 end)

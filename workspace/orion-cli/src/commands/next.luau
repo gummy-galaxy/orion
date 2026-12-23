@@ -1,14 +1,14 @@
 local cli = require("@batteries/cli")
 
+local OrionCanvas = require("@workspace/orion-canvas/src")
+local OrionStorage = require("@workspace/orion-storage/src")
 local context = require("@root/context")
-local orionCanvas = require("@workspace/orion-canvas/src")
-local orionStorage = require("@workspace/orion-storage/src")
 local sortTasks = require("@root/output/sortTasks")
 local writeItems = require("@root/output/writeItems")
 
-local derive = orionCanvas.derive
-local isWork = orionCanvas.isWork
-local loadDoc = orionStorage.loadDoc
+local derive = OrionCanvas.derive
+local isWork = OrionCanvas.isWork
+local loadDoc = OrionStorage.loadDoc
 
 type Command = context.Command
 type Context = context.Context

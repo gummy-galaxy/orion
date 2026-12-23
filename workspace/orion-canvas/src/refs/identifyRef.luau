@@ -1,10 +1,10 @@
+local OrionCommon = require("@workspace/orion-common/src")
 local findRepository = require("@root/refs/findRepository")
 local getKeyRepo = require("@root/refs/getKeyRepo")
 local getMovedUrl = require("@root/refs/getMovedUrl")
-local orionCommon = require("@workspace/orion-common/src")
 
-type Doc = orionCommon.Doc
-type Ref = orionCommon.Ref
+type Doc = OrionCommon.Doc
+type Ref = OrionCommon.Ref
 
 local GITHUB_KINDS = { pull = true, issue = true, branch = true }
 

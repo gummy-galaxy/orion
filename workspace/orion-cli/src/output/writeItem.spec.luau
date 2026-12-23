@@ -1,14 +1,14 @@
 local json = require("@std/json")
 local test = require("@std/test")
 
-local testing = require("@workspace/orion-testing/src")
+local OrionTesting = require("@workspace/orion-testing/src")
 
 local function decode(text: string): json.Object
 	return json.asObject(json.deserialize(text) :: json.Value) :: json.Object
 end
 
 test.case("a single-item write prints the revision it made with the item", function(assert)
-	local _, run = testing.createHarness("write-item-revision")
+	local _, run = OrionTesting.createHarness("write-item-revision")
 	local added = decode(run({ "card", "create", "Ship", "--json" }))
 	local item = json.asObject(added.item)
 	assert.eq(added.revision, 1)
@@ -20,7 +20,7 @@ test.case("a single-item write prints the revision it made with the item", funct
 end)
 
 test.case("a note prints a shape without a status", function(assert)
-	local _, run = testing.createHarness("write-item-note")
+	local _, run = OrionTesting.createHarness("write-item-note")
 	local note =
 		json.asObject(decode(run({ "note", "create", "Waiting", "on", "review", "--after", "ci", "--json" })).item)
 	assert.eq(note and note.kind, "note")
@@ -33,7 +33,7 @@ test.case("a note prints a shape without a status", function(assert)
 end)
 
 test.case("a group prints what group list does", function(assert)
-	local _, run = testing.createHarness("write-item-group")
+	local _, run = OrionTesting.createHarness("write-item-group")
 	local made = json.asObject(decode(run({ "group", "create", "Ship", "--items", "ci,pub", "--json" })).item)
 	assert.eq(made and made.kind, "group")
 	assert.eq(made and made.status, nil)

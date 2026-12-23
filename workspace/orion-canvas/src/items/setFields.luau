@@ -1,3 +1,4 @@
+local OrionCommon = require("@workspace/orion-common/src")
 local checkFields = require("@root/items/checkFields")
 local chooseItemKind = require("@root/items/chooseItemKind")
 local findRef = require("@root/refs/findRef")
@@ -8,14 +9,13 @@ local isComponent = require("@root/items/isComponent")
 local isGate = require("@root/items/isGate")
 local isGroup = require("@root/groups/isGroup")
 local isNote = require("@root/items/isNote")
-local orionCommon = require("@workspace/orion-common/src")
 local setLook = require("@root/items/setLook")
 local snooze = require("@root/items/snooze")
 
-local getStringField = orionCommon.getStringField
+local getStringField = OrionCommon.getStringField
 
-type Doc = orionCommon.Doc
-type Item = orionCommon.Item
+type Doc = OrionCommon.Doc
+type Item = OrionCommon.Item
 type ItemFields = graphTypes.ItemFields
 
 -- Adding or removing a group's header moves its top edge up or down and keeps

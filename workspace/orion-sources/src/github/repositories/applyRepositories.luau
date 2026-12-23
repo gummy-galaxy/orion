@@ -1,13 +1,13 @@
+local OrionCanvas = require("@workspace/orion-canvas/src")
+local OrionCommon = require("@workspace/orion-common/src")
 local getGithubId = require("@root/github/refs/getGithubId")
 local githubTypes = require("@root/github/types")
-local orionCanvas = require("@workspace/orion-canvas/src")
-local orionCommon = require("@workspace/orion-common/src")
 local setRepository = require("@root/github/repositories/setRepository")
 
-local getKeyRepo = orionCanvas.getKeyRepo
-local getRefs = orionCanvas.getRefs
+local getKeyRepo = OrionCanvas.getKeyRepo
+local getRefs = OrionCanvas.getRefs
 
-type Doc = orionCommon.Doc
+type Doc = OrionCommon.Doc
 type FoundRepository = githubTypes.FoundRepository
 
 local GITHUB_KINDS = { pull = true, issue = true, branch = true }

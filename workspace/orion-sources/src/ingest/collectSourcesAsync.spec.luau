@@ -1,17 +1,17 @@
 local json = require("@std/json")
 local test = require("@std/test")
 
+local OrionCanvas = require("@workspace/orion-canvas/src")
+local OrionStorage = require("@workspace/orion-storage/src")
+local OrionTesting = require("@workspace/orion-testing/src")
 local collectSourcesAsync = require("@root/ingest/collectSourcesAsync")
-local orionCanvas = require("@workspace/orion-canvas/src")
-local orionStorage = require("@workspace/orion-storage/src")
 local placeRecords = require("@root/ingest/placeRecords")
-local testing = require("@workspace/orion-testing/src")
 
-local decodeDoc = orionStorage.decodeDoc
-local encodeDoc = orionStorage.encodeDoc
-local findRef = orionCanvas.findRef
-local loadDoc = orionStorage.loadDoc
-local writeDoc = orionStorage.writeDoc
+local decodeDoc = OrionStorage.decodeDoc
+local encodeDoc = OrionStorage.encodeDoc
+local findRef = OrionCanvas.findRef
+local loadDoc = OrionStorage.loadDoc
+local writeDoc = OrionStorage.writeDoc
 
 local NOW = "2026-10-04T00:00:00Z"
 
@@ -27,11 +27,11 @@ local function runGh(argv: { string })
 	local query = argv[#argv]
 
 	if query:find("viewer { login }", 1, true) then
-		return testing.result(true, [[{"data":{"viewer":{"login":"vocksel"}}}]])
+		return OrionTesting.result(true, [[{"data":{"viewer":{"login":"vocksel"}}}]])
 	end
 
 	if query:find("is:open is:issue", 1, true) then
-		return testing.result(
+		return OrionTesting.result(
 			true,
 			[[{"data":{"search":{"nodes":[{"number":14,"title":"Fix avatar loading",]]
 				.. [["url":"https://github.com/Roblox/avatar/issues/14","repository":{"name":"avatar",]]
@@ -40,7 +40,7 @@ local function runGh(argv: { string })
 	end
 
 	if query:find("is:open is:pr", 1, true) then
-		return testing.result(
+		return OrionTesting.result(
 			true,
 			[[{"data":{"search":{"nodes":[{"number":20,"title":"Fix ABC-123 and closes #14",]]
 				.. [["body":"Fixes Roblox/avatar#14","url":"https://github.com/Roblox/avatar/pull/20",]]
@@ -50,11 +50,11 @@ local function runGh(argv: { string })
 		)
 	end
 
-	return testing.result(true, [[{"data":{"search":{"nodes":[],"pageInfo":{"hasNextPage":false}}}}]])
+	return OrionTesting.result(true, [[{"data":{"search":{"nodes":[],"pageInfo":{"hasNextPage":false}}}}]])
 end
 
 test.case("GitHub and Jira ingest dedupe cards and mention links on re-ingest", function(assert)
-	local doc = testing.createDoc({})
+	local doc = OrionTesting.createDoc({})
 	doc.settings.sources = {
 		{ id = "gh-roblox", kind = "github", host = "github.com", owners = { "Roblox" } },
 		{
@@ -69,7 +69,7 @@ test.case("GitHub and Jira ingest dedupe cards and mention links on re-ingest", 
 			return runGh(argv)
 		end
 
-		return testing.result(
+		return OrionTesting.result(
 			true,
 			[[{"issues":[{"key":"ABC-123","fields":{"summary":"Avatar loading","status":{"name":"In Progress",]]
 				.. [["statusCategory":{"key":"indeterminate"}},"issuetype":{"name":"Story"},]]
@@ -83,7 +83,7 @@ test.case("GitHub and Jira ingest dedupe cards and mention links on re-ingest", 
 	assert.eq(first.sources[2].added, 1)
 	assert.eq(#doc.links, 2)
 	assert.eq(doc.links[1].origin, "mention")
-	local dir = testing.directory("mention-links")
+	local dir = OrionTesting.directory("mention-links")
 	writeDoc(dir, doc)
 	assert.eq(loadDoc(dir).links[1].origin, "mention")
 	assert.eq(doc.nodes[1].id, "unsorted")
@@ -108,7 +108,7 @@ test.case("GitHub and Jira ingest dedupe cards and mention links on re-ingest", 
 end)
 
 test.case("issue refs with the same key across sources identify one card", function(assert)
-	local doc = testing.createDoc({})
+	local doc = OrionTesting.createDoc({})
 	doc.settings.sources = {
 		{ id = "jira-one", kind = "jira" },
 		{ id = "jira-two", kind = "jira" },
@@ -117,7 +117,7 @@ test.case("issue refs with the same key across sources identify one card", funct
 	local function runCommand(argv: { string })
 		local summary = if argv[2] == "one" then "First issue" else "Second issue"
 		local category = if argv[2] == "one" then "new" else "done"
-		return testing.result(
+		return OrionTesting.result(
 			true,
 			string.format(
 				'[{"key":"ABC-123","summary":"%s","status":"Done","statusCategory":"%s","type":"Task"}]',
@@ -143,19 +143,19 @@ test.case("issue refs with the same key across sources identify one card", funct
 end)
 
 test.case("hop step converts to a pull request without changing placement or note", function(assert)
-	local doc = testing.createDoc({})
+	local doc = OrionTesting.createDoc({})
 	doc.settings.sources = { { id = "hop", kind = "hop" } }
 
 	local function runHop(argv: { string })
 		if argv[2] == "list" then
-			return testing.result(
+			return OrionTesting.result(
 				true,
 				[[{"worktrees":[{"branch":"feature/ABC-123-avatar-fix","onDefaultBranch":false,]]
 					.. [["lastActivity":1791072000,"repository":{"name":"Roblox/avatar","root":"/tmp/avatar"}}]}]]
 			)
 		end
 
-		return testing.result(
+		return OrionTesting.result(
 			true,
 			[=[[{"title":"Investigate avatar","repository":"Roblox/avatar","branch":"feature/ABC-123-avatar-fix",]=]
 				.. [=["updatedAt":1791072000}]]=]
@@ -175,7 +175,7 @@ test.case("hop step converts to a pull request without changing placement or not
 		local result = runGh(argv)
 
 		if argv[#argv]:find("is:open is:pr", 1, true) then
-			return testing.result(
+			return OrionTesting.result(
 				true,
 				[[{"data":{"search":{"nodes":[{"number":20,"title":"Fix avatar","url":"u","state":"OPEN",]]
 					.. [["isDraft":true,"headRefName":"feature/ABC-123-avatar-fix","author":{"login":"vocksel"},]]
@@ -196,8 +196,8 @@ test.case("hop step converts to a pull request without changing placement or not
 end)
 
 test.case("hop resolves bare repository names without changing case and matches later worktrees", function(assert)
-	local doc = testing.createDoc({
-		testing.task("pull", "Existing pull", "active", nil, {
+	local doc = OrionTesting.createDoc({
+		OrionTesting.task("pull", "Existing pull", "active", nil, {
 			repo = "Roblox/Avatar",
 			refs = { { source = "github", kind = "pull", key = "Roblox/Avatar#20" } },
 		}),
@@ -206,14 +206,14 @@ test.case("hop resolves bare repository names without changing case and matches 
 
 	local function runHop(argv: { string })
 		if argv[2] == "list" then
-			return testing.result(
+			return OrionTesting.result(
 				true,
 				[[{"worktrees":[{"branch":"feature/new","onDefaultBranch":false,"lastActivity":1791072000,]]
 					.. [["repository":{"name":"Avatar"}}]}]]
 			)
 		end
 
-		return testing.result(true, "[]")
+		return OrionTesting.result(true, "[]")
 	end
 
 	local first = placeRecords(doc, collectSourcesAsync(doc, COMMANDS, runHop, NOW))
@@ -225,14 +225,14 @@ test.case("hop resolves bare repository names without changing case and matches 
 
 	local function runLowercaseHop(argv: { string })
 		if argv[2] == "list" then
-			return testing.result(
+			return OrionTesting.result(
 				true,
 				[[{"worktrees":[{"branch":"feature/new","onDefaultBranch":false,"lastActivity":1791072000,]]
 					.. [["repository":{"name":"roblox/avatar"}}]}]]
 			)
 		end
 
-		return testing.result(true, "[]")
+		return OrionTesting.result(true, "[]")
 	end
 
 	local count = #doc.nodes
@@ -243,7 +243,7 @@ test.case("hop resolves bare repository names without changing case and matches 
 end)
 
 test.case("one failed source does not stop other sources", function(assert)
-	local doc = testing.createDoc({})
+	local doc = OrionTesting.createDoc({})
 	doc.settings.sources = {
 		{ id = "hop", kind = "hop" },
 		{ id = "jira", kind = "jira" },
@@ -253,7 +253,7 @@ test.case("one failed source does not stop other sources", function(assert)
 			return { ok = false, exitCode = 1, stdout = "", stderr = "not installed" }
 		end
 
-		return testing.result(
+		return OrionTesting.result(
 			true,
 			[[[{"key":"ABC-2","summary":"Continue","status":"To Do","statusCategory":"new","type":"Task",]]
 				.. [["updatedAt":"2026-10-03T00:00:00Z"}] ]]
@@ -266,7 +266,7 @@ test.case("one failed source does not stop other sources", function(assert)
 end)
 
 test.case("hop observes GitHub cards collected later in source configuration", function(assert)
-	local doc = testing.createDoc({})
+	local doc = OrionTesting.createDoc({})
 	doc.settings.sources = {
 		{ id = "hop", kind = "hop" },
 		{ id = "gh-roblox", kind = "github", host = "github.com", owners = { "Roblox" } },
@@ -276,14 +276,14 @@ test.case("hop observes GitHub cards collected later in source configuration", f
 		if argv[1] == "gh" then
 			return runGh(argv)
 		elseif argv[2] == "list" then
-			return testing.result(
+			return OrionTesting.result(
 				true,
 				[[{"worktrees":[{"branch":"ABC-123-avatar-fix","onDefaultBranch":false,"lastActivity":1791072000,]]
 					.. [["repository":{"name":"avatar"}}]}]]
 			)
 		end
 
-		return testing.result(true, "[]")
+		return OrionTesting.result(true, "[]")
 	end
 
 	local report = placeRecords(doc, collectSourcesAsync(doc, COMMANDS, runCommand, NOW))
@@ -316,7 +316,7 @@ test.case("hop attaches worktree activity to pull cards", function(assert)
 	for _, branch in { "batch-discovery-queries", "reference-count-storyteller-runtime" } do
 		table.insert(
 			doc.nodes,
-			testing.task(`existing-{branch}`, "Existing branch", "active", nil, {
+			OrionTesting.task(`existing-{branch}`, "Existing branch", "active", nil, {
 				repo = "flipbook-labs/storyteller",
 				refs = { { source = "hop", kind = "branch", key = `flipbook-labs/storyteller@{branch}` } },
 			})
@@ -329,7 +329,7 @@ test.case("hop attaches worktree activity to pull cards", function(assert)
 		.. [["branch":"reference-count-storyteller-runtime","onDefaultBranch":false,]]
 		.. [["lastActivity":1789940593.504069}]}]]
 	local function runHop(argv: { string })
-		return testing.result(true, if argv[2] == "list" then list else "[]")
+		return OrionTesting.result(true, if argv[2] == "list" then list else "[]")
 	end
 
 	local report = placeRecords(doc, collectSourcesAsync(doc, COMMANDS, runHop, "2026-10-09T01:30:00Z", "hop"))
@@ -347,7 +347,7 @@ test.case("hop attaches worktree activity to pull cards", function(assert)
 end)
 
 test.case("hop session activity follows the pull card before a duplicate branch ref", function(assert)
-	local pull = testing.task("pull", "Pull", "done", nil, {
+	local pull = OrionTesting.task("pull", "Pull", "done", nil, {
 		repo = "flipbook-labs/storyteller",
 		refs = {
 			{
@@ -358,14 +358,14 @@ test.case("hop session activity follows the pull card before a duplicate branch 
 			},
 		},
 	})
-	local duplicate = testing.task("duplicate", "Branch", "active", nil, {
+	local duplicate = OrionTesting.task("duplicate", "Branch", "active", nil, {
 		repo = "flipbook-labs/storyteller",
 		refs = { { source = "hop", kind = "branch", key = "flipbook-labs/storyteller@batch-discovery-queries" } },
 	})
-	local doc = testing.createDoc({ pull, duplicate })
+	local doc = OrionTesting.createDoc({ pull, duplicate })
 	doc.settings.sources = { { id = "hop", kind = "hop" } }
 	local function runHop(argv: { string })
-		return testing.result(
+		return OrionTesting.result(
 			true,
 			if argv[2] == "list"
 				then [[{"worktrees":[]}]]

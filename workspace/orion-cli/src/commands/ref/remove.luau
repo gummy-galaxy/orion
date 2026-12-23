@@ -1,26 +1,26 @@
 local cli = require("@batteries/cli")
 
+local OrionCanvas = require("@workspace/orion-canvas/src")
+local OrionCommon = require("@workspace/orion-common/src")
+local OrionStorage = require("@workspace/orion-storage/src")
 local addIdPositional = require("@root/arguments/addIdPositional")
 local context = require("@root/context")
 local getRequired = require("@root/arguments/getRequired")
-local orionCanvas = require("@workspace/orion-canvas/src")
-local orionCommon = require("@workspace/orion-common/src")
-local orionStorage = require("@workspace/orion-storage/src")
 local writeItem = require("@root/output/writeItem")
 
-local detachRef = orionCanvas.detachRef
-local getCurrentKey = orionCanvas.getCurrentKey
-local getItem = orionCanvas.getItem
-local getRefs = orionCanvas.getRefs
-local isGroup = orionCanvas.isGroup
-local resolveId = orionCanvas.resolveId
-local resolveRef = orionCanvas.resolveRef
-local runTransaction = orionStorage.runTransaction
+local detachRef = OrionCanvas.detachRef
+local getCurrentKey = OrionCanvas.getCurrentKey
+local getItem = OrionCanvas.getItem
+local getRefs = OrionCanvas.getRefs
+local isGroup = OrionCanvas.isGroup
+local resolveId = OrionCanvas.resolveId
+local resolveRef = OrionCanvas.resolveRef
+local runTransaction = OrionStorage.runTransaction
 
 type Command = context.Command
 type Context = context.Context
-type Doc = orionCommon.Doc
-type Item = orionCommon.Item
+type Doc = OrionCommon.Doc
+type Item = OrionCommon.Item
 
 -- Takes a ref off an item by the key orion node show lists. A URL or source:key
 -- that isn't a key on the item resolves the way --ref does, and then has to

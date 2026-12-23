@@ -1,12 +1,12 @@
+local OrionCommon = require("@workspace/orion-common/src")
 local getHeaderHeight = require("@root/groups/getHeaderHeight")
 local getItem = require("@root/items/getItem")
 local getSize = require("@root/placement/getSize")
-local orionCommon = require("@workspace/orion-common/src")
 
-local geometry = orionCommon.geometry
+local geometry = OrionCommon.geometry
 
-type Doc = orionCommon.Doc
-type Position = orionCommon.Position
+type Doc = OrionCommon.Doc
+type Position = OrionCommon.Position
 
 -- The next free spot to the right of a parent's children, or of the top level,
 -- as far from them as the app's layout spaces pieces with no link between them,

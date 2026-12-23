@@ -2,15 +2,15 @@ local json = require("@std/json")
 local net = require("@lute/net/server")
 local test = require("@std/test")
 
+local OrionCommon = require("@workspace/orion-common/src")
+local OrionStorage = require("@workspace/orion-storage/src")
+local OrionTesting = require("@workspace/orion-testing/src")
 local links = require("@root/routes/links")
-local orionCommon = require("@workspace/orion-common/src")
-local orionStorage = require("@workspace/orion-storage/src")
-local testing = require("@workspace/orion-testing/src")
 
-local createWorkspace = orionStorage.createWorkspace
-local getWorkspaceDir = orionStorage.getWorkspaceDir
-local loadDoc = orionStorage.loadDoc
-local writeDoc = orionStorage.writeDoc
+local createWorkspace = OrionStorage.createWorkspace
+local getWorkspaceDir = OrionStorage.getWorkspaceDir
+local loadDoc = OrionStorage.loadDoc
+local writeDoc = OrionStorage.writeDoc
 
 local PULL_URL = "https://github.com/Roblox/foundation/pull/2376"
 
@@ -28,17 +28,17 @@ local function decode(response): json.Object
 	return assert(json.asObject(json.deserialize(response.body) :: json.Value))
 end
 
-local function githubRunner(): orionCommon.CommandResult
-	return testing.result(
+local function githubRunner(): OrionCommon.CommandResult
+	return OrionTesting.result(
 		true,
 		`\{"data": \{"p1": \{"pullRequest": \{"title": "Add a Chip component", "url": "{PULL_URL}"}}}}`
 	)
 end
 
-local function createRoot(name: string, nodes: { orionCommon.Item }): string
-	local root = testing.directory(name)
+local function createRoot(name: string, nodes: { OrionCommon.Item }): string
+	local root = OrionTesting.directory(name)
 	createWorkspace(root, "ideas")
-	writeDoc(getWorkspaceDir(root, "ideas"), testing.createDoc(nodes))
+	writeDoc(getWorkspaceDir(root, "ideas"), OrionTesting.createDoc(nodes))
 	return root
 end
 
@@ -58,7 +58,7 @@ end)
 
 test.case("links route points at the card that already tracks the link", function(assert)
 	local root = createRoot("links-existing", {
-		testing.task("kept", "Chip component", "todo", nil, {
+		OrionTesting.task("kept", "Chip component", "todo", nil, {
 			refs = { { source = "github", kind = "pull", key = "Roblox/foundation#2376", url = PULL_URL } },
 		}),
 	})

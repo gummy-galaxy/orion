@@ -2,12 +2,12 @@ local cli = require("@batteries/cli")
 local json = require("@std/json")
 local process = require("@std/process")
 
+local OrionTelemetry = require("@workspace/orion-telemetry/src")
 local context = require("@root/context")
-local orionTelemetry = require("@workspace/orion-telemetry/src")
 
-local describeTelemetryStatus = orionTelemetry.describeTelemetryStatus
-local getTelemetryStatus = orionTelemetry.getTelemetryStatus
-local serializeTelemetryStatus = orionTelemetry.serializeTelemetryStatus
+local describeTelemetryStatus = OrionTelemetry.describeTelemetryStatus
+local getTelemetryStatus = OrionTelemetry.getTelemetryStatus
+local serializeTelemetryStatus = OrionTelemetry.serializeTelemetryStatus
 
 type Command = context.Command
 type Context = context.Context

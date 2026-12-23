@@ -1,12 +1,12 @@
 local cli = require("@batteries/cli")
 
+local OrionCommon = require("@workspace/orion-common/src")
 local addArgument = require("@root/arguments/addArgument")
 local batchEdit = require("@root/edits/batchEdit")
 local context = require("@root/context")
-local orionCommon = require("@workspace/orion-common/src")
 local requestedRevision = require("@root/arguments/requestedRevision")
 
-local parseUntil = orionCommon.parseUntil
+local parseUntil = OrionCommon.parseUntil
 
 type Command = context.Command
 type Context = context.Context

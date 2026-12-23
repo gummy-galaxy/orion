@@ -1,21 +1,21 @@
 local cli = require("@batteries/cli")
 
+local OrionCanvas = require("@workspace/orion-canvas/src")
+local OrionCommon = require("@workspace/orion-common/src")
+local OrionStorage = require("@workspace/orion-storage/src")
 local addArgument = require("@root/arguments/addArgument")
 local context = require("@root/context")
 local joinWords = require("@root/output/joinWords")
 local noteStyle = require("@root/output/noteStyle")
-local orionCanvas = require("@workspace/orion-canvas/src")
-local orionCommon = require("@workspace/orion-common/src")
-local orionStorage = require("@workspace/orion-storage/src")
 local resolveOptionalId = require("@root/arguments/resolveOptionalId")
 local writeItem = require("@root/output/writeItem")
 
-local addNote = orionCanvas.addNote
-local runTransaction = orionStorage.runTransaction
+local addNote = OrionCanvas.addNote
+local runTransaction = OrionStorage.runTransaction
 
 type Command = context.Command
 type Context = context.Context
-type Item = orionCommon.Item
+type Item = OrionCommon.Item
 
 local command: Command = {
 	help = "Add a note, optionally between two linked items",

@@ -3,15 +3,15 @@ local fs = require("@std/fs")
 local json = require("@std/json")
 local path = require("@std/path")
 
+local OrionCommon = require("@workspace/orion-common/src")
 local applyCanvasWrite = require("@root/transactions/applyCanvasWrite")
 local finishCanvasWrite = require("@root/transactions/finishCanvasWrite")
 local hasSqlite = require("@root/index/hasSqlite")
 local openCanvasIndex = require("@root/index/openCanvasIndex")
-local orionCommon = require("@workspace/orion-common/src")
 local runSqlite = require("@root/index/runSqlite")
 local storeTypes = require("@root/types")
 
-local fileNames = orionCommon.fileNames
+local fileNames = OrionCommon.fileNames
 
 type CanvasWrite = storeTypes.CanvasWrite
 

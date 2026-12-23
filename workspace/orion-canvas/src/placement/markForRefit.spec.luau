@@ -1,19 +1,19 @@
 local test = require("@std/test")
 
+local OrionTesting = require("@workspace/orion-testing/src")
 local markForRefit = require("@root/placement/markForRefit")
-local testing = require("@workspace/orion-testing/src")
 
 test.case("markForRefit marks a group, keeps a pending marker, and skips custom groups", function(assert)
-	local group = testing.group("g", "Group")
+	local group = OrionTesting.group("g", "Group")
 	markForRefit(group)
 	assert.eq(group.data.layout, "refit")
 
-	local pending = testing.group("p", "Pending")
+	local pending = OrionTesting.group("p", "Pending")
 	pending.data.layout = "pending"
 	markForRefit(pending)
 	assert.eq(pending.data.layout, "pending")
 
-	local custom = testing.group("c", "Custom")
+	local custom = OrionTesting.group("c", "Custom")
 	custom.data.arrange = "custom"
 	markForRefit(custom)
 	assert.eq(custom.data.layout, nil)

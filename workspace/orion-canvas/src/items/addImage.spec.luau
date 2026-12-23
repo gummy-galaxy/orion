@@ -1,12 +1,12 @@
 local test = require("@std/test")
 
+local OrionTesting = require("@workspace/orion-testing/src")
 local addImage = require("@root/items/addImage")
-local testing = require("@workspace/orion-testing/src")
 
 test.case("addImage adds an image node with a random id that names its asset", function(assert)
-	local doc = testing.createDoc({ testing.group("g", "Group") })
+	local doc = OrionTesting.createDoc({ OrionTesting.group("g", "Group") })
 	local image = addImage(doc, "Logo", "png", "default", "g")
-	assert.eq(testing.isRandomId(image.id), true)
+	assert.eq(OrionTesting.isRandomId(image.id), true)
 	assert.eq(image.type, "image")
 	assert.eq(image.parentId, "g")
 	assert.eq(image.data.asset, `{image.id}.png`)
@@ -15,7 +15,7 @@ test.case("addImage adds an image node with a random id that names its asset", f
 end)
 
 test.case("addImage refuses an empty label and a missing group", function(assert)
-	local doc = testing.createDoc({})
+	local doc = OrionTesting.createDoc({})
 	assert.throwsWith("an image needs a label", function()
 		addImage(doc, "", "png", "default")
 	end)

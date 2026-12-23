@@ -1,14 +1,14 @@
+local OrionCanvas = require("@workspace/orion-canvas/src")
+local OrionCommon = require("@workspace/orion-common/src")
 local githubTypes = require("@root/github/types")
-local orionCanvas = require("@workspace/orion-canvas/src")
-local orionCommon = require("@workspace/orion-common/src")
 
-local findRef = orionCanvas.findRef
-local getGithubKey = orionCanvas.getGithubKey
-local isNote = orionCanvas.isNote
+local findRef = OrionCanvas.findRef
+local getGithubKey = OrionCanvas.getGithubKey
+local isNote = OrionCanvas.isNote
 
 type PullState = githubTypes.PullState
-type Doc = orionCommon.Doc
-type Item = orionCommon.Item
+type Doc = OrionCommon.Doc
+type Item = OrionCommon.Item
 
 -- Cards whose branch ref names the pull request's head branch in its
 -- repository. A card that already tracks a pull request, is done, or is a note

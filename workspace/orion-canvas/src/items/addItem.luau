@@ -1,19 +1,19 @@
 local json = require("@std/json")
 
+local OrionCommon = require("@workspace/orion-common/src")
 local checkFields = require("@root/items/checkFields")
 local chooseItemKind = require("@root/items/chooseItemKind")
 local findPlacement = require("@root/placement/findPlacement")
 local getNeighborGroup = require("@root/groups/getNeighborGroup")
 local graphTypes = require("@root/types")
 local linkNeighbors = require("@root/links/linkNeighbors")
-local orionCommon = require("@workspace/orion-common/src")
 local setLook = require("@root/items/setLook")
 
-local createId = orionCommon.createId
+local createId = OrionCommon.createId
 
 type AddOptions = graphTypes.AddOptions
-type Doc = orionCommon.Doc
-type Item = orionCommon.Item
+type Doc = OrionCommon.Doc
+type Item = OrionCommon.Item
 
 -- Adds a work item beside the items it links to, after `after` and before
 -- `before` when given.

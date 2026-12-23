@@ -1,11 +1,11 @@
 local json = require("@std/json")
 
+local OrionCommon = require("@workspace/orion-common/src")
 local getKey = require("@root/github/refs/getKey")
 local githubTypes = require("@root/github/types")
-local orionCommon = require("@workspace/orion-common/src")
 
 type Ref = githubTypes.Ref
-type CommandRunner = orionCommon.CommandRunner
+type CommandRunner = OrionCommon.CommandRunner
 
 export type Poll = {
 	-- False when GitHub answered 304, which doesn't count against the rate

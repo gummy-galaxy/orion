@@ -1,11 +1,11 @@
 local json = require("@std/json")
 local test = require("@std/test")
 
+local OrionTesting = require("@workspace/orion-testing/src")
 local getStored = require("@root/suggestions/getStored")
-local testing = require("@workspace/orion-testing/src")
 
 test.case("stored groups keep valid fields and skip malformed entries", function(assert)
-	local doc = testing.createDoc({})
+	local doc = OrionTesting.createDoc({})
 	doc.suggestions = json.object({
 		createdAt = "2026-10-04T00:00:00Z",
 		groups = {
@@ -31,7 +31,7 @@ test.case("stored groups keep valid fields and skip malformed entries", function
 end)
 
 test.case("stored suggestions are empty before any were saved", function(assert)
-	local result = getStored(testing.createDoc({}))
+	local result = getStored(OrionTesting.createDoc({}))
 	assert.eq(result.createdAt, nil)
 	assert.eq(#result.groups, 0)
 end)

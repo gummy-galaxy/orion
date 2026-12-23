@@ -1,7 +1,7 @@
-local orionCommon = require("@workspace/orion-common/src")
+local OrionCommon = require("@workspace/orion-common/src")
 local serializeFailure = require("@root/output/serializeFailure")
 
-local getErrorText = orionCommon.getErrorText
+local getErrorText = OrionCommon.getErrorText
 
 -- Whether the arguments ask for JSON, read before parsing so a failure to parse
 -- them still prints JSON.

@@ -1,10 +1,10 @@
 local json = require("@std/json")
 local net = require("@lute/net/server")
 
-local orionStorage = require("@workspace/orion-storage/src")
+local OrionStorage = require("@workspace/orion-storage/src")
 
-local getWorkspaces = orionStorage.getWorkspaces
-local isValidWorkspace = orionStorage.isValidWorkspace
+local getWorkspaces = OrionStorage.getWorkspaces
+local isValidWorkspace = OrionStorage.isValidWorkspace
 
 export type Response = { status: number, body: string, headers: { [string]: string } }
 

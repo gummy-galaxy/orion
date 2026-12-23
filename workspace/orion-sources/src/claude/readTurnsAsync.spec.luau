@@ -1,18 +1,18 @@
 local fs = require("@std/fs")
 local test = require("@std/test")
 
-local orionCommon = require("@workspace/orion-common/src")
+local OrionCommon = require("@workspace/orion-common/src")
+local OrionTesting = require("@workspace/orion-testing/src")
 local readTurnsAsync = require("@root/claude/readTurnsAsync")
-local testing = require("@workspace/orion-testing/src")
 
-type Source = orionCommon.Source
+type Source = OrionCommon.Source
 
 test.case("a session's last turns read from its transcript, and an unknown id reads nothing", function(assert)
-	local dir = testing.directory("claude-turns")
-	local id = testing.writeClaudeFixture(dir, { branch = "agent/fix", stop = "end_turn" })
+	local dir = OrionTesting.directory("claude-turns")
+	local id = OrionTesting.writeClaudeFixture(dir, { branch = "agent/fix", stop = "end_turn" })
 	local source: Source = { id = "claude", kind = "claude", dir = dir }
 	local run = function()
-		return testing.result(false, "")
+		return OrionTesting.result(false, "")
 	end
 	local turns = readTurnsAsync(source, run, id, 1)
 

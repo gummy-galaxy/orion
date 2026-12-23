@@ -1,16 +1,16 @@
 local json = require("@std/json")
 
-local orionCanvas = require("@workspace/orion-canvas/src")
-local orionCommon = require("@workspace/orion-common/src")
+local OrionCanvas = require("@workspace/orion-canvas/src")
+local OrionCommon = require("@workspace/orion-common/src")
 
-local findRepository = orionCanvas.findRepository
-local getKeyRepo = orionCanvas.getKeyRepo
-local getMovedUrl = orionCanvas.getMovedUrl
-local getRefs = orionCanvas.getRefs
-local isSameRef = orionCanvas.isSameRef
+local findRepository = OrionCanvas.findRepository
+local getKeyRepo = OrionCanvas.getKeyRepo
+local getMovedUrl = OrionCanvas.getMovedUrl
+local getRefs = OrionCanvas.getRefs
+local isSameRef = OrionCanvas.isSameRef
 
-type Doc = orionCommon.Doc
-type Ref = orionCommon.Ref
+type Doc = OrionCommon.Doc
+type Ref = OrionCommon.Ref
 
 export type Move = { from: string, to: string }
 

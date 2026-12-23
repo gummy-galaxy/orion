@@ -3,15 +3,15 @@ local json = require("@std/json")
 local path = require("@std/path")
 local test = require("@std/test")
 
-local orionCanvas = require("@workspace/orion-canvas/src")
-local orionStorage = require("@workspace/orion-storage/src")
-local testing = require("@workspace/orion-testing/src")
+local OrionCanvas = require("@workspace/orion-canvas/src")
+local OrionStorage = require("@workspace/orion-storage/src")
+local OrionTesting = require("@workspace/orion-testing/src")
 
-local findItem = orionCanvas.findItem
-local loadDoc = orionStorage.loadDoc
+local findItem = OrionCanvas.findItem
+local loadDoc = OrionStorage.loadDoc
 
 test.case("media commands insert validated images and list the selected workspace", function(assert)
-	local root, run = testing.createHarness("insert-image")
+	local root, run = OrionTesting.createHarness("insert-image")
 	local source = path.join(root, "sample.bin")
 	local bytes = string.char(137, 80, 78, 71, 13, 10, 26, 10) .. "image bytes"
 	fs.writeStringToFile(source, bytes)

@@ -1,14 +1,14 @@
 local test = require("@std/test")
 
+local OrionCanvas = require("@workspace/orion-canvas/src")
+local OrionCommon = require("@workspace/orion-common/src")
 local adapterTypes = require("@root/types")
 local getAdapter = require("@root/getAdapter")
-local orionCanvas = require("@workspace/orion-canvas/src")
-local orionCommon = require("@workspace/orion-common/src")
 
-local refForms = orionCanvas.refForms
-local resolveRef = orionCanvas.resolveRef
+local refForms = OrionCanvas.refForms
+local resolveRef = OrionCanvas.resolveRef
 
-type Source = orionCommon.Source
+type Source = OrionCommon.Source
 type SourceVerbs = adapterTypes.SourceVerbs
 
 local SOURCES: { Source } = {

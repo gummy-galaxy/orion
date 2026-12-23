@@ -25,12 +25,12 @@
 ]]
 local process = require("@std/process")
 
+local OrionCommon = require("@workspace/orion-common/src")
 local generateDocs = require("@self/docs")
 local generateGeometry = require("@self/geometry")
 local generateTelemetry = require("@self/telemetry")
-local orionCommon = require("@workspace/orion-common/src")
 
-local runScript = orionCommon.runScript
+local runScript = OrionCommon.runScript
 
 local GENERATORS: { [string]: (checkOnly: boolean) -> boolean } = {
 	docs = generateDocs,

@@ -1,12 +1,12 @@
+local OrionCommon = require("@workspace/orion-common/src")
 local getItem = require("@root/items/getItem")
 local getRefs = require("@root/refs/getRefs")
 local isGroup = require("@root/groups/isGroup")
-local orionCommon = require("@workspace/orion-common/src")
 local refreshItemKind = require("@root/items/refreshItemKind")
 local removeRef = require("@root/refs/removeRef")
 
-type Doc = orionCommon.Doc
-type Item = orionCommon.Item
+type Doc = OrionCommon.Doc
+type Item = OrionCommon.Item
 
 -- Takes a ref off an item. A kind narrows the match when the same key could
 -- name an issue and a pull request.

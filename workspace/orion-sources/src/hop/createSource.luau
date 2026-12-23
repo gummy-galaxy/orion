@@ -1,9 +1,9 @@
+local OrionCommon = require("@workspace/orion-common/src")
 local checkOptions = require("@root/checkOptions")
 local getOne = require("@root/getOne")
-local orionCommon = require("@workspace/orion-common/src")
 local parseCommand = require("@root/parseCommand")
 
-type Source = orionCommon.Source
+type Source = OrionCommon.Source
 
 -- The command is nil when it's left out, since hop runs `hop` from the PATH by
 -- default.

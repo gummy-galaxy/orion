@@ -2,12 +2,12 @@ local fs = require("@std/fs")
 local net = require("@std/net")
 local path = require("@std/path")
 
-local orionCommon = require("@workspace/orion-common/src")
+local OrionCommon = require("@workspace/orion-common/src")
 local readRuntime = require("@root/runtime/readRuntime")
 local removeRuntime = require("@root/runtime/removeRuntime")
 
-local fileNames = orionCommon.fileNames
-local isProcessAlive = orionCommon.isProcessAlive
+local fileNames = OrionCommon.fileNames
+local isProcessAlive = OrionCommon.isProcessAlive
 
 type Runtime = readRuntime.Runtime
 

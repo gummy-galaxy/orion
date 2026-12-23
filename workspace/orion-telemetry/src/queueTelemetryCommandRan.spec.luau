@@ -1,12 +1,12 @@
 local test = require("@std/test")
 
+local OrionCommon = require("@workspace/orion-common/src")
+local OrionTesting = require("@workspace/orion-testing/src")
 local drainTelemetryQueue = require("@root/drainTelemetryQueue")
-local orionCommon = require("@workspace/orion-common/src")
 local queueTelemetryCommandRan = require("@root/queueTelemetryCommandRan")
-local testing = require("@workspace/orion-testing/src")
 local writeTelemetryConsent = require("@root/writeTelemetryConsent")
 
-local getBuild = orionCommon.getBuild
+local getBuild = OrionCommon.getBuild
 
 local NOW = "2026-10-30T12:00:00Z"
 local RELEASE = getBuild("e87813e")
@@ -14,7 +14,7 @@ local RUN: queueTelemetryCommandRan.Run =
 	{ command = "card set", flags = "--json,--status", durationMs = 42, exitCode = 0 }
 
 test.case("a finished command is queued with its name, flags, time, and terminal", function(assert)
-	local root = testing.directory("command-ran")
+	local root = OrionTesting.directory("command-ran")
 	writeTelemetryConsent(root, true)
 
 	queueTelemetryCommandRan(root, RUN, {
@@ -37,7 +37,7 @@ test.case("a finished command is queued with its name, flags, time, and terminal
 end)
 
 test.case("without a way to ask the terminal, interactive is left out", function(assert)
-	local root = testing.directory("command-ran-unknown-terminal")
+	local root = OrionTesting.directory("command-ran-unknown-terminal")
 	writeTelemetryConsent(root, true)
 
 	queueTelemetryCommandRan(root, RUN, {
@@ -52,7 +52,7 @@ test.case("without a way to ask the terminal, interactive is left out", function
 end)
 
 test.case("a machine that isn't sharing never asks the terminal", function(assert)
-	local root = testing.directory("command-ran-off")
+	local root = OrionTesting.directory("command-ran-off")
 	local asked = false
 
 	queueTelemetryCommandRan(root, RUN, {

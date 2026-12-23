@@ -3,16 +3,16 @@ local json = require("@std/json")
 local path = require("@std/path")
 local test = require("@std/test")
 
-local orionSources = require("@workspace/orion-sources/src")
-local orionStorage = require("@workspace/orion-storage/src")
-local testing = require("@workspace/orion-testing/src")
+local OrionSources = require("@workspace/orion-sources/src")
+local OrionStorage = require("@workspace/orion-storage/src")
+local OrionTesting = require("@workspace/orion-testing/src")
 
-local getWorkspaceDir = orionStorage.getWorkspaceDir
-local loadDoc = orionStorage.loadDoc
-local readSourceCommands = orionSources.readSourceCommands
+local getWorkspaceDir = OrionStorage.getWorkspaceDir
+local loadDoc = OrionStorage.loadDoc
+local readSourceCommands = OrionSources.readSourceCommands
 
 test.case("source commands validate and persist configuration", function(assert)
-	local dir, run = testing.createHarness("sources")
+	local dir, run = OrionTesting.createHarness("sources")
 	run({
 		"source",
 		"add",
@@ -47,7 +47,7 @@ test.case("source commands validate and persist configuration", function(assert)
 end)
 
 test.case("a source's command stays on this machine, out of the canvas's files", function(assert)
-	local dir, run = testing.createHarness("source-commands")
+	local dir, run = OrionTesting.createHarness("source-commands")
 	run({ "canvas", "create", "alpha" })
 	run({ "source", "add", "jira", "--command", [[ ["acli","jira","workitem","search","--json"] ]] })
 	run({ "source", "add", "hop", "--command", [[ ["/opt/bin/hop"] ]], "--canvas", "alpha" })
@@ -67,7 +67,7 @@ test.case("a source's command stays on this machine, out of the canvas's files",
 end)
 
 test.case("adding a source again sets this machine's command and keeps its other settings", function(assert)
-	local dir, run = testing.createHarness("source-readd")
+	local dir, run = OrionTesting.createHarness("source-readd")
 	run({
 		"source",
 		"add",
@@ -92,7 +92,7 @@ test.case("adding a source again sets this machine's command and keeps its other
 end)
 
 test.case("sources stay in their selected workspace", function(assert)
-	local root, run, setWorkspace = testing.createHarness("source-workspaces")
+	local root, run, setWorkspace = OrionTesting.createHarness("source-workspaces")
 	run({ "canvas", "create", "alpha" })
 	run({ "canvas", "create", "beta" })
 	run({ "source", "add", "hop", "--canvas", "alpha", "--id", "hop-alpha" })
@@ -113,7 +113,7 @@ test.case("sources stay in their selected workspace", function(assert)
 end)
 
 test.case("source add takes only the options that apply to its kind", function(assert)
-	local dir, run = testing.createHarness("source-kind-options")
+	local dir, run = OrionTesting.createHarness("source-kind-options")
 	assert.throwsWith("Unknown argument: owners", function()
 		run({ "source", "add", "jira", "--owners", "Roblox", "--command", [[ ["acli","jira","workitem","search"] ]] })
 	end)

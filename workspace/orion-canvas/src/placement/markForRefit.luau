@@ -1,6 +1,6 @@
-local orionCommon = require("@workspace/orion-common/src")
+local OrionCommon = require("@workspace/orion-common/src")
 
-type Item = orionCommon.Item
+type Item = OrionCommon.Item
 
 -- Asks the app to tidy a group whose members changed. A pending marker already
 -- places it, so it is kept, and a custom group is left as the user arranged it.

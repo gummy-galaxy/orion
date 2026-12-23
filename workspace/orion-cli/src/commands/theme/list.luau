@@ -1,11 +1,11 @@
 local cli = require("@batteries/cli")
 local json = require("@std/json")
 
+local OrionCanvas = require("@workspace/orion-canvas/src")
 local context = require("@root/context")
-local orionCanvas = require("@workspace/orion-canvas/src")
 
-local checkThemeFile = orionCanvas.checkThemeFile
-local readThemeFiles = orionCanvas.readThemeFiles
+local checkThemeFile = OrionCanvas.checkThemeFile
+local readThemeFiles = OrionCanvas.readThemeFiles
 
 type Command = context.Command
 type Context = context.Context

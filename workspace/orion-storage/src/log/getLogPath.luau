@@ -1,8 +1,8 @@
 local path = require("@std/path")
 
-local orionCommon = require("@workspace/orion-common/src")
+local OrionCommon = require("@workspace/orion-common/src")
 
-local fileNames = orionCommon.fileNames
+local fileNames = OrionCommon.fileNames
 
 local function getLogPath(dir: string): string
 	return tostring(path.join(dir, fileNames.log))

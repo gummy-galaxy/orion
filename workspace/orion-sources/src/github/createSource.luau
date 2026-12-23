@@ -1,8 +1,8 @@
+local OrionCommon = require("@workspace/orion-common/src")
 local checkOptions = require("@root/checkOptions")
 local getOne = require("@root/getOne")
-local orionCommon = require("@workspace/orion-common/src")
 
-type Source = orionCommon.Source
+type Source = OrionCommon.Source
 
 local NAME = "^[%w_.%-]+$"
 local HOST = "^[%w%.%-]+$"

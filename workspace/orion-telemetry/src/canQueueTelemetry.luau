@@ -1,10 +1,10 @@
+local OrionCommon = require("@workspace/orion-common/src")
 local getTelemetryQuietReason = require("@root/getTelemetryQuietReason")
 local getTelemetryStatus = require("@root/getTelemetryStatus")
-local orionCommon = require("@workspace/orion-common/src")
 
-local getBuild = orionCommon.getBuild
+local getBuild = OrionCommon.getBuild
 
-type Build = orionCommon.Build
+type Build = OrionCommon.Build
 
 -- Whether events may be queued: the machine opted in, with no override, and
 -- this isn't a dev build, perf run, or CI. Callers that do extra work to build

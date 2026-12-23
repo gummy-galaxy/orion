@@ -1,8 +1,8 @@
+local OrionCommon = require("@workspace/orion-common/src")
 local getGroup = require("@root/groups/getGroup")
 local markForRefit = require("@root/placement/markForRefit")
-local orionCommon = require("@workspace/orion-common/src")
 
-type Doc = orionCommon.Doc
+type Doc = OrionCommon.Doc
 
 -- Removes a group and hands its items to the group that held it, keeping them
 -- where they are on the canvas.

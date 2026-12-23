@@ -1,6 +1,6 @@
-local orionCommon = require("@workspace/orion-common/src")
+local OrionCommon = require("@workspace/orion-common/src")
 
-type Ref = orionCommon.Ref
+type Ref = OrionCommon.Ref
 
 -- Identifies a ref the way findRef matches it: its kind and a case-insensitive
 -- key.

@@ -1,9 +1,9 @@
 local json = require("@std/json")
 
+local OrionCommon = require("@workspace/orion-common/src")
 local decodeDocObject = require("@root/files/decodeDocObject")
-local orionCommon = require("@workspace/orion-common/src")
 
-type Doc = orionCommon.Doc
+type Doc = OrionCommon.Doc
 
 -- Reads a whole canvas saved as one JSON file, such as a backup, into a
 -- document.

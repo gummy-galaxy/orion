@@ -1,16 +1,16 @@
 local test = require("@std/test")
 
+local OrionCanvas = require("@workspace/orion-canvas/src")
+local OrionTesting = require("@workspace/orion-testing/src")
 local githubTypes = require("@root/github/types")
-local orionCanvas = require("@workspace/orion-canvas/src")
 local setPullRef = require("@root/github/pulls/setPullRef")
-local testing = require("@workspace/orion-testing/src")
 
-local findRef = orionCanvas.findRef
+local findRef = OrionCanvas.findRef
 
 type PullState = githubTypes.PullState
 
 test.case("setPullRef records source status and branch details", function(assert)
-	local item = testing.task("a", "A", "todo")
+	local item = OrionTesting.task("a", "A", "todo")
 	local pull: PullState = {
 		owner = "Vocksel",
 		name = "Orion",
@@ -41,8 +41,8 @@ test.case("setPullRef records source status and branch details", function(assert
 end)
 
 test.case("setPullRef gives an existing ref its repository's id", function(assert)
-	local item = testing.task("a", "A", "todo")
-	local pull = testing.pull("OPEN")
+	local item = OrionTesting.task("a", "A", "todo")
+	local pull = OrionTesting.pull("OPEN")
 	setPullRef(item, pull, "github", "vocksel", "now")
 	local ref = findRef(item, "pull")
 	assert.eq(ref and ref.id, nil)

@@ -1,23 +1,23 @@
 local json = require("@std/json")
 
+local OrionCanvas = require("@workspace/orion-canvas/src")
+local OrionCommon = require("@workspace/orion-common/src")
 local adapterTypes = require("@root/types")
 local findBranch = require("@root/findBranch")
 local getUnix = require("@root/getUnix")
 local ingestTypes = require("@root/ingest/types")
-local orionCanvas = require("@workspace/orion-canvas/src")
-local orionCommon = require("@workspace/orion-common/src")
 
-local findRef = orionCanvas.findRef
+local findRef = OrionCanvas.findRef
 
 type AgentVerbs = adapterTypes.AgentVerbs
 type Record = adapterTypes.Record
 type Context = adapterTypes.Context
 type Session = adapterTypes.Session
 type SessionCache = ingestTypes.SessionCache
-type Doc = orionCommon.Doc
-type Item = orionCommon.Item
-type Source = orionCommon.Source
-type CommandRunner = orionCommon.CommandRunner
+type Doc = OrionCommon.Doc
+type Item = OrionCommon.Item
+type Source = OrionCommon.Source
+type CommandRunner = OrionCommon.CommandRunner
 
 local LOOKBACK_DAYS = 21
 

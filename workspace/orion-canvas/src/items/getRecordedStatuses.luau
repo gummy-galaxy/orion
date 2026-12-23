@@ -1,8 +1,8 @@
-local orionCommon = require("@workspace/orion-common/src")
+local OrionCommon = require("@workspace/orion-common/src")
 
-local getStringField = orionCommon.getStringField
+local getStringField = OrionCommon.getStringField
 
-type Doc = orionCommon.Doc
+type Doc = OrionCommon.Doc
 
 -- The recorded status of every card, read before a write so markCelebrations
 -- can see what changed.

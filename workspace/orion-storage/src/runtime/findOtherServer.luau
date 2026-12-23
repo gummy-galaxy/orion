@@ -4,11 +4,11 @@ local net = require("@std/net")
 local path = require("@std/path")
 local process = require("@std/process")
 
-local orionCommon = require("@workspace/orion-common/src")
+local OrionCommon = require("@workspace/orion-common/src")
 
-local fileNames = orionCommon.fileNames
-local getVersion = orionCommon.getVersion
-local isProcessAlive = orionCommon.isProcessAlive
+local fileNames = OrionCommon.fileNames
+local getVersion = OrionCommon.getVersion
+local isProcessAlive = OrionCommon.isProcessAlive
 
 export type Server = {
 	pid: number,

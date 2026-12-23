@@ -1,18 +1,18 @@
 local json = require("@std/json")
 local test = require("@std/test")
 
+local OrionCanvas = require("@workspace/orion-canvas/src")
+local OrionTesting = require("@workspace/orion-testing/src")
 local applyRepositories = require("@root/github/repositories/applyRepositories")
-local orionCanvas = require("@workspace/orion-canvas/src")
-local testing = require("@workspace/orion-testing/src")
 
-local getRefs = orionCanvas.getRefs
+local getRefs = OrionCanvas.getRefs
 
 local function card(id: string, refs: { json.Object }): any
-	return testing.task(id, id, "active", nil, json.object({ refs = refs }))
+	return OrionTesting.task(id, id, "active", nil, json.object({ refs = refs }))
 end
 
 test.case("refs with no id take their repository's id, and the directory records its name", function(assert)
-	local doc = testing.createDoc({
+	local doc = OrionTesting.createDoc({
 		card("a", {
 			json.object({ source = "github", kind = "pull", key = "vocksel/orion#12" }),
 			json.object({ source = "hop", kind = "branch", key = "Vocksel/Orion@agent/fix" }),
@@ -40,7 +40,7 @@ test.case("refs with no id take their repository's id, and the directory records
 end)
 
 test.case("Enterprise repositories keep their host in ids and the directory", function(assert)
-	local doc = testing.createDoc({
+	local doc = OrionTesting.createDoc({
 		card("a", { json.object({ source = "github", kind = "pull", key = "ghe.example.com/team/app#4" }) }),
 	})
 

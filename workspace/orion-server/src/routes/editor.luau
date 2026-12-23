@@ -1,13 +1,13 @@
 local json = require("@std/json")
 local net = require("@lute/net/server")
 
-local orionCommon = require("@workspace/orion-common/src")
+local OrionCommon = require("@workspace/orion-common/src")
 local shared = require("@root/routes/shared")
 
-local getStringField = orionCommon.getStringField
-local runCommand = orionCommon.command
+local getStringField = OrionCommon.getStringField
+local runCommand = OrionCommon.command
 
-type CommandRunner = orionCommon.CommandRunner
+type CommandRunner = OrionCommon.CommandRunner
 
 local editor = {}
 

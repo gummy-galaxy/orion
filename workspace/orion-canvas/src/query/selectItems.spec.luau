@@ -1,12 +1,12 @@
 local test = require("@std/test")
 
+local OrionTesting = require("@workspace/orion-testing/src")
 local selectItems = require("@root/query/selectItems")
-local testing = require("@workspace/orion-testing/src")
 
 test.case("selection keeps document order and excludes done cards unless asked", function(assert)
-	local doc = testing.createDoc({
-		testing.task("first", "First", "done", nil, { repo = "orion" }),
-		testing.task("second", "Second", "todo", nil, { repo = "orion" }),
+	local doc = OrionTesting.createDoc({
+		OrionTesting.task("first", "First", "done", nil, { repo = "orion" }),
+		OrionTesting.task("second", "Second", "todo", nil, { repo = "orion" }),
 	})
 	local expression = [[repo = "orion"]]
 	local open = selectItems(doc, expression, false)

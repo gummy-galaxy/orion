@@ -1,16 +1,16 @@
+local OrionCanvas = require("@workspace/orion-canvas/src")
+local OrionCommon = require("@workspace/orion-common/src")
 local adapterTypes = require("@root/types")
 local ingestTypes = require("@root/ingest/types")
-local orionCanvas = require("@workspace/orion-canvas/src")
-local orionCommon = require("@workspace/orion-common/src")
 
-local findRef = orionCanvas.findRef
-local getGithubKey = orionCanvas.getGithubKey
-local linkItems = orionCanvas.linkItems
+local findRef = OrionCanvas.findRef
+local getGithubKey = OrionCanvas.getGithubKey
+local linkItems = OrionCanvas.linkItems
 
 type Record = adapterTypes.Record
 type SourceReport = ingestTypes.SourceReport
-type Doc = orionCommon.Doc
-type Item = orionCommon.Item
+type Doc = OrionCommon.Doc
+type Item = OrionCommon.Item
 
 local function linkMentions(doc: Doc, entries: { { record: Record, item: Item, report: SourceReport } })
 	local function findIssue(key: string): Item?

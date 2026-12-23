@@ -1,16 +1,16 @@
 local json = require("@std/json")
 local test = require("@std/test")
 
+local OrionCommon = require("@workspace/orion-common/src")
+local OrionTesting = require("@workspace/orion-testing/src")
 local githubTypes = require("@root/github/types")
-local orionCommon = require("@workspace/orion-common/src")
-local testing = require("@workspace/orion-testing/src")
 local trackCheckSnoozes = require("@root/github/checks/trackCheckSnoozes")
 
 type Fetched = githubTypes.Fetched
 type PullState = githubTypes.PullState
 
-local function card(id: string, number: number): orionCommon.Item
-	return testing.task(
+local function card(id: string, number: number): OrionCommon.Item
+	return OrionTesting.task(
 		id,
 		id,
 		"review",
@@ -57,14 +57,14 @@ local function fetched(pulls: { PullState }): Fetched
 	return { pulls = byKey, checked = {}, authored = {}, viewer = "vocksel", failures = {} }
 end
 
-local function snoozeDocs(doc: orionCommon.Doc, untilTime: string?)
-	local snooze: orionCommon.CheckSnooze =
+local function snoozeDocs(doc: OrionCommon.Doc, untilTime: string?)
+	local snooze: OrionCommon.CheckSnooze =
 		{ repo = "vocksel/orion", name = "docs", untilTime = untilTime, at = "2026-10-13T00:00:00Z", passed = {} }
 	table.insert(doc.settings.checkSnoozes, snooze)
 end
 
 test.case("a snooze records each card the job has since passed on and keeps hiding the rest", function(assert)
-	local doc = testing.createDoc({ card("a", 1), card("b", 2) })
+	local doc = OrionTesting.createDoc({ card("a", 1), card("b", 2) })
 	snoozeDocs(doc)
 	trackCheckSnoozes(
 		doc,
@@ -80,7 +80,7 @@ test.case("a snooze records each card the job has since passed on and keeps hidi
 end)
 
 test.case("a snooze ends once no card is hiding the job's failure", function(assert)
-	local doc = testing.createDoc({ card("a", 1), card("b", 2) })
+	local doc = OrionTesting.createDoc({ card("a", 1), card("b", 2) })
 	snoozeDocs(doc)
 	trackCheckSnoozes(
 		doc,
@@ -99,7 +99,7 @@ test.case("a snooze ends once no card is hiding the job's failure", function(ass
 end)
 
 test.case("a card where the job is still running hasn't passed it yet", function(assert)
-	local doc = testing.createDoc({ card("a", 1), card("b", 2) })
+	local doc = OrionTesting.createDoc({ card("a", 1), card("b", 2) })
 	snoozeDocs(doc)
 	trackCheckSnoozes(
 		doc,
@@ -114,7 +114,7 @@ test.case("a card where the job is still running hasn't passed it yet", function
 end)
 
 test.case("a timed snooze ends at its time whatever the job does", function(assert)
-	local doc = testing.createDoc({ card("a", 1) })
+	local doc = OrionTesting.createDoc({ card("a", 1) })
 	snoozeDocs(doc, "2026-10-13T02:00:00Z")
 	local failing = fetched({
 		pull(1, { checks = "FAILURE", failedChecks = { { name = "docs", optional = false } }, passedChecks = {} }),
@@ -128,7 +128,7 @@ test.case("a timed snooze ends at its time whatever the job does", function(asse
 end)
 
 test.case("a snooze stays when the refresh couldn't fetch every card", function(assert)
-	local doc = testing.createDoc({ card("a", 1), card("b", 2) })
+	local doc = OrionTesting.createDoc({ card("a", 1), card("b", 2) })
 	snoozeDocs(doc)
 	local partial = fetched({ pull(1, { checks = "SUCCESS" }) })
 	partial.failures = { "vocksel/orion#2: gh: HTTP 502" }

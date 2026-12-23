@@ -1,11 +1,11 @@
 local json = require("@std/json")
 local test = require("@std/test")
 
+local OrionTesting = require("@workspace/orion-testing/src")
 local getRefs = require("@root/refs/getRefs")
-local testing = require("@workspace/orion-testing/src")
 
 test.case("getRefs skips malformed entries", function(assert)
-	local item = testing.task("a", "A", "todo", nil, {
+	local item = OrionTesting.task("a", "A", "todo", nil, {
 		refs = {
 			json.object({ source = "jira", kind = "issue", key = "ORN-1" }),
 			json.object({ source = "jira", kind = "issue" }),
@@ -19,7 +19,7 @@ test.case("getRefs skips malformed entries", function(assert)
 end)
 
 test.case("getRefs keeps a string id and skips a ref with any other id", function(assert)
-	local item = testing.task(
+	local item = OrionTesting.task(
 		"a",
 		"A",
 		"todo",
@@ -37,7 +37,7 @@ test.case("getRefs keeps a string id and skips a ref with any other id", functio
 end)
 
 test.case("getRefs keeps refs of any kind", function(assert)
-	local item = testing.task("a", "A", "todo", nil, {
+	local item = OrionTesting.task("a", "A", "todo", nil, {
 		refs = { json.object({ source = "claude", kind = "session", key = "Fix the bug", id = "claude:1" }) },
 	})
 	assert.eq(getRefs(item)[1].kind, "session")

@@ -1,16 +1,16 @@
 local json = require("@std/json")
 
+local OrionCanvas = require("@workspace/orion-canvas/src")
+local OrionCommon = require("@workspace/orion-common/src")
 local encodeStableJson = require("@root/files/encodeStableJson")
 local getEntryFields = require("@root/files/getEntryFields")
 local getEntryFileName = require("@root/files/getEntryFileName")
-local orionCanvas = require("@workspace/orion-canvas/src")
-local orionCommon = require("@workspace/orion-common/src")
 local storeTypes = require("@root/types")
 
-local assignOrderKeys = orionCommon.assignOrderKeys
-local fileNames = orionCommon.fileNames
-local getStringField = orionCommon.getStringField
-local sameValue = orionCanvas.sameValue
+local assignOrderKeys = OrionCommon.assignOrderKeys
+local fileNames = OrionCommon.fileNames
+local getStringField = OrionCommon.getStringField
+local sameValue = OrionCanvas.sameValue
 
 type CanvasSnapshot = storeTypes.CanvasSnapshot
 

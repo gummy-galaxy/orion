@@ -1,9 +1,9 @@
+local OrionCommon = require("@workspace/orion-common/src")
 local adapterTypes = require("@root/types")
-local orionCommon = require("@workspace/orion-common/src")
 
 export type Entry = {
 	input: string,
-	resolved: orionCommon.ResolvedRef?,
+	resolved: OrionCommon.ResolvedRef?,
 	record: adapterTypes.Record?,
 	error: string?,
 }
@@ -22,7 +22,7 @@ export type Outcome = {
 -- card that hasn't been added yet.
 export type CardLookup = {
 	status: string,
-	item: orionCommon.Item,
+	item: OrionCommon.Item,
 }
 
 export type Report = {

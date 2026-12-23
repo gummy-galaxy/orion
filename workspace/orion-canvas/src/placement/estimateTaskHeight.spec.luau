@@ -1,17 +1,17 @@
 local test = require("@std/test")
 
+local OrionCommon = require("@workspace/orion-common/src")
+local OrionTesting = require("@workspace/orion-testing/src")
 local estimateTaskHeight = require("@root/placement/estimateTaskHeight")
-local orionCommon = require("@workspace/orion-common/src")
-local testing = require("@workspace/orion-testing/src")
 
-local geometry = orionCommon.geometry
+local geometry = OrionCommon.geometry
 
 local function note(label: string)
-	return testing.task("n", label, "todo", nil, { itemKind = "note" })
+	return OrionTesting.task("n", label, "todo", nil, { itemKind = "note" })
 end
 
 test.case("estimateTaskHeight keeps work cards at the card height", function(assert)
-	local card = testing.task("a", string.rep("A long label ", 40), "todo")
+	local card = OrionTesting.task("a", string.rep("A long label ", 40), "todo")
 	assert.eq(estimateTaskHeight(card), geometry.TASK_HEIGHT)
 end)
 
@@ -32,7 +32,7 @@ test.case("estimateTaskHeight wraps long text between words and stops at the mos
 end)
 
 test.case("estimateTaskHeight makes room for a component's description and shape", function(assert)
-	local component = testing.task("c", "Server", "todo", nil, { itemKind = "component" })
+	local component = OrionTesting.task("c", "Server", "todo", nil, { itemKind = "component" })
 	assert.eq(estimateTaskHeight(component), geometry.TASK_HEIGHT)
 
 	component.data.note = string.rep("Answers requests from the app. ", 6)

@@ -1,15 +1,15 @@
 local fs = require("@std/fs")
 local test = require("@std/test")
 
+local OrionTesting = require("@workspace/orion-testing/src")
 local appendLog = require("@root/log/appendLog")
 local getLogPath = require("@root/log/getLogPath")
 local readLog = require("@root/log/readLog")
-local testing = require("@workspace/orion-testing/src")
 local writeDoc = require("@root/canvases/writeDoc")
 
 test.case("skips an append that never finished and refuses a damaged line", function(assert)
-	local dir = testing.directory("log-damaged")
-	writeDoc(dir, testing.createDoc({ testing.task("a", "Card", "todo") }))
+	local dir = OrionTesting.directory("log-damaged")
+	writeDoc(dir, OrionTesting.createDoc({ OrionTesting.task("a", "Card", "todo") }))
 	appendLog(dir, function()
 		return {
 			id = "log-1",

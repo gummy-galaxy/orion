@@ -1,6 +1,6 @@
-local orionCommon = require("@workspace/orion-common/src")
+local OrionCommon = require("@workspace/orion-common/src")
 
-local geometry = orionCommon.geometry
+local geometry = OrionCommon.geometry
 
 -- A header is Markdown with layout HTML, kept short enough to read in the band
 -- under a group's title.

@@ -1,15 +1,15 @@
 local json = require("@std/json")
 local test = require("@std/test")
 
+local OrionCommon = require("@workspace/orion-common/src")
+local OrionTesting = require("@workspace/orion-testing/src")
 local getSnoozedFacts = require("@root/refs/getSnoozedFacts")
-local orionCommon = require("@workspace/orion-common/src")
-local testing = require("@workspace/orion-testing/src")
 
-type CheckSnooze = orionCommon.CheckSnooze
+type CheckSnooze = OrionCommon.CheckSnooze
 
 local NOW = "2026-10-13T12:00:00Z"
 
-local function card(details: { [string]: any }, key: string?): orionCommon.Item
+local function card(details: { [string]: any }, key: string?): OrionCommon.Item
 	local recorded = json.object({
 		state = "OPEN",
 		draft = false,
@@ -25,7 +25,7 @@ local function card(details: { [string]: any }, key: string?): orionCommon.Item
 
 	local ref = json.object({ source = "github", kind = "pull", key = key or "vocksel/orion#12", details = recorded })
 
-	return testing.task("card", "Card", "review", nil, json.object({ refs = { ref } }))
+	return OrionTesting.task("card", "Card", "review", nil, json.object({ refs = { ref } }))
 end
 
 local function docs(overrides: { [string]: any }?): CheckSnooze

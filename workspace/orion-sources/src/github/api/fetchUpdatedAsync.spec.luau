@@ -1,8 +1,8 @@
 local test = require("@std/test")
 
+local OrionTesting = require("@workspace/orion-testing/src")
 local fetchUpdatedAsync = require("@root/github/api/fetchUpdatedAsync")
 local githubTypes = require("@root/github/types")
-local testing = require("@workspace/orion-testing/src")
 
 type Ref = githubTypes.Ref
 
@@ -16,7 +16,7 @@ test.case("fetch updated asks only for updatedAt, 100 pull requests to a query",
 	local queries: { string } = {}
 	local result = fetchUpdatedAsync(function(argv)
 		table.insert(queries, argv[#argv])
-		return testing.result(true, [[{"data":{"p1":{"pullRequest":{"updatedAt":"2026-10-18T15:53:33Z"}}}}]])
+		return OrionTesting.result(true, [[{"data":{"p1":{"pullRequest":{"updatedAt":"2026-10-18T15:53:33Z"}}}}]])
 	end, refs)
 
 	assert.eq(#queries, 2)

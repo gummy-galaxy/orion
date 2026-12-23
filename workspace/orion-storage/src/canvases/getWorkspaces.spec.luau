@@ -2,11 +2,11 @@ local fs = require("@std/fs")
 local path = require("@std/path")
 local test = require("@std/test")
 
+local OrionTesting = require("@workspace/orion-testing/src")
 local getWorkspaces = require("@root/canvases/getWorkspaces")
-local testing = require("@workspace/orion-testing/src")
 
 test.case("without a list file there's only the default workspace", function(assert)
-	local list = getWorkspaces(testing.directory("no-list"))
+	local list = getWorkspaces(OrionTesting.directory("no-list"))
 	assert.eq(list.active, "default")
 	assert.eq(#list.workspaces, 1)
 	assert.eq(list.workspaces[1].label, "Default")
@@ -14,7 +14,7 @@ test.case("without a list file there's only the default workspace", function(ass
 end)
 
 test.case("getWorkspaces reads labels, archived workspaces, and the active one", function(assert)
-	local root = testing.directory("list")
+	local root = OrionTesting.directory("list")
 	fs.createDirectory(root, { makeParents = true })
 	fs.writeStringToFile(
 		path.join(root, "canvases.json"),
@@ -31,7 +31,7 @@ test.case("getWorkspaces reads labels, archived workspaces, and the active one",
 end)
 
 test.case("getWorkspaces refuses a list that names a workspace twice or an unknown active one", function(assert)
-	local root = testing.directory("bad-list")
+	local root = OrionTesting.directory("bad-list")
 	local file = path.join(root, "canvases.json")
 	fs.createDirectory(root, { makeParents = true })
 

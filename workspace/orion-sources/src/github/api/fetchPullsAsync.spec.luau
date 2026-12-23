@@ -1,8 +1,8 @@
 local test = require("@std/test")
 
+local OrionTesting = require("@workspace/orion-testing/src")
 local fetchPullsAsync = require("@root/github/api/fetchPullsAsync")
 local githubTypes = require("@root/github/types")
-local testing = require("@workspace/orion-testing/src")
 
 type Ref = githubTypes.Ref
 
@@ -12,7 +12,7 @@ test.case("fetch batches pull requests into one GraphQL query", function(assert)
 	local found = fetchPullsAsync(function(argv)
 		calls += 1
 		query = argv[5]
-		return testing.result(
+		return OrionTesting.result(
 			true,
 			[[{"data":{"p1":{"pullRequest":{"number":658,"title":"Report release health","url":"u","state":"OPEN",]]
 				.. [["baseRefName":"main","headRefName":"feature/a","isDraft":false,]]
@@ -46,7 +46,7 @@ end)
 test.case("fetch rejects repository names that would break the query", function(assert)
 	assert.throws(function()
 		fetchPullsAsync(function()
-			return testing.result(true, "{}")
+			return OrionTesting.result(true, "{}")
 		end, { { owner = 'x") { evil }', name = "y", number = 1 } })
 	end)
 end)
@@ -69,10 +69,10 @@ test.case("fetch halves a batch that times out and keeps the halves that pass", 
 		table.insert(sizes, size)
 
 		if query:find("number: 1)", 1, true) then
-			return testing.result(false, "", "gh: HTTP 502")
+			return OrionTesting.result(false, "", "gh: HTTP 502")
 		end
 
-		return testing.result(true, [[{"data":{}}]])
+		return OrionTesting.result(true, [[{"data":{}}]])
 	end, refsTo(4))
 
 	assert.eq(sizes[1], 4)
@@ -89,7 +89,7 @@ test.case("fetch reports a failure that isn't a timeout without retrying", funct
 	local calls = 0
 	local found = fetchPullsAsync(function()
 		calls += 1
-		return testing.result(false, "", "gh: HTTP 401")
+		return OrionTesting.result(false, "", "gh: HTTP 401")
 	end, refsTo(30))
 
 	assert.eq(calls, 2)

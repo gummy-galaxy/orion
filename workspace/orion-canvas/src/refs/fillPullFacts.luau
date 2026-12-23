@@ -1,8 +1,8 @@
+local OrionCommon = require("@workspace/orion-common/src")
 local getRefs = require("@root/refs/getRefs")
-local orionCommon = require("@workspace/orion-common/src")
 local setPullFacts = require("@root/refs/setPullFacts")
 
-type Item = orionCommon.Item
+type Item = OrionCommon.Item
 
 -- Gives pull request refs recorded before refs carried source-neutral facts the
 -- facts their details support. A refresh sets them on open pull requests, but

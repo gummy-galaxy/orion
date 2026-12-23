@@ -1,11 +1,11 @@
 local cli = require("@batteries/cli")
 
+local OrionCommon = require("@workspace/orion-common/src")
 local addArgument = require("@root/arguments/addArgument")
 local appendEmptyValue = require("@root/arguments/appendEmptyValue")
 local noteStyle = require("@root/output/noteStyle")
-local orionCommon = require("@workspace/orion-common/src")
 
-local fieldValues = orionCommon.fieldValues
+local fieldValues = OrionCommon.fieldValues
 
 -- Item fields, which cards take. Groups take their own, set with group set.
 -- Changing a card can clear who, shape, color, and note with an empty value, so

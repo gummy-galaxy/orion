@@ -20,11 +20,11 @@ local fs = require("@std/fs")
 local process = require("@std/process")
 local time = require("@std/time")
 
+local OrionCommon = require("@workspace/orion-common/src")
 local findMutations = require("@repository/.lute/lib/mutation/findMutations")
 local mutationTypes = require("@repository/.lute/lib/mutation/types")
-local orionCommon = require("@workspace/orion-common/src")
 
-local runScript = orionCommon.runScript
+local runScript = OrionCommon.runScript
 
 type Mutation = mutationTypes.Mutation
 type Outcome = mutationTypes.Outcome

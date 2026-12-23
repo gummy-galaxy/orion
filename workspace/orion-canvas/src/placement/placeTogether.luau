@@ -1,8 +1,8 @@
+local OrionCommon = require("@workspace/orion-common/src")
 local findItem = require("@root/items/findItem")
 local findPlacement = require("@root/placement/findPlacement")
-local orionCommon = require("@workspace/orion-common/src")
 
-type Doc = orionCommon.Doc
+type Doc = OrionCommon.Doc
 
 -- Places items added together once all their links are known, in the order
 -- given. Each one sees only the items placed before it, so a chain added in one

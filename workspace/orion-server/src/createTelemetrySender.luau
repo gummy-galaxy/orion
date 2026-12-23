@@ -1,24 +1,24 @@
 local archivist = require("@lpm/Archivist@v0.3.1")
 local task = require("@std/task")
 
-local orionCommon = require("@workspace/orion-common/src")
-local orionTelemetry = require("@workspace/orion-telemetry/src")
+local OrionCommon = require("@workspace/orion-common/src")
+local OrionTelemetry = require("@workspace/orion-telemetry/src")
 
-local appendTelemetryQueue = orionTelemetry.appendTelemetryQueue
-local drainTelemetryQueue = orionTelemetry.drainTelemetryQueue
-local formatTimestamp = orionCommon.formatTimestamp
-local getBuild = orionCommon.getBuild
-local getTelemetryConfigAsync = orionTelemetry.getTelemetryConfigAsync
-local getTelemetryEndpoint = orionTelemetry.getTelemetryEndpoint
-local getTelemetryQuietReason = orionTelemetry.getTelemetryQuietReason
-local getTelemetryStatus = orionTelemetry.getTelemetryStatus
-local sendTelemetryBatchAsync = orionTelemetry.sendTelemetryBatchAsync
-local splitTelemetryBatches = orionTelemetry.splitTelemetryBatches
-local telemetryConstants = orionTelemetry.constants
+local appendTelemetryQueue = OrionTelemetry.appendTelemetryQueue
+local drainTelemetryQueue = OrionTelemetry.drainTelemetryQueue
+local formatTimestamp = OrionCommon.formatTimestamp
+local getBuild = OrionCommon.getBuild
+local getTelemetryConfigAsync = OrionTelemetry.getTelemetryConfigAsync
+local getTelemetryEndpoint = OrionTelemetry.getTelemetryEndpoint
+local getTelemetryQuietReason = OrionTelemetry.getTelemetryQuietReason
+local getTelemetryStatus = OrionTelemetry.getTelemetryStatus
+local sendTelemetryBatchAsync = OrionTelemetry.sendTelemetryBatchAsync
+local splitTelemetryBatches = OrionTelemetry.splitTelemetryBatches
+local telemetryConstants = OrionTelemetry.constants
 
-type Build = orionCommon.Build
-type QueuedEvent = orionTelemetry.QueuedEvent
-type TelemetryConfig = orionTelemetry.TelemetryConfig
+type Build = OrionCommon.Build
+type QueuedEvent = OrionTelemetry.QueuedEvent
+type TelemetryConfig = OrionTelemetry.TelemetryConfig
 
 local logger = archivist.getLogger("orion.telemetry")
 

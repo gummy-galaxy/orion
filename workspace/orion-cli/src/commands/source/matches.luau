@@ -1,13 +1,13 @@
 local cli = require("@batteries/cli")
 local json = require("@std/json")
 
+local OrionCanvas = require("@workspace/orion-canvas/src")
+local OrionStorage = require("@workspace/orion-storage/src")
 local context = require("@root/context")
-local orionCanvas = require("@workspace/orion-canvas/src")
-local orionStorage = require("@workspace/orion-storage/src")
 
-local findItem = orionCanvas.findItem
-local getLabel = orionCanvas.getLabel
-local loadDoc = orionStorage.loadDoc
+local findItem = OrionCanvas.findItem
+local getLabel = OrionCanvas.getLabel
+local loadDoc = OrionStorage.loadDoc
 
 type Command = context.Command
 type Context = context.Context

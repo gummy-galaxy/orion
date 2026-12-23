@@ -6,21 +6,21 @@ local process = require("@std/process")
 local syntax = require("@std/syntax")
 local system = require("@std/system")
 
-local orionCli = require("@workspace/orion-cli/src")
-local orionCommon = require("@workspace/orion-common/src")
-local orionSources = require("@workspace/orion-sources/src")
-local orionStorage = require("@workspace/orion-storage/src")
+local OrionCLI = require("@workspace/orion-cli/src")
+local OrionCommon = require("@workspace/orion-common/src")
+local OrionSources = require("@workspace/orion-sources/src")
+local OrionStorage = require("@workspace/orion-storage/src")
 
-local cli = orionCli
-local encodeStableJson = orionStorage.encodeStableJson
-local ensureDirectory = orionCommon.ensureDirectory
-local readCanvasFiles = orionStorage.readCanvasFiles
-local writeCanvasFiles = orionStorage.writeCanvasFiles
-local writeDoc = orionStorage.writeDoc
+local cli = OrionCLI
+local encodeStableJson = OrionStorage.encodeStableJson
+local ensureDirectory = OrionCommon.ensureDirectory
+local readCanvasFiles = OrionStorage.readCanvasFiles
+local writeCanvasFiles = OrionStorage.writeCanvasFiles
+local writeDoc = OrionStorage.writeDoc
 
-type Doc = orionCommon.Doc
-type Item = orionCommon.Item
-type PullState = orionSources.PullState
+type Doc = OrionCommon.Doc
+type Item = OrionCommon.Item
+type PullState = OrionSources.PullState
 
 local CLAUDE_SESSION = "0b6c3a9e-1111-4222-8333-944455556666"
 
@@ -125,14 +125,14 @@ function testing.isRandomId(id: unknown): boolean
 		and id:match("^%x%x%x%x%x%x%x%x%-%x%x%x%x%-4%x%x%x%-%x%x%x%x%-%x%x%x%x%x%x%x%x%x%x%x%x$") ~= nil
 end
 
-function testing.result(succeeded: boolean, stdout: string, stderr: string?): orionCommon.CommandResult
+function testing.result(succeeded: boolean, stdout: string, stderr: string?): OrionCommon.CommandResult
 	return { ok = succeeded, exitCode = if succeeded then 0 else 1, stdout = stdout, stderr = stderr or "" }
 end
 
 function testing.run(
 	dir: string,
 	args: { string },
-	runner: orionCommon.CommandRunner?,
+	runner: OrionCommon.CommandRunner?,
 	now: string?,
 	workspace: string?
 ): string
@@ -184,7 +184,7 @@ function testing.createHarness(name: string)
 		workspace = canvas
 	end
 
-	local function run(args: { string }, runner: orionCommon.CommandRunner?)
+	local function run(args: { string }, runner: OrionCommon.CommandRunner?)
 		return testing.run(dir, args, runner, nil, workspace)
 	end
 

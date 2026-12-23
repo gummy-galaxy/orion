@@ -1,10 +1,10 @@
+local OrionCommon = require("@workspace/orion-common/src")
 local getItem = require("@root/items/getItem")
 local isWork = require("@root/items/isWork")
-local orionCommon = require("@workspace/orion-common/src")
 
-local getStringField = orionCommon.getStringField
+local getStringField = OrionCommon.getStringField
 
-type Doc = orionCommon.Doc
+type Doc = OrionCommon.Doc
 
 -- Closes out a card finished in the app, so it lands its Done stamp at once
 -- instead of waiting. Unlike closeChain, the waiting cards chained to it keep

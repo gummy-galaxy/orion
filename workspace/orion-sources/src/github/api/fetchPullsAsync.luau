@@ -1,13 +1,13 @@
+local OrionCommon = require("@workspace/orion-common/src")
 local getKey = require("@root/github/refs/getKey")
 local getPullFields = require("@root/github/pulls/getPullFields")
 local githubTypes = require("@root/github/types")
-local orionCommon = require("@workspace/orion-common/src")
 local parsePull = require("@root/github/pulls/parsePull")
 local queryPullsAsync = require("@root/github/api/queryPullsAsync")
 
 type Ref = githubTypes.Ref
 type PullResult = githubTypes.PullResult
-type CommandRunner = orionCommon.CommandRunner
+type CommandRunner = OrionCommon.CommandRunner
 
 local BATCH_SIZE = 25
 

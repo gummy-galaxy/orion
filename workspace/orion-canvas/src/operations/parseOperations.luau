@@ -1,10 +1,10 @@
 local json = require("@std/json")
 
+local OrionCommon = require("@workspace/orion-common/src")
 local operationTypes = require("@root/operations/types")
-local orionCommon = require("@workspace/orion-common/src")
 
-local getErrorText = orionCommon.getErrorText
-local getStringField = orionCommon.getStringField
+local getErrorText = OrionCommon.getErrorText
+local getStringField = OrionCommon.getStringField
 
 type Operation = operationTypes.Operation
 

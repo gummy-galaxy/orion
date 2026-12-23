@@ -1,17 +1,17 @@
 local json = require("@std/json")
 local test = require("@std/test")
 
+local OrionCommon = require("@workspace/orion-common/src")
+local OrionSources = require("@workspace/orion-sources/src")
+local OrionStorage = require("@workspace/orion-storage/src")
+local OrionTesting = require("@workspace/orion-testing/src")
 local cli = require("@root")
-local orionCommon = require("@workspace/orion-common/src")
-local orionSources = require("@workspace/orion-sources/src")
-local orionStorage = require("@workspace/orion-storage/src")
-local testing = require("@workspace/orion-testing/src")
 
-local loadDoc = orionStorage.loadDoc
-local setSourceCommand = orionSources.setSourceCommand
-local writeDoc = orionStorage.writeDoc
+local loadDoc = OrionStorage.loadDoc
+local setSourceCommand = OrionSources.setSourceCommand
+local writeDoc = OrionStorage.writeDoc
 
-type Source = orionCommon.Source
+type Source = OrionCommon.Source
 
 local NOW = "2026-10-04T00:00:00Z"
 local ISSUE_URL = "https://github.com/vocksel/orion/issues/91"
@@ -22,31 +22,31 @@ local JIRA: Source = {
 	browse = "https://jira.example.com/browse",
 }
 
-local function githubRunner(argv: { string }): orionCommon.CommandResult
+local function githubRunner(argv: { string }): OrionCommon.CommandResult
 	local query = argv[#argv]
 	if query:find("pullRequest(number: 251)", 1, true) then
-		return testing.result(
+		return OrionTesting.result(
 			true,
 			'{"data": {"p1": {"pullRequest": {"title": "Add --ref",'
 				.. ' "url": "https://github.com/vocksel/orion/pull/251"}}}}'
 		)
 	end
-	return testing.result(
+	return OrionTesting.result(
 		true,
 		'{"data": {"p1": {"issue": {"title": "Import a list of sources",'
 			.. ' "url": "https://github.com/vocksel/orion/issues/91"}}}}'
 	)
 end
 
-local function unreachableRunner(): orionCommon.CommandResult
+local function unreachableRunner(): OrionCommon.CommandResult
 	error("no lookup should run")
 end
 
 -- Runs the command expecting it to fail; returns whether it succeeded and the
 -- failure text.
-local function runFailing(dir: string, args: { string }, runner: orionCommon.CommandRunner): (boolean, string)
+local function runFailing(dir: string, args: { string }, runner: OrionCommon.CommandRunner): (boolean, string)
 	local ok, failure = pcall(function()
-		testing.run(dir, args, runner, NOW)
+		OrionTesting.run(dir, args, runner, NOW)
 	end)
 	return ok, tostring(failure)
 end
@@ -56,10 +56,10 @@ local function parseJson(output: string): json.Object
 end
 
 test.case("an issue URL adds a card with its GitHub title, repo, and ref", function(assert)
-	local dir = testing.directory("import-issue")
-	writeDoc(dir, testing.createDoc({}))
+	local dir = OrionTesting.directory("import-issue")
+	writeDoc(dir, OrionTesting.createDoc({}))
 
-	local report = parseJson(testing.run(dir, { "card", "import", ISSUE_URL, "--json" }, githubRunner, NOW))
+	local report = parseJson(OrionTesting.run(dir, { "card", "import", ISSUE_URL, "--json" }, githubRunner, NOW))
 	assert.eq(report.added, 1)
 	assert.eq(report.failed, 0)
 	assert.eq(report.revision, 1)
@@ -78,10 +78,10 @@ test.case("an issue URL adds a card with its GitHub title, repo, and ref", funct
 end)
 
 test.case("a pull request URL adds a pull request card", function(assert)
-	local dir = testing.directory("import-pull")
-	writeDoc(dir, testing.createDoc({}))
+	local dir = OrionTesting.directory("import-pull")
+	writeDoc(dir, OrionTesting.createDoc({}))
 
-	testing.run(dir, { "card", "import", PULL_URL }, githubRunner, NOW)
+	OrionTesting.run(dir, { "card", "import", PULL_URL }, githubRunner, NOW)
 
 	local item = loadDoc(dir).nodes[1]
 	assert.eq(item.data.label, "Add --ref")
@@ -90,15 +90,15 @@ test.case("a pull request URL adds a pull request card", function(assert)
 end)
 
 test.case("a ref already on the canvas is skipped without a lookup or a second card", function(assert)
-	local dir = testing.directory("import-existing")
-	local doc = testing.createDoc({
-		testing.task("kept", "Already tracked", "todo", nil, {
+	local dir = OrionTesting.directory("import-existing")
+	local doc = OrionTesting.createDoc({
+		OrionTesting.task("kept", "Already tracked", "todo", nil, {
 			refs = { { source = "github", kind = "issue", key = "vocksel/orion#91", url = ISSUE_URL } },
 		}),
 	})
 	writeDoc(dir, doc)
 
-	local report = parseJson(testing.run(dir, { "card", "import", ISSUE_URL, "--json" }, unreachableRunner, NOW))
+	local report = parseJson(OrionTesting.run(dir, { "card", "import", ISSUE_URL, "--json" }, unreachableRunner, NOW))
 	assert.eq(report.existing, 1)
 	assert.eq(report.added, 0)
 	assert.eq(report.revision, 0)
@@ -106,8 +106,8 @@ test.case("a ref already on the canvas is skipped without a lookup or a second c
 end)
 
 test.case("a bad ref or a missing one is reported, the rest are added, and the command fails", function(assert)
-	local dir = testing.directory("import-partial")
-	writeDoc(dir, testing.createDoc({}))
+	local dir = OrionTesting.directory("import-partial")
+	writeDoc(dir, OrionTesting.createDoc({}))
 
 	local ok, failure = runFailing(
 		dir,
@@ -123,8 +123,8 @@ test.case("a bad ref or a missing one is reported, the rest are added, and the c
 end)
 
 test.case("a failed ref still prints every outcome before the command fails", function(assert)
-	local dir = testing.directory("import-report")
-	writeDoc(dir, testing.createDoc({}))
+	local dir = OrionTesting.directory("import-report")
+	writeDoc(dir, OrionTesting.createDoc({}))
 
 	local printed: { string } = {}
 	local ok = pcall(function()
@@ -149,17 +149,17 @@ test.case("a failed ref still prints every outcome before the command fails", fu
 end)
 
 test.case("--group puts the new card inside the group", function(assert)
-	local dir = testing.directory("import-group")
-	writeDoc(dir, testing.createDoc({ testing.group("ws", "Release") }))
+	local dir = OrionTesting.directory("import-group")
+	writeDoc(dir, OrionTesting.createDoc({ OrionTesting.group("ws", "Release") }))
 
-	testing.run(dir, { "card", "import", ISSUE_URL, "--group", "ws" }, githubRunner, NOW)
+	OrionTesting.run(dir, { "card", "import", ISSUE_URL, "--group", "ws" }, githubRunner, NOW)
 
 	assert.eq(loadDoc(dir).nodes[2].parentId, "ws")
 end)
 
 test.case("--group must name a group", function(assert)
-	local dir = testing.directory("import-bad-group")
-	writeDoc(dir, testing.createDoc({ testing.task("one", "Item", "todo") }))
+	local dir = OrionTesting.directory("import-bad-group")
+	writeDoc(dir, OrionTesting.createDoc({ OrionTesting.task("one", "Item", "todo") }))
 
 	local ok, failure = runFailing(dir, { "card", "import", ISSUE_URL, "--group", "one" }, githubRunner)
 	assert.eq(ok, false)
@@ -168,10 +168,10 @@ test.case("--group must name a group", function(assert)
 end)
 
 test.case("--dry-run previews cards and writes nothing", function(assert)
-	local dir = testing.directory("import-dry-run")
-	writeDoc(dir, testing.createDoc({}))
+	local dir = OrionTesting.directory("import-dry-run")
+	writeDoc(dir, OrionTesting.createDoc({}))
 
-	local output = testing.run(dir, { "card", "import", ISSUE_URL, "--dry-run" }, githubRunner, NOW)
+	local output = OrionTesting.run(dir, { "card", "import", ISSUE_URL, "--dry-run" }, githubRunner, NOW)
 
 	assert.strContains(output, "Would add 1 card")
 	assert.strContains(output, "at revision 0")
@@ -180,8 +180,8 @@ test.case("--dry-run previews cards and writes nothing", function(assert)
 end)
 
 test.case("--if-revision refuses the write when the document has moved", function(assert)
-	local dir = testing.directory("import-if-revision")
-	writeDoc(dir, testing.createDoc({}))
+	local dir = OrionTesting.directory("import-if-revision")
+	writeDoc(dir, OrionTesting.createDoc({}))
 
 	local ok, failure = runFailing(dir, { "card", "import", ISSUE_URL, "--if-revision", "5" }, githubRunner)
 	assert.eq(ok, false)
@@ -190,15 +190,15 @@ test.case("--if-revision refuses the write when the document has moved", functio
 end)
 
 test.case("a configured Jira source imports a key from its results", function(assert)
-	local dir = testing.directory("import-jira")
-	local doc = testing.createDoc({})
+	local dir = OrionTesting.directory("import-jira")
+	local doc = OrionTesting.createDoc({})
 	doc.settings.sources = { JIRA }
 	writeDoc(dir, doc)
 	setSourceCommand(dir, "default", "jira", { "acli", "jira", "workitem", "search" })
 
-	local output = testing.run(dir, { "card", "import", "jira:ABC-9", "--json" }, function(argv)
+	local output = OrionTesting.run(dir, { "card", "import", "jira:ABC-9", "--json" }, function(argv)
 		assert.eq(argv[1], "acli")
-		return testing.result(true, '[{"key":"ABC-9","summary":"Ship","statusCategory":"new","type":"Task"}]')
+		return OrionTesting.result(true, '[{"key":"ABC-9","summary":"Ship","statusCategory":"new","type":"Task"}]')
 	end, NOW)
 
 	assert.eq(parseJson(output).added, 1)
@@ -212,14 +212,14 @@ test.case("a configured Jira source imports a key from its results", function(as
 end)
 
 test.case("a Jira key missing from the source's results fails with that reason", function(assert)
-	local dir = testing.directory("import-jira-missing")
-	local doc = testing.createDoc({})
+	local dir = OrionTesting.directory("import-jira-missing")
+	local doc = OrionTesting.createDoc({})
 	doc.settings.sources = { JIRA }
 	writeDoc(dir, doc)
 	setSourceCommand(dir, "default", "jira", { "acli", "jira", "workitem", "search" })
 
 	local ok, failure = runFailing(dir, { "card", "import", "jira:ABC-9" }, function()
-		return testing.result(true, "[]")
+		return OrionTesting.result(true, "[]")
 	end)
 
 	assert.eq(ok, false)
@@ -228,8 +228,8 @@ test.case("a Jira key missing from the source's results fails with that reason",
 end)
 
 test.case("a Jira source with no command on this machine says how to set one", function(assert)
-	local dir = testing.directory("import-jira-no-command")
-	local doc = testing.createDoc({})
+	local dir = OrionTesting.directory("import-jira-no-command")
+	local doc = OrionTesting.createDoc({})
 	doc.settings.sources = { JIRA }
 	writeDoc(dir, doc)
 

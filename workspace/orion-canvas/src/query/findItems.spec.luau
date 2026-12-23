@@ -1,17 +1,17 @@
 local json = require("@std/json")
 local test = require("@std/test")
 
+local OrionTesting = require("@workspace/orion-testing/src")
 local findItems = require("@root/query/findItems")
-local testing = require("@workspace/orion-testing/src")
 
 test.case("find ranks an exact label first, then label, ref, and note matches", function(assert)
-	local doc = testing.createDoc({
-		testing.task("note-match", "Plan the launch", "todo", nil, { note = "Confirm the release date" }),
-		testing.task("ref-match", "Fix the crash", "todo", nil, {
+	local doc = OrionTesting.createDoc({
+		OrionTesting.task("note-match", "Plan the launch", "todo", nil, { note = "Confirm the release date" }),
+		OrionTesting.task("ref-match", "Fix the crash", "todo", nil, {
 			refs = { json.object({ source = "github", kind = "pull", key = "vocksel/orion#303" }) },
 		}),
-		testing.task("contains", "Release the build", "todo"),
-		testing.task("exact", "Release", "todo"),
+		OrionTesting.task("contains", "Release the build", "todo"),
+		OrionTesting.task("exact", "Release", "todo"),
 	})
 	local result = findItems({ { name = "default", doc = doc } }, "release", 20)
 	assert.eq(result.total, 3)
@@ -25,8 +25,8 @@ test.case("find ranks an exact label first, then label, ref, and note matches", 
 end)
 
 test.case("find caps the hits but still reports the total, and keeps canvas order", function(assert)
-	local first = testing.createDoc({ testing.task("one", "Alpha item", "todo") })
-	local second = testing.createDoc({ testing.task("two", "Alpha second", "todo") })
+	local first = OrionTesting.createDoc({ OrionTesting.task("one", "Alpha item", "todo") })
+	local second = OrionTesting.createDoc({ OrionTesting.task("two", "Alpha second", "todo") })
 	local result = findItems({ { name = "a", doc = first }, { name = "b", doc = second } }, "alpha", 1)
 	assert.eq(result.total, 2)
 	assert.eq(#result.hits, 1)
@@ -35,9 +35,9 @@ test.case("find caps the hits but still reports the total, and keeps canvas orde
 end)
 
 test.case("find takes its text literally, quotes and backslashes included", function(assert)
-	local doc = testing.createDoc({
-		testing.task("quoted", [[Say "hi" to \ the team]], "todo"),
-		testing.task("plain", "Say hi", "todo"),
+	local doc = OrionTesting.createDoc({
+		OrionTesting.task("quoted", [[Say "hi" to \ the team]], "todo"),
+		OrionTesting.task("plain", "Say hi", "todo"),
 	})
 	local result = findItems({ { name = "default", doc = doc } }, [["hi" to \]], 20)
 	assert.eq(result.total, 1)

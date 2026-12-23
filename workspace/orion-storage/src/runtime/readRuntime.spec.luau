@@ -2,14 +2,14 @@ local fs = require("@std/fs")
 local path = require("@std/path")
 local test = require("@std/test")
 
-local orionCommon = require("@workspace/orion-common/src")
+local OrionCommon = require("@workspace/orion-common/src")
+local OrionTesting = require("@workspace/orion-testing/src")
 local readRuntime = require("@root/runtime/readRuntime")
-local testing = require("@workspace/orion-testing/src")
 
-local fileNames = orionCommon.fileNames
+local fileNames = OrionCommon.fileNames
 
 test.case("readRuntime ignores absent and malformed records", function(assert)
-	local root = testing.directory("runtime-read")
+	local root = OrionTesting.directory("runtime-read")
 	assert.eq(readRuntime(root), nil)
 	fs.createDirectory(root)
 	local file = path.join(root, fileNames.runtime)

@@ -5,16 +5,16 @@ local process = require("@std/process")
 local task = require("@std/task")
 local test = require("@std/test")
 
+local OrionCommon = require("@workspace/orion-common/src")
+local OrionStorage = require("@workspace/orion-storage/src")
+local OrionTesting = require("@workspace/orion-testing/src")
 local buildTools = require("@root/mcp/catalog/buildTools")
 local cli = require("@root")
-local orionCommon = require("@workspace/orion-common/src")
-local orionStorage = require("@workspace/orion-storage/src")
 local queueBehindLock = require("@root/mcp/server/queueBehindLock")
 local serve = require("@root/mcp/server/serve")
-local testing = require("@workspace/orion-testing/src")
 
-local fileNames = orionCommon.fileNames
-local loadDoc = orionStorage.loadDoc
+local fileNames = OrionCommon.fileNames
+local loadDoc = OrionStorage.loadDoc
 
 local need = assert
 local TOOLS = buildTools(cli.describe())
@@ -50,7 +50,7 @@ local function lockTimeout(dir: string): string
 end
 
 test.case("overlapping write calls wait behind another process's lock and all apply", function(assert)
-	local dir = testing.directory("mcp-queue-overlap")
+	local dir = OrionTesting.directory("mcp-queue-overlap")
 	local run = queueBehindLock(function(argv: { string }, write: (string) -> ())
 		cli.execute(argv, { dataDir = dir, write = write })
 	end)

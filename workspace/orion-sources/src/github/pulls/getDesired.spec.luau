@@ -1,9 +1,9 @@
 local test = require("@std/test")
 
+local OrionTesting = require("@workspace/orion-testing/src")
 local getDesired = require("@root/github/pulls/getDesired")
-local testing = require("@workspace/orion-testing/src")
 
-local pull = testing.pull
+local pull = OrionTesting.pull
 
 test.case("desired follows the pull request's state", function(assert)
 	assert.eq(getDesired(pull("MERGED"), "review", "review", "vocksel"), "done")

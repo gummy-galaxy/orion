@@ -1,10 +1,10 @@
 local json = require("@std/json")
 local test = require("@std/test")
 
-local orionCommon = require("@workspace/orion-common/src")
+local OrionCommon = require("@workspace/orion-common/src")
 local reportFailure = require("@root/output/reportFailure")
 
-local raiseFailure = orionCommon.raiseFailure
+local raiseFailure = OrionCommon.raiseFailure
 
 type Printed = { stdout: { string }, stderr: { string } }
 

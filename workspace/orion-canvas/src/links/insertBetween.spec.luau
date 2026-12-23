@@ -1,13 +1,14 @@
 local test = require("@std/test")
 
+local OrionTesting = require("@workspace/orion-testing/src")
 local insertBetween = require("@root/links/insertBetween")
-local testing = require("@workspace/orion-testing/src")
 
 test.case("insertBetween routes a link through an item and keeps its kind", function(assert)
-	local doc = testing.createDoc(
-		{ testing.task("a", "A", "todo"), testing.task("n", "N", "todo"), testing.task("b", "B", "todo") },
-		{ { "a", "b", "related" } }
-	)
+	local doc = OrionTesting.createDoc({
+		OrionTesting.task("a", "A", "todo"),
+		OrionTesting.task("n", "N", "todo"),
+		OrionTesting.task("b", "B", "todo"),
+	}, { { "a", "b", "related" } })
 	insertBetween(doc, "n", "a", "b")
 	assert.eq(#doc.links, 2)
 	assert.eq({ doc.links[1].from, doc.links[1].to, doc.links[1].kind }, { "a", "n", "related" })
@@ -15,11 +16,11 @@ test.case("insertBetween routes a link through an item and keeps its kind", func
 end)
 
 test.case("insertBetween refuses a missing link, a group, and the link's own ends", function(assert)
-	local doc = testing.createDoc({
-		testing.group("g", "Group"),
-		testing.task("a", "A", "todo"),
-		testing.task("n", "N", "todo"),
-		testing.task("b", "B", "todo"),
+	local doc = OrionTesting.createDoc({
+		OrionTesting.group("g", "Group"),
+		OrionTesting.task("a", "A", "todo"),
+		OrionTesting.task("n", "N", "todo"),
+		OrionTesting.task("b", "B", "todo"),
 	}, { { "a", "b" } })
 	assert.throwsWith('no link from "b" to "a"', function()
 		insertBetween(doc, "n", "b", "a")

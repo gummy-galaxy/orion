@@ -3,17 +3,17 @@ local fs = require("@std/fs")
 local json = require("@std/json")
 local path = require("@std/path")
 
+local OrionCommon = require("@workspace/orion-common/src")
 local indexStatements = require("@root/index/indexStatements")
 local joinCanvasFiles = require("@root/files/joinCanvasFiles")
 local openCanvasIndex = require("@root/index/openCanvasIndex")
-local orionCommon = require("@workspace/orion-common/src")
 local quoteSqlString = require("@root/index/quoteSqlString")
 local readSqliteValue = require("@root/index/readSqliteValue")
 local resolveCanvasFiles = require("@root/files/resolveCanvasFiles")
 local storeTypes = require("@root/types")
 
-local fileNames = orionCommon.fileNames
-local isOrderKey = orionCommon.isOrderKey
+local fileNames = OrionCommon.fileNames
+local isOrderKey = OrionCommon.isOrderKey
 
 type CanvasSnapshot = storeTypes.CanvasSnapshot
 type StoredEntry = storeTypes.StoredEntry

@@ -1,16 +1,16 @@
 local json = require("@std/json")
 
+local OrionCommon = require("@workspace/orion-common/src")
 local findRef = require("@root/refs/findRef")
 local getLabel = require("@root/items/getLabel")
 local getRefs = require("@root/refs/getRefs")
 local isWork = require("@root/items/isWork")
 local match = require("@root/query/match")
-local orionCommon = require("@workspace/orion-common/src")
 local suggestTypes = require("@root/suggestions/types")
 
-type Doc = orionCommon.Doc
-type Item = orionCommon.Item
-type CommandRunner = orionCommon.CommandRunner
+type Doc = OrionCommon.Doc
+type Item = OrionCommon.Item
+type CommandRunner = OrionCommon.CommandRunner
 type Group = suggestTypes.Group
 type Result = suggestTypes.Result
 
@@ -23,7 +23,7 @@ local function getField(item: Item, key: string): string?
 	return if type(value) == "string" then value else nil
 end
 
-local function getExternal(item: Item): (orionCommon.Ref?, json.Object?)
+local function getExternal(item: Item): (OrionCommon.Ref?, json.Object?)
 	for _, ref in getRefs(item) do
 		if ref.kind == "issue" and not ref.key:find("#", 1, true) then
 			return ref, ref.details

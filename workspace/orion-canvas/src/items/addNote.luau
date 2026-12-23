@@ -1,15 +1,15 @@
 local json = require("@std/json")
 
+local OrionCommon = require("@workspace/orion-common/src")
 local findPlacement = require("@root/placement/findPlacement")
 local getNeighborGroup = require("@root/groups/getNeighborGroup")
 local graphTypes = require("@root/types")
 local linkNeighbors = require("@root/links/linkNeighbors")
-local orionCommon = require("@workspace/orion-common/src")
 
-local createId = orionCommon.createId
+local createId = OrionCommon.createId
 
-type Doc = orionCommon.Doc
-type Item = orionCommon.Item
+type Doc = OrionCommon.Doc
+type Item = OrionCommon.Item
 type NoteOptions = graphTypes.NoteOptions
 
 -- Adds a note beside the items it links to. An existing link keeps its kind

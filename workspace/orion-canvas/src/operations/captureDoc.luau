@@ -1,10 +1,10 @@
+local OrionCommon = require("@workspace/orion-common/src")
 local copyValue = require("@root/operations/copyValue")
 local getRawValue = require("@root/operations/getRawValue")
 local linkKey = require("@root/operations/linkKey")
 local operationTypes = require("@root/operations/types")
-local orionCommon = require("@workspace/orion-common/src")
 
-type Doc = orionCommon.Doc
+type Doc = OrionCommon.Doc
 type Snapshot = operationTypes.Snapshot
 
 -- Copies every node and link as it is now, with its index, for `diffDocs` to

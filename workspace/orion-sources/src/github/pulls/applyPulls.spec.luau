@@ -1,21 +1,21 @@
 local json = require("@std/json")
 local test = require("@std/test")
 
+local OrionCanvas = require("@workspace/orion-canvas/src")
+local OrionCommon = require("@workspace/orion-common/src")
+local OrionTesting = require("@workspace/orion-testing/src")
 local applyPulls = require("@root/github/pulls/applyPulls")
 local getKey = require("@root/github/refs/getKey")
 local githubTypes = require("@root/github/types")
-local orionCanvas = require("@workspace/orion-canvas/src")
-local orionCommon = require("@workspace/orion-common/src")
-local testing = require("@workspace/orion-testing/src")
 
-local findRef = orionCanvas.findRef
-local setFields = orionCanvas.setFields
+local findRef = OrionCanvas.findRef
+local setFields = OrionCanvas.setFields
 
 type PullState = githubTypes.PullState
 type Fetched = githubTypes.Fetched
-type Doc = orionCommon.Doc
+type Doc = OrionCommon.Doc
 
-local pull = testing.pull
+local pull = OrionTesting.pull
 
 local function stackFixture(): (Doc, Fetched)
 	local parent = pull("OPEN")
@@ -23,12 +23,12 @@ local function stackFixture(): (Doc, Fetched)
 	child.number = 2
 	child.baseRefName = parent.headRefName
 	child.headRefName = "feature/b"
-	local doc = testing.createDoc({
-		testing.task("a", "Parent", "todo", nil, {
+	local doc = OrionTesting.createDoc({
+		OrionTesting.task("a", "Parent", "todo", nil, {
 			repo = "flipbook-labs/flipbook",
 			refs = { { source = "github", kind = "pull", key = "flipbook-labs/flipbook#1" } },
 		}),
-		testing.task("b", "Child", "todo", nil, {
+		OrionTesting.task("b", "Child", "todo", nil, {
 			repo = "flipbook-labs/flipbook",
 			refs = { { source = "github", kind = "pull", key = "flipbook-labs/flipbook#2" } },
 		}),
@@ -94,8 +94,8 @@ test.case("apply keeps a merged parent's stack link after the child is retargete
 end)
 
 test.case("apply stores unplaced authored pull requests with matches", function(assert)
-	local doc = testing.createDoc({
-		testing.task("dashboard", "Release health dashboard", "todo", nil, { repo = "flipbook-labs/flipbook" }),
+	local doc = OrionTesting.createDoc({
+		OrionTesting.task("dashboard", "Release health dashboard", "todo", nil, { repo = "flipbook-labs/flipbook" }),
 	})
 	local authored = pull("OPEN")
 	authored.number = 670
@@ -118,7 +118,7 @@ test.case("apply stores unplaced authored pull requests with matches", function(
 end)
 
 test.case("apply keeps authored pull requests to the workspace's GitHub sources", function(assert)
-	local doc = testing.createDoc({})
+	local doc = OrionTesting.createDoc({})
 	doc.settings.sources =
 		{ { id = "gh-vocksel", kind = "github", host = "github.com", owners = { "vocksel" }, include = { "orion" } } }
 	local inside = pull("OPEN")
@@ -142,13 +142,13 @@ test.case("apply keeps authored pull requests to the workspace's GitHub sources"
 end)
 
 test.case("apply updates statuses, and reports what's missing", function(assert)
-	local doc = testing.createDoc({
-		testing.task("a", "Mine", "active", nil, {
+	local doc = OrionTesting.createDoc({
+		OrionTesting.task("a", "Mine", "active", nil, {
 			repo = "flipbook-labs/flipbook",
 			refs = { { source = "github", kind = "pull", key = "flipbook-labs/flipbook#1" } },
 			who = "you",
 		}),
-		testing.task("b", "Gone", "todo", nil, {
+		OrionTesting.task("b", "Gone", "todo", nil, {
 			repo = "flipbook-labs/flipbook",
 			refs = { { source = "github", kind = "pull", key = "flipbook-labs/flipbook#2" } },
 		}),
@@ -164,7 +164,7 @@ test.case("apply updates statuses, and reports what's missing", function(assert)
 	assert.eq(#report.changes, 1)
 	assert.eq(report.changes[1].toStatus, "done")
 	assert.eq(report.missing[1], "b")
-	local recorded = (findRef(doc.nodes[1], "pull") :: orionCommon.Ref).details
+	local recorded = (findRef(doc.nodes[1], "pull") :: OrionCommon.Ref).details
 	assert.eq(recorded and recorded.checks, "SUCCESS")
 	assert.eq(recorded and recorded.additions, 12)
 end)
@@ -175,8 +175,8 @@ local function branchRef(key: string): json.Object
 	return json.object({ source = "hop", kind = "branch", key = key })
 end
 
-local function branchCard(id: string, label: string, status: string, refs: { json.Object }?): orionCommon.Item
-	return testing.task(id, label, status, nil, {
+local function branchCard(id: string, label: string, status: string, refs: { json.Object }?): OrionCommon.Item
+	return OrionTesting.task(id, label, status, nil, {
 		repo = "flipbook-labs/flipbook",
 		refs = refs or { branchRef(BRANCH) },
 	})
@@ -206,7 +206,7 @@ local function authoredOnly(authored: PullState): Fetched
 end
 
 test.case("a new pull request attaches to the one card recorded on its head branch", function(assert)
-	local doc = testing.createDoc({ branchCard("work", "Dashboard work", "todo") })
+	local doc = OrionTesting.createDoc({ branchCard("work", "Dashboard work", "todo") })
 	local report = applyPulls(doc, authoredOnly(pull("OPEN")), "2026-10-04T18:05:00Z")
 
 	assert.eq(#report.attached, 1)
@@ -215,14 +215,14 @@ test.case("a new pull request attaches to the one card recorded on its head bran
 	assert.eq(#unplacedOf(doc), 0)
 
 	local item = doc.nodes[1]
-	assert.eq((findRef(item, "pull") :: orionCommon.Ref).key, "flipbook-labs/flipbook#1")
+	assert.eq((findRef(item, "pull") :: OrionCommon.Ref).key, "flipbook-labs/flipbook#1")
 	assert.eq(item.data.itemKind, "pr")
 	assert.eq(item.data.status, "review")
 	assert.eq(report.changes[1].toStatus, "review")
 end)
 
 test.case("an attached pull request is tracked by the next sync instead of attached again", function(assert)
-	local doc = testing.createDoc({ branchCard("work", "Dashboard work", "todo") })
+	local doc = OrionTesting.createDoc({ branchCard("work", "Dashboard work", "todo") })
 	local authored = pull("OPEN")
 	applyPulls(doc, authoredOnly(authored), "2026-10-04T18:05:00Z")
 
@@ -236,8 +236,14 @@ test.case("an attached pull request is tracked by the next sync instead of attac
 end)
 
 test.case("a head branch no card records falls back to title matches", function(assert)
-	local doc = testing.createDoc({
-		testing.task("dashboard", "Add release health dashboard", "todo", nil, { repo = "flipbook-labs/flipbook" }),
+	local doc = OrionTesting.createDoc({
+		OrionTesting.task(
+			"dashboard",
+			"Add release health dashboard",
+			"todo",
+			nil,
+			{ repo = "flipbook-labs/flipbook" }
+		),
 		branchCard("other", "Unrelated work", "todo", { branchRef("flipbook-labs/flipbook@other") }),
 	})
 	local report = applyPulls(doc, authoredOnly(pull("OPEN")), "2026-10-04T18:05:00Z")
@@ -250,8 +256,8 @@ test.case("a head branch no card records falls back to title matches", function(
 end)
 
 test.case("a branch with the same name in another repository does not match", function(assert)
-	local doc = testing.createDoc({
-		testing.task("work", "Dashboard work", "todo", nil, {
+	local doc = OrionTesting.createDoc({
+		OrionTesting.task("work", "Dashboard work", "todo", nil, {
 			repo = "flipbook-labs/other",
 			refs = { branchRef("flipbook-labs/other@feature/a") },
 		}),
@@ -264,7 +270,7 @@ test.case("a branch with the same name in another repository does not match", fu
 end)
 
 test.case("two cards on one head branch leave the pull request unplaced and list both", function(assert)
-	local doc = testing.createDoc({
+	local doc = OrionTesting.createDoc({
 		branchCard("first", "Dashboard work", "todo"),
 		branchCard("second", "Dashboard follow-up", "active"),
 	})
@@ -291,7 +297,7 @@ test.case("cards that already track a pull request or are done are not branch ma
 		json.object({ source = "github", kind = "pull", key = "flipbook-labs/flipbook#9" }),
 	})
 	local finished = branchCard("finished", "Finished work", "done")
-	local doc = testing.createDoc({ tracking, finished })
+	local doc = OrionTesting.createDoc({ tracking, finished })
 	local report = applyPulls(doc, authoredOnly(pull("OPEN")), "2026-10-04T18:05:00Z")
 
 	assert.eq(#report.attached, 0)
@@ -300,7 +306,7 @@ test.case("cards that already track a pull request or are done are not branch ma
 end)
 
 test.case("a branch match attaches to its card", function(assert)
-	local doc = testing.createDoc({ branchCard("work", "Dashboard work", "todo") })
+	local doc = OrionTesting.createDoc({ branchCard("work", "Dashboard work", "todo") })
 	local report = applyPulls(doc, authoredOnly(pull("OPEN")), "2026-10-04T18:05:00Z")
 
 	assert.eq(#report.attached, 1)
@@ -308,8 +314,8 @@ test.case("a branch match attaches to its card", function(assert)
 end)
 
 local function trackedDoc(status: string, closedDeferral: boolean?): Doc
-	return testing.createDoc({
-		testing.task("a", "Work", status, nil, {
+	return OrionTesting.createDoc({
+		OrionTesting.task("a", "Work", status, nil, {
 			repo = "flipbook-labs/flipbook",
 			deferredByClosedPull = closedDeferral,
 			refs = { { source = "github", kind = "pull", key = "flipbook-labs/flipbook#1" } },
@@ -391,8 +397,8 @@ test.case("setting a status by hand takes over a refresh deferral", function(ass
 end)
 
 test.case("a card that wasn't fetched keeps its state and isn't reported missing", function(assert)
-	local doc = testing.createDoc({
-		testing.task("merged", "Merged", "done", nil, {
+	local doc = OrionTesting.createDoc({
+		OrionTesting.task("merged", "Merged", "done", nil, {
 			repo = "flipbook-labs/flipbook",
 			refs = { { source = "github", kind = "pull", key = "flipbook-labs/flipbook#1", status = "merged" } },
 		}),
@@ -412,7 +418,7 @@ test.case("a card that wasn't fetched keeps its state and isn't reported missing
 end)
 
 test.case("a branch match without its full state stays unplaced until it's fetched", function(assert)
-	local doc = testing.createDoc({ branchCard("work", "Dashboard work", "todo") })
+	local doc = OrionTesting.createDoc({ branchCard("work", "Dashboard work", "todo") })
 	local fetched = authoredOnly(pull("OPEN"))
 	fetched.pulls = {}
 	local report = applyPulls(doc, fetched, "2026-10-04T18:05:00Z")

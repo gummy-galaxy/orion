@@ -1,9 +1,9 @@
+local OrionCommon = require("@workspace/orion-common/src")
 local getRefs = require("@root/refs/getRefs")
 local isSameRef = require("@root/refs/isSameRef")
-local orionCommon = require("@workspace/orion-common/src")
 
-type Item = orionCommon.Item
-type Ref = orionCommon.Ref
+type Item = OrionCommon.Item
+type Ref = OrionCommon.Ref
 
 -- The ref on `item` that names the same work as `ref`, by `isSameRef`.
 local function findSameRef(item: Item, ref: Ref): Ref?

@@ -1,16 +1,16 @@
 local cli = require("@batteries/cli")
 local json = require("@std/json")
 
+local OrionStorage = require("@workspace/orion-storage/src")
 local addArgument = require("@root/arguments/addArgument")
 local context = require("@root/context")
-local orionStorage = require("@workspace/orion-storage/src")
 local parseLimit = require("@root/arguments/parseLimit")
 
-local encodeEntry = orionStorage.encodeEntry
-local formatEntry = orionStorage.formatEntry
-local getCardEntries = orionStorage.getCardEntries
-local newestFirst = orionStorage.newestFirst
-local readLog = orionStorage.readLog
+local encodeEntry = OrionStorage.encodeEntry
+local formatEntry = OrionStorage.formatEntry
+local getCardEntries = OrionStorage.getCardEntries
+local newestFirst = OrionStorage.newestFirst
+local readLog = OrionStorage.readLog
 
 type Command = context.Command
 type Context = context.Context

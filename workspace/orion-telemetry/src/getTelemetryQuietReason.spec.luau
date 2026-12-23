@@ -1,9 +1,9 @@
 local test = require("@std/test")
 
+local OrionCommon = require("@workspace/orion-common/src")
 local getTelemetryQuietReason = require("@root/getTelemetryQuietReason")
-local orionCommon = require("@workspace/orion-common/src")
 
-local getBuild = orionCommon.getBuild
+local getBuild = OrionCommon.getBuild
 
 local RELEASE = getBuild("e87813e")
 

@@ -4,7 +4,7 @@ local net = require("@lute/net/server")
 local path = require("@std/path")
 local test = require("@std/test")
 
-local testing = require("@workspace/orion-testing/src")
+local OrionTesting = require("@workspace/orion-testing/src")
 local themes = require("@root/routes/themes")
 
 local function createRequest(method: string): net.ReceivedRequest
@@ -22,7 +22,7 @@ local function decodeResponse(response): json.Object
 end
 
 test.case("GET lists theme files with their text", function(assert)
-	local root = testing.directory("routes-themes")
+	local root = OrionTesting.directory("routes-themes")
 	local folder = path.join(root, "themes")
 	fs.createDirectory(folder, { makeParents = true })
 	fs.writeStringToFile(path.join(folder, "dusk.json"), '{"name":"Dusk"}')
@@ -40,7 +40,7 @@ test.case("GET lists theme files with their text", function(assert)
 end)
 
 test.case("GET returns an empty list without a themes folder", function(assert)
-	local root = testing.directory("routes-themes-empty")
+	local root = OrionTesting.directory("routes-themes-empty")
 	fs.createDirectory(root, { makeParents = true })
 
 	local response = themes.handle(createRequest("GET"), root)
@@ -49,7 +49,7 @@ test.case("GET returns an empty list without a themes folder", function(assert)
 end)
 
 test.case("other methods are not allowed", function(assert)
-	local root = testing.directory("routes-themes-method")
+	local root = OrionTesting.directory("routes-themes-method")
 
 	assert.eq(themes.handle(createRequest("POST"), root).status, 405)
 	assert.eq(themes.handle(createRequest("DELETE"), root).status, 405)

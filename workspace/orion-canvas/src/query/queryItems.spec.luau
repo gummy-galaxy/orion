@@ -1,11 +1,11 @@
 local json = require("@std/json")
 local test = require("@std/test")
 
-local orionCommon = require("@workspace/orion-common/src")
+local OrionCommon = require("@workspace/orion-common/src")
+local OrionTesting = require("@workspace/orion-testing/src")
 local queryItems = require("@root/query/queryItems")
-local testing = require("@workspace/orion-testing/src")
 
-local function getIds(items: { orionCommon.Item }): string
+local function getIds(items: { OrionCommon.Item }): string
 	local ids: { string } = {}
 
 	for _, item in items do
@@ -21,13 +21,13 @@ local function pull(number: number): json.Object
 	})
 end
 
-local function createDoc(): orionCommon.Doc
-	return testing.createDoc({
-		testing.group("scope", "Scope"),
-		testing.task("nine", "beta", "todo", "scope", pull(9)),
-		testing.task("ten", "Alpha", "todo", "scope", pull(10)),
-		testing.task("loose", "gamma", "todo"),
-		testing.task("shipped", "Delta", "done", "scope", pull(2)),
+local function createDoc(): OrionCommon.Doc
+	return OrionTesting.createDoc({
+		OrionTesting.group("scope", "Scope"),
+		OrionTesting.task("nine", "beta", "todo", "scope", pull(9)),
+		OrionTesting.task("ten", "Alpha", "todo", "scope", pull(10)),
+		OrionTesting.task("loose", "gamma", "todo"),
+		OrionTesting.task("shipped", "Delta", "done", "scope", pull(2)),
 	})
 end
 
@@ -106,13 +106,13 @@ test.case("refuses offsets and limits that aren't whole numbers", function(asser
 end)
 
 test.case("sorts groups by their path and cards by their group's path", function(assert)
-	local doc = testing.createDoc({
-		testing.group("zeta", "Zeta"),
-		testing.group("alpha", "Alpha"),
-		testing.group("inner", "Inner", "zeta"),
-		testing.task("in-zeta", "One", "todo", "zeta"),
-		testing.task("in-inner", "Two", "todo", "inner"),
-		testing.task("in-alpha", "Three", "todo", "alpha"),
+	local doc = OrionTesting.createDoc({
+		OrionTesting.group("zeta", "Zeta"),
+		OrionTesting.group("alpha", "Alpha"),
+		OrionTesting.group("inner", "Inner", "zeta"),
+		OrionTesting.task("in-zeta", "One", "todo", "zeta"),
+		OrionTesting.task("in-inner", "Two", "todo", "inner"),
+		OrionTesting.task("in-alpha", "Three", "todo", "alpha"),
 	})
 	local result = queryItems(doc, { where = [[kind = "step"]], sort = { { field = "group", isDescending = false } } })
 	assert.eq(getIds(result.items), "in-alpha in-zeta in-inner")

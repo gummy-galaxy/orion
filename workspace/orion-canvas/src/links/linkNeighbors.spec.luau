@@ -1,12 +1,12 @@
 local test = require("@std/test")
 
+local OrionTesting = require("@workspace/orion-testing/src")
 local linkNeighbors = require("@root/links/linkNeighbors")
-local testing = require("@workspace/orion-testing/src")
 
-local task = testing.task
+local task = OrionTesting.task
 
 test.case("linkNeighbors splits an existing link and keeps its kind", function(assert)
-	local doc = testing.createDoc(
+	local doc = OrionTesting.createDoc(
 		{ task("a", "A", "todo"), task("n", "N", "todo"), task("b", "B", "todo") },
 		{ { "a", "b", "related" } }
 	)
@@ -17,7 +17,7 @@ test.case("linkNeighbors splits an existing link and keeps its kind", function(a
 end)
 
 test.case("linkNeighbors adds blocking links on each side it's given", function(assert)
-	local doc = testing.createDoc({ task("a", "A", "todo"), task("n", "N", "todo"), task("b", "B", "todo") })
+	local doc = OrionTesting.createDoc({ task("a", "A", "todo"), task("n", "N", "todo"), task("b", "B", "todo") })
 	linkNeighbors(doc, "n", "a", "b")
 	assert.eq(#doc.links, 2)
 	assert.eq(doc.links[1].from, "a")

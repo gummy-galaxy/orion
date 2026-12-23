@@ -1,18 +1,18 @@
 local json = require("@std/json")
 
+local OrionCanvas = require("@workspace/orion-canvas/src")
+local OrionCommon = require("@workspace/orion-common/src")
 local checkDataVersion = require("@root/transactions/checkDataVersion")
 local migrateImageCanvas = require("@root/migrations/migrateImageCanvas")
-local orionCanvas = require("@workspace/orion-canvas/src")
-local orionCommon = require("@workspace/orion-common/src")
 
-local fillPullFacts = orionCanvas.fillPullFacts
-local getStringField = orionCommon.getStringField
+local fillPullFacts = OrionCanvas.fillPullFacts
+local getStringField = OrionCommon.getStringField
 
-type CheckSnooze = orionCommon.CheckSnooze
-type Doc = orionCommon.Doc
-type Item = orionCommon.Item
-type Link = orionCommon.Link
-type Source = orionCommon.Source
+type CheckSnooze = OrionCommon.CheckSnooze
+type Doc = OrionCommon.Doc
+type Item = OrionCommon.Item
+type Link = OrionCommon.Link
+type Source = OrionCommon.Source
 
 local function asNumber(value: json.Value): number?
 	return if type(value) == "number" then value else nil

@@ -1,7 +1,7 @@
+local OrionCommon = require("@workspace/orion-common/src")
 local getRefs = require("@root/refs/getRefs")
-local orionCommon = require("@workspace/orion-common/src")
 
-type Item = orionCommon.Item
+type Item = OrionCommon.Item
 
 local function removeRef(item: Item, kind: string, key: string?)
 	local refs = getRefs(item)

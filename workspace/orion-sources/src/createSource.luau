@@ -1,7 +1,7 @@
+local OrionCommon = require("@workspace/orion-common/src")
 local getAdapter = require("@root/getAdapter")
-local orionCommon = require("@workspace/orion-common/src")
 
-type Source = orionCommon.Source
+type Source = OrionCommon.Source
 
 local ID = "^[a-z][a-z0-9%-]*$"
 

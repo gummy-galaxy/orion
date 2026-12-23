@@ -1,8 +1,8 @@
 local json = require("@std/json")
 
-local orionCommon = require("@workspace/orion-common/src")
+local OrionCommon = require("@workspace/orion-common/src")
 
-type CommandRunner = orionCommon.CommandRunner
+type CommandRunner = OrionCommon.CommandRunner
 
 -- gh can exit non-zero for a partially resolved GraphQL query while retaining
 -- usable data. A query that returns no data at all, as one that runs past

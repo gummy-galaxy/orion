@@ -1,10 +1,10 @@
 local test = require("@std/test")
 
+local OrionTesting = require("@workspace/orion-testing/src")
 local setLook = require("@root/items/setLook")
-local testing = require("@workspace/orion-testing/src")
 
 test.case("setLook sets and clears a component's shape and color", function(assert)
-	local component = testing.task("api", "API", "todo", nil, { itemKind = "component" })
+	local component = OrionTesting.task("api", "API", "todo", nil, { itemKind = "component" })
 	setLook(component, { shape = "store", color = "teal" })
 	assert.eq(component.data.shape, "store")
 	assert.eq(component.data.color, "teal")
@@ -14,7 +14,7 @@ test.case("setLook sets and clears a component's shape and color", function(asse
 end)
 
 test.case("setLook refuses a shape or color on work", function(assert)
-	local step = testing.task("a", "A", "todo")
+	local step = OrionTesting.task("a", "A", "todo")
 	setLook(step, {})
 	assert.throwsWith("only components take a shape", function()
 		setLook(step, { shape = "store" })

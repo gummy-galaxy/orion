@@ -1,9 +1,9 @@
 local json = require("@std/json")
 
+local OrionCommon = require("@workspace/orion-common/src")
 local copyValue = require("@root/operations/copyValue")
-local orionCommon = require("@workspace/orion-common/src")
 
-type Doc = orionCommon.Doc
+type Doc = OrionCommon.Doc
 
 -- Sets or clears a top-level value the CLI doesn't model. Clearing a value that
 -- was never set does nothing.

@@ -17,6 +17,7 @@ on:
       - "!workspace/orion-app/scripts/**"
       - .lute/report/init.luau
       - .lute/report/storybook.luau
+      - .lute/lib/github/**
       - .lute/lib/storybook/**
       - rokit.toml
       - .github/workflows/storybook.yml

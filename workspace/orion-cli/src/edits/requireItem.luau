@@ -1,10 +1,10 @@
-local orionCanvas = require("@workspace/orion-canvas/src")
-local orionCommon = require("@workspace/orion-common/src")
+local OrionCanvas = require("@workspace/orion-canvas/src")
+local OrionCommon = require("@workspace/orion-common/src")
 
-local getItem = orionCanvas.getItem
-local isGroup = orionCanvas.isGroup
+local getItem = OrionCanvas.getItem
+local isGroup = OrionCanvas.isGroup
 
-type Doc = orionCommon.Doc
+type Doc = OrionCommon.Doc
 
 -- Card commands take items and group commands take groups. Each names the other
 -- when it gets the wrong one.

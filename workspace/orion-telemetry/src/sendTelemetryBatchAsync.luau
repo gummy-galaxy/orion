@@ -1,12 +1,12 @@
 local json = require("@std/json")
 local net = require("@std/net")
 
-local orionCommon = require("@workspace/orion-common/src")
+local OrionCommon = require("@workspace/orion-common/src")
 local requestTelemetryAsync = require("@root/requestTelemetryAsync")
 local serializeTelemetryEvent = require("@root/serializeTelemetryEvent")
 local telemetryTypes = require("@root/types")
 
-type Build = orionCommon.Build
+type Build = OrionCommon.Build
 type QueuedEvent = telemetryTypes.QueuedEvent
 
 --[[

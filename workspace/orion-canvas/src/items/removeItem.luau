@@ -1,13 +1,13 @@
+local OrionCommon = require("@workspace/orion-common/src")
 local checkReconnect = require("@root/links/checkReconnect")
 local getItem = require("@root/items/getItem")
 local isGroup = require("@root/groups/isGroup")
 local isNote = require("@root/items/isNote")
 local linkItems = require("@root/links/linkItems")
-local orionCommon = require("@workspace/orion-common/src")
 local pruneEmptied = require("@root/groups/pruneEmptied")
 
-type Doc = orionCommon.Doc
-type Link = orionCommon.Link
+type Doc = OrionCommon.Doc
+type Link = OrionCommon.Link
 
 -- A note's incoming and outgoing links are reconnected so nothing loses its
 -- blocker.

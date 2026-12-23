@@ -5,8 +5,8 @@ local task = require("@std/task")
 local test = require("@std/test")
 local time = require("@std/time")
 
+local OrionTesting = require("@workspace/orion-testing/src")
 local runWithLock = require("@root/transactions/runWithLock")
-local testing = require("@workspace/orion-testing/src")
 
 local function leaveLock(dir: string, owner: string?, isOld: boolean)
 	local lockPath = path.join(dir, "orion.lock")
@@ -26,7 +26,7 @@ end
 local GONE_PROCESS_ID = 99999999
 
 test.case("runWithLock holds the lock while it runs and returns what the run returns", function(assert)
-	local dir = testing.directory("with-lock")
+	local dir = OrionTesting.directory("with-lock")
 	local result = runWithLock(dir, function()
 		assert.eq(fs.exists(path.join(dir, "orion.lock", "owner")), true)
 		return "ran"
@@ -37,7 +37,7 @@ test.case("runWithLock holds the lock while it runs and returns what the run ret
 end)
 
 test.case("runWithLock releases the lock and rethrows when the run fails", function(assert)
-	local dir = testing.directory("with-lock-failure")
+	local dir = OrionTesting.directory("with-lock-failure")
 	assert.throwsWith("nope", function()
 		runWithLock(dir, function(): nil
 			error("nope", 0)
@@ -48,7 +48,7 @@ test.case("runWithLock releases the lock and rethrows when the run fails", funct
 end)
 
 test.case("runWithLock reclaims a stale lock whose writer is gone", function(assert)
-	local dir = testing.directory("stale-owner")
+	local dir = OrionTesting.directory("stale-owner")
 	leaveLock(dir, `{GONE_PROCESS_ID} {os.time() - 60}`, false)
 
 	assert.eq(
@@ -61,7 +61,7 @@ test.case("runWithLock reclaims a stale lock whose writer is gone", function(ass
 end)
 
 test.case("runWithLock waits out a slow writer that still holds the lock", function(assert)
-	local dir = testing.directory("slow-owner")
+	local dir = OrionTesting.directory("slow-owner")
 	local didRun = false
 	leaveLock(dir, `{process.pid()} {os.time() - 60}`, false)
 
@@ -77,7 +77,7 @@ test.case("runWithLock waits out a slow writer that still holds the lock", funct
 end)
 
 test.case("runWithLock reclaims a lock held far past stale, since its process id may be reused", function(assert)
-	local dir = testing.directory("ancient-owner")
+	local dir = OrionTesting.directory("ancient-owner")
 	leaveLock(dir, `{process.pid()} {os.time() - 60 * 60}`, false)
 
 	assert.eq(
@@ -89,7 +89,7 @@ test.case("runWithLock reclaims a lock held far past stale, since its process id
 end)
 
 test.case("runWithLock waits on a fresh lock whose writer hasn't stamped it yet", function(assert)
-	local dir = testing.directory("fresh-ownerless")
+	local dir = OrionTesting.directory("fresh-ownerless")
 	local didRun = false
 	leaveLock(dir, nil, false)
 
@@ -104,7 +104,7 @@ test.case("runWithLock waits on a fresh lock whose writer hasn't stamped it yet"
 end)
 
 test.case("runWithLock reclaims an old lock left without an owner", function(assert)
-	local dir = testing.directory("ownerless")
+	local dir = OrionTesting.directory("ownerless")
 	leaveLock(dir, nil, true)
 
 	assert.eq(
@@ -117,7 +117,7 @@ test.case("runWithLock reclaims an old lock left without an owner", function(ass
 end)
 
 test.case("runWithLock reclaims an old lock with an unreadable owner stamp", function(assert)
-	local dir = testing.directory("blank-owner")
+	local dir = OrionTesting.directory("blank-owner")
 	leaveLock(dir, "", true)
 
 	assert.eq(
@@ -137,7 +137,7 @@ local function leaveTicket(dir: string, ticket: number, owner: string)
 end
 
 test.case("runWithLock waits for a writer that took a ticket before it", function(assert)
-	local dir = testing.directory("queued-behind")
+	local dir = OrionTesting.directory("queued-behind")
 	local ticketPath = leaveTicket(dir, 1, `{process.pid()} {os.time()}`)
 	local started = time.now()
 
@@ -157,7 +157,7 @@ test.case("runWithLock waits for a writer that took a ticket before it", functio
 end)
 
 test.case("runWithLock drops the ticket of a writer that crashed while waiting", function(assert)
-	local dir = testing.directory("crashed-waiter")
+	local dir = OrionTesting.directory("crashed-waiter")
 	local ticketPath = leaveTicket(dir, 1, `{GONE_PROCESS_ID} {os.time()}`)
 
 	assert.eq(
@@ -170,7 +170,7 @@ test.case("runWithLock drops the ticket of a writer that crashed while waiting",
 end)
 
 test.case("runWithLock times out behind a live writer whose turn never ends", function(assert)
-	local dir = testing.directory("stuck-ahead")
+	local dir = OrionTesting.directory("stuck-ahead")
 	local didRun = false
 	leaveTicket(dir, 1, `{process.pid()} {os.time()}`)
 

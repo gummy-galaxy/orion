@@ -1,6 +1,6 @@
-local orionCommon = require("@workspace/orion-common/src")
+local OrionCommon = require("@workspace/orion-common/src")
 
-type Ref = orionCommon.Ref
+type Ref = OrionCommon.Ref
 
 --[[
 	Whether two refs name the same work. Refs of one kind match by their

@@ -1,22 +1,22 @@
 local json = require("@std/json")
 local test = require("@std/test")
 
+local OrionCanvas = require("@workspace/orion-canvas/src")
+local OrionCommon = require("@workspace/orion-common/src")
+local OrionTesting = require("@workspace/orion-testing/src")
 local adapterTypes = require("@root/types")
 local collectSessionsAsync = require("@root/ingest/collectSessionsAsync")
 local ingestTypes = require("@root/ingest/types")
-local orionCanvas = require("@workspace/orion-canvas/src")
-local orionCommon = require("@workspace/orion-common/src")
 local placeRecords = require("@root/ingest/placeRecords")
-local testing = require("@workspace/orion-testing/src")
 
-local findRef = orionCanvas.findRef
+local findRef = OrionCanvas.findRef
 
 type AgentVerbs = adapterTypes.AgentVerbs
 type Record = adapterTypes.Record
 type Session = adapterTypes.Session
 type Result = ingestTypes.Result
-type Item = orionCommon.Item
-type Source = orionCommon.Source
+type Item = OrionCommon.Item
+type Source = OrionCommon.Source
 
 local NOW = "2026-10-18T12:00:00Z"
 local SOURCE: Source = { id = "other", kind = "other-agent" }
@@ -36,12 +36,12 @@ local function createAgent(sessions: { Session }): AgentVerbs
 end
 
 local function createCard(id: string, repo: string, branch: string): Item
-	local card = testing.task(id, id, "active", nil, json.object({ repo = repo }))
+	local card = OrionTesting.task(id, id, "active", nil, json.object({ repo = repo }))
 	card.data.refs = { json.object({ source = "branch", kind = "branch", key = `{repo}@{branch}` }) } :: json.Array
 	return card
 end
 
-local function place(doc: orionCommon.Doc, records: { Record })
+local function place(doc: OrionCommon.Doc, records: { Record })
 	local result: Result =
 		{ source = SOURCE, report = { id = SOURCE.id, added = 0, updated = 0, linked = 0 }, records = records }
 	placeRecords(doc, { result })
@@ -58,14 +58,14 @@ local function session(fields: { [string]: any }): Session
 end
 
 test.case("a session attaches to the card on its branch with its state and last message", function(assert)
-	local doc = testing.createDoc({
+	local doc = OrionTesting.createDoc({
 		createCard("fix", "owner/repo", "agent/fix"),
 		createCard("other", "owner/repo", "agent/other"),
 	})
 	local agent = createAgent({ session({ title = "Fix the bug", lastMessage = "Secret", isLive = true }) })
 	local records = collectSessionsAsync(SOURCE, agent, function(argv)
 		assert.eq(argv, { "git", "-C", "/work", "remote", "get-url", "origin" })
-		return testing.result(true, "git@github.com:owner/repo.git\n")
+		return OrionTesting.result(true, "git@github.com:owner/repo.git\n")
 	end, { now = NOW, since = "2026-10-04", doc = doc, commands = {} })
 
 	place(doc, records)
@@ -86,10 +86,10 @@ test.case("a session attaches to the card on its branch with its state and last 
 end)
 
 test.case("a session updates its ref in place and never adds a card", function(assert)
-	local doc = testing.createDoc({ createCard("fix", "owner/repo", "agent/fix") })
+	local doc = OrionTesting.createDoc({ createCard("fix", "owner/repo", "agent/fix") })
 	local context = { now = NOW, since = "2026-10-04", doc = doc, commands = {} }
 	local function run()
-		return testing.result(true, "https://github.com/owner/repo\n")
+		return OrionTesting.result(true, "https://github.com/owner/repo\n")
 	end
 
 	place(doc, collectSessionsAsync(SOURCE, createAgent({ session({ state = "working" }) }), run, context))
@@ -109,25 +109,25 @@ test.case("a session updates its ref in place and never adds a card", function(a
 end)
 
 test.case("a session with no remote attaches only where one card has its branch", function(assert)
-	local function collect(doc: orionCommon.Doc): { Record }
+	local function collect(doc: OrionCommon.Doc): { Record }
 		return collectSessionsAsync(SOURCE, createAgent({ session({}) }), function()
-			return testing.result(false, "")
+			return OrionTesting.result(false, "")
 		end, { now = NOW, since = "2026-10-04", doc = doc, commands = {} })
 	end
 
-	local single = testing.createDoc({ createCard("fix", "owner/repo", "agent/fix") })
+	local single = OrionTesting.createDoc({ createCard("fix", "owner/repo", "agent/fix") })
 	place(single, collect(single))
 	assert.eq(findRef(single.nodes[1], "session") ~= nil, true)
 
 	local shared =
-		testing.createDoc({ createCard("a", "owner/one", "agent/fix"), createCard("b", "owner/two", "agent/fix") })
+		OrionTesting.createDoc({ createCard("a", "owner/one", "agent/fix"), createCard("b", "owner/two", "agent/fix") })
 	place(shared, collect(shared))
 	assert.eq(findRef(shared.nodes[1], "session"), nil)
 	assert.eq(findRef(shared.nodes[2], "session"), nil)
 end)
 
 test.case("a session's own repository skips the git lookup, and one with no branch is left out", function(assert)
-	local doc = testing.createDoc({ createCard("fix", "owner/repo", "agent/fix") })
+	local doc = OrionTesting.createDoc({ createCard("fix", "owner/repo", "agent/fix") })
 	local branchless = session({ id = "s2" })
 	branchless.branch = nil
 	local agent = createAgent({ session({ repo = "owner/repo" }), branchless })

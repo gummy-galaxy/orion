@@ -1,9 +1,9 @@
 local test = require("@std/test")
 
+local OrionCommon = require("@workspace/orion-common/src")
 local isSameRef = require("@root/refs/isSameRef")
-local orionCommon = require("@workspace/orion-common/src")
 
-type Ref = orionCommon.Ref
+type Ref = OrionCommon.Ref
 
 test.case("refs with ids match by id, whatever their keys say", function(assert)
 	local before: Ref = { source = "github", kind = "pull", key = "vocksel/orion#12", id = "R_1#12" }

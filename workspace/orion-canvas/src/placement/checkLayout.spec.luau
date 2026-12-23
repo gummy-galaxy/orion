@@ -1,9 +1,9 @@
 local test = require("@std/test")
 
+local OrionTesting = require("@workspace/orion-testing/src")
 local checkLayout = require("@root/placement/checkLayout")
-local testing = require("@workspace/orion-testing/src")
 
-local task = testing.task
+local task = OrionTesting.task
 
 local function placed(item: any, x: number, y: number): any
 	item.position = { x = x, y = y }
@@ -11,10 +11,10 @@ local function placed(item: any, x: number, y: number): any
 end
 
 test.case("a clean layout reports nothing", function(assert)
-	local outer = testing.group("outer", "Outer")
+	local outer = OrionTesting.group("outer", "Outer")
 	outer.width = 600
 	outer.height = 300
-	local doc = testing.createDoc({
+	local doc = OrionTesting.createDoc({
 		outer,
 		placed(task("a", "A", "todo", "outer"), 32, 78),
 		placed(task("b", "B", "todo", "outer"), 280, 78),
@@ -23,7 +23,7 @@ test.case("a clean layout reports nothing", function(assert)
 end)
 
 test.case("overlapping siblings report their shared area, and touching edges don't count", function(assert)
-	local doc = testing.createDoc({
+	local doc = OrionTesting.createDoc({
 		placed(task("x", "X", "todo"), 0, 0),
 		placed(task("y", "Y", "todo"), 200, 0),
 		placed(task("z", "Z", "todo"), 216, 100),
@@ -41,10 +41,10 @@ test.case("overlapping siblings report their shared area, and touching edges don
 end)
 
 test.case("children are measured in canvas coordinates", function(assert)
-	local outer = placed(testing.group("outer", "Outer"), 100, 50)
+	local outer = placed(OrionTesting.group("outer", "Outer"), 100, 50)
 	outer.width = 300
 	outer.height = 200
-	local doc = testing.createDoc({
+	local doc = OrionTesting.createDoc({
 		outer,
 		placed(task("a", "A", "todo", "outer"), 250, 0),
 	})
@@ -61,9 +61,9 @@ test.case("children are measured in canvas coordinates", function(assert)
 end)
 
 test.case("groups marked for layout are waiting for it, and links to missing items are dangling", function(assert)
-	local waiting = placed(testing.group("waiting", "Waiting"), 10, 20)
+	local waiting = placed(OrionTesting.group("waiting", "Waiting"), 10, 20)
 	waiting.data.layout = "refit"
-	local doc = testing.createDoc({ waiting, placed(task("a", "A", "todo"), 500, 0) }, { { "a", "gone" } })
+	local doc = OrionTesting.createDoc({ waiting, placed(task("a", "A", "todo"), 500, 0) }, { { "a", "gone" } })
 	local issues = checkLayout(doc)
 	assert.eq(#issues, 2)
 	assert.eq(issues[1].kind, "waiting-for-layout")
@@ -78,12 +78,12 @@ test.case("groups marked for layout are waiting for it, and links to missing ite
 end)
 
 test.case("a group limits reports to itself and what is inside it", function(assert)
-	local outer = placed(testing.group("outer", "Outer"), 0, 400)
+	local outer = placed(OrionTesting.group("outer", "Outer"), 0, 400)
 	outer.width = 600
 	outer.height = 300
-	local waiting = placed(testing.group("waiting", "Waiting"), 800, 0)
+	local waiting = placed(OrionTesting.group("waiting", "Waiting"), 800, 0)
 	waiting.data.layout = "refit"
-	local doc = testing.createDoc({
+	local doc = OrionTesting.createDoc({
 		placed(task("x", "X", "todo"), 0, 0),
 		placed(task("y", "Y", "todo"), 100, 0),
 		outer,

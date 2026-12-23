@@ -1,11 +1,11 @@
+local OrionCommon = require("@workspace/orion-common/src")
 local createScope = require("@root/query/createScope")
 local getFieldValue = require("@root/query/getFieldValue")
 local matchesExpression = require("@root/query/matchesExpression")
-local orionCommon = require("@workspace/orion-common/src")
 local parseExpression = require("@root/query/parseExpression")
 local queryTypes = require("@root/query/types")
 
-type Item = orionCommon.Item
+type Item = OrionCommon.Item
 type Query = queryTypes.Query
 type Result = queryTypes.Result
 
@@ -34,7 +34,7 @@ end
 -- grammar, leaves done cards out unless asked, sorts them, and returns a page.
 -- Nodes without a sort field's value come last in either direction, and ties
 -- keep canvas order.
-local function queryItems(doc: orionCommon.Doc, query: Query): Result
+local function queryItems(doc: OrionCommon.Doc, query: Query): Result
 	local offset = query.offset or 0
 
 	if offset < 0 or offset % 1 ~= 0 then

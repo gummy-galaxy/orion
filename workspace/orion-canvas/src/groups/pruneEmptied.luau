@@ -1,8 +1,8 @@
+local OrionCommon = require("@workspace/orion-common/src")
 local findItem = require("@root/items/findItem")
 local isGroup = require("@root/groups/isGroup")
-local orionCommon = require("@workspace/orion-common/src")
 
-type Doc = orionCommon.Doc
+type Doc = OrionCommon.Doc
 
 -- Removes a group that an edit left with nothing inside, then checks the group
 -- that holds it the same way. Only groups the edit emptied go, so a group made

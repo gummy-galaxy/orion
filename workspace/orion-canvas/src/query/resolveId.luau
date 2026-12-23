@@ -1,16 +1,16 @@
+local OrionCommon = require("@workspace/orion-common/src")
 local createScope = require("@root/query/createScope")
 local getCurrentKey = require("@root/refs/getCurrentKey")
 local getLabel = require("@root/items/getLabel")
 local matchesExpression = require("@root/query/matchesExpression")
-local orionCommon = require("@workspace/orion-common/src")
 local parseExpression = require("@root/query/parseExpression")
 local resolveRef = require("@root/refs/resolveRef")
 local selectors = require("@root/query/selectors")
 
-local raiseFailure = orionCommon.raiseFailure
+local raiseFailure = OrionCommon.raiseFailure
 
-type Doc = orionCommon.Doc
-type Item = orionCommon.Item
+type Doc = OrionCommon.Doc
+type Item = OrionCommon.Item
 type Expression = parseExpression.Expression
 
 local function comparison(field: string, value: string): Expression

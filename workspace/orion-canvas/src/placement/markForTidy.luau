@@ -1,7 +1,7 @@
+local OrionCommon = require("@workspace/orion-common/src")
 local getGroup = require("@root/groups/getGroup")
-local orionCommon = require("@workspace/orion-common/src")
 
-type Doc = orionCommon.Doc
+type Doc = OrionCommon.Doc
 
 -- Marks a group for the app to lay out in place, as `orion group tidy` does. A
 -- pending marker is kept, since the app already places that group. A custom

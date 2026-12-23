@@ -1,5 +1,7 @@
 local json = require("@std/json")
 
+local OrionCanvas = require("@workspace/orion-canvas/src")
+local OrionCommon = require("@workspace/orion-common/src")
 local collectPullsAsync = require("@root/github/api/collectPullsAsync")
 local fetchChecksAsync = require("@root/github/api/fetchChecksAsync")
 local fetchUpdatedAsync = require("@root/github/api/fetchUpdatedAsync")
@@ -7,19 +9,17 @@ local getKey = require("@root/github/refs/getKey")
 local getString = require("@root/github/getString")
 local githubTypes = require("@root/github/types")
 local isInSources = require("@root/github/repositories/isInSources")
-local orionCanvas = require("@workspace/orion-canvas/src")
-local orionCommon = require("@workspace/orion-common/src")
 local pollNotificationsAsync = require("@root/github/api/pollNotificationsAsync")
 
-local findRef = orionCanvas.findRef
-local getRefFor = orionCanvas.getRefFor
+local findRef = OrionCanvas.findRef
+local getRefFor = OrionCanvas.getRefFor
 
 type Ref = githubTypes.Ref
 type Fetched = githubTypes.Fetched
 type PollState = githubTypes.PollState
 type Want = githubTypes.Want
-type Doc = orionCommon.Doc
-type CommandRunner = orionCommon.CommandRunner
+type Doc = OrionCommon.Doc
+type CommandRunner = OrionCommon.CommandRunner
 
 export type Changes = { fetched: Fetched?, failures: { string }, refetched: number }
 

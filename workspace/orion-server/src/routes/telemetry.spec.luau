@@ -2,13 +2,13 @@ local json = require("@std/json")
 local net = require("@lute/net/server")
 local test = require("@std/test")
 
-local orionCommon = require("@workspace/orion-common/src")
-local orionTelemetry = require("@workspace/orion-telemetry/src")
+local OrionCommon = require("@workspace/orion-common/src")
+local OrionTelemetry = require("@workspace/orion-telemetry/src")
+local OrionTesting = require("@workspace/orion-testing/src")
 local telemetry = require("@root/routes/telemetry")
-local testing = require("@workspace/orion-testing/src")
 
-local drainTelemetryQueue = orionTelemetry.drainTelemetryQueue
-local getBuild = orionCommon.getBuild
+local drainTelemetryQueue = OrionTelemetry.drainTelemetryQueue
+local getBuild = OrionCommon.getBuild
 
 local NOW = "2026-10-30T12:00:00Z"
 
@@ -27,7 +27,7 @@ local function decode(response): json.Object
 end
 
 test.case("the app reads an undecided machine and records its answer", function(assert)
-	local root = testing.directory("telemetry-route")
+	local root = OrionTesting.directory("telemetry-route")
 
 	local before = decode(telemetry.handle(createRequest("GET"), root, {}))
 	assert.eq(before.choice, "undecided")
@@ -45,7 +45,7 @@ test.case("the app reads an undecided machine and records its answer", function(
 end)
 
 test.case("the route reports an override from the server's environment", function(assert)
-	local root = testing.directory("telemetry-route-override")
+	local root = OrionTesting.directory("telemetry-route-override")
 
 	local status = decode(telemetry.handle(createRequest("GET"), root, { ORION_TELEMETRY = "0" }))
 
@@ -53,7 +53,7 @@ test.case("the route reports an override from the server's environment", functio
 end)
 
 test.case("the route refuses an answer that isn't true or false", function(assert)
-	local root = testing.directory("telemetry-route-invalid")
+	local root = OrionTesting.directory("telemetry-route-invalid")
 
 	assert.eq(telemetry.handle(createRequest("POST", '{"enabled":"yes"}'), root, {}).status, 400)
 	assert.eq(telemetry.handle(createRequest("PUT", "{}"), root, {}).status, 405)
@@ -67,7 +67,7 @@ local function createEventsRequest(body: string): net.ReceivedRequest
 end
 
 test.case("the app's events are queued on a machine that opted in", function(assert)
-	local root = testing.directory("telemetry-route-events")
+	local root = OrionTesting.directory("telemetry-route-events")
 	local release = getBuild("e87813e")
 	telemetry.handle(createRequest("POST", '{"enabled":true}'), root, {}, release)
 	drainTelemetryQueue(root, NOW)
@@ -91,7 +91,7 @@ test.case("the app's events are queued on a machine that opted in", function(ass
 end)
 
 test.case("opting in from the app queues telemetry_opted_in from the app", function(assert)
-	local root = testing.directory("telemetry-route-opted-in")
+	local root = OrionTesting.directory("telemetry-route-opted-in")
 
 	telemetry.handle(createRequest("POST", '{"enabled":true}'), root, {}, getBuild("e87813e"))
 
@@ -101,7 +101,7 @@ test.case("opting in from the app queues telemetry_opted_in from the app", funct
 end)
 
 test.case("events from a machine that isn't sharing are dropped", function(assert)
-	local root = testing.directory("telemetry-route-events-off")
+	local root = OrionTesting.directory("telemetry-route-events-off")
 
 	local response = telemetry.handleEvents(
 		createEventsRequest('{"events":[{"name":"app_started"}]}'),
@@ -116,7 +116,7 @@ test.case("events from a machine that isn't sharing are dropped", function(asser
 end)
 
 test.case("the events route checks only size and shape", function(assert)
-	local root = testing.directory("telemetry-route-events-invalid")
+	local root = OrionTesting.directory("telemetry-route-events-invalid")
 	local tooMany = {}
 
 	for _ = 1, 101 do

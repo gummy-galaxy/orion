@@ -3,13 +3,13 @@ local json = require("@std/json")
 local path = require("@std/path")
 local test = require("@std/test")
 
+local OrionTesting = require("@workspace/orion-testing/src")
 local decodeDoc = require("@root/files/decodeDoc")
 local findOtherServer = require("@root/runtime/findOtherServer")
 local getActiveWorkspace = require("@root/canvases/getActiveWorkspace")
 local getWorkspaceDir = require("@root/canvases/getWorkspaceDir")
 local getWorkspaces = require("@root/canvases/getWorkspaces")
 local migrateWorkspaces = require("@root/migrations/migrateWorkspaces")
-local testing = require("@workspace/orion-testing/src")
 
 local function noServer(_root: string): findOtherServer.Server?
 	return nil
@@ -32,7 +32,7 @@ local LEGACY_LIST = [[{
 -- A data folder as an older Orion left it: the list, and a folder for each
 -- named workspace.
 local function legacyRoot(name: string): string
-	local root = testing.directory(name)
+	local root = OrionTesting.directory(name)
 
 	for _, canvas in { "planning", "old" } do
 		local dir = tostring(path.join(root, "workspaces", canvas))
@@ -49,7 +49,7 @@ local function legacyRoot(name: string): string
 end
 
 test.case("a fresh data folder has nothing to move", function(assert)
-	local root = testing.directory("migrate-fresh")
+	local root = OrionTesting.directory("migrate-fresh")
 	assert.eq(migrateWorkspaces(root, OPTIONS), false)
 	assert.eq(fs.exists(root), false)
 

@@ -1,8 +1,8 @@
-local orionCommon = require("@workspace/orion-common/src")
+local OrionCommon = require("@workspace/orion-common/src")
 
-local getStringField = orionCommon.getStringField
+local getStringField = OrionCommon.getStringField
 
-type Item = orionCommon.Item
+type Item = OrionCommon.Item
 
 local function isNote(item: Item): boolean
 	return item.type == "task" and getStringField(item.data.itemKind) == "note"

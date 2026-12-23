@@ -1,16 +1,16 @@
 local test = require("@std/test")
 
+local OrionTesting = require("@workspace/orion-testing/src")
 local addItem = require("@root/items/addItem")
 local findRef = require("@root/refs/findRef")
 local getItem = require("@root/items/getItem")
 local setFields = require("@root/items/setFields")
 local setRef = require("@root/refs/setRef")
-local testing = require("@workspace/orion-testing/src")
 
-local task = testing.task
+local task = OrionTesting.task
 
 test.case("add and set take a gate kind, and a gate stays one when its repository changes", function(assert)
-	local doc = testing.createDoc({})
+	local doc = OrionTesting.createDoc({})
 	local item = addItem(doc, "Closure audit", { kind = "gate" })
 	assert.eq(item.data.itemKind, "gate")
 	setFields(doc, item.id, { repo = "vocksel/orion" })
@@ -23,7 +23,7 @@ test.case("add and set take a gate kind, and a gate stays one when its repositor
 end)
 
 test.case("a component keeps its kind when its repository changes, and step turns it back into work", function(assert)
-	local doc = testing.createDoc({})
+	local doc = OrionTesting.createDoc({})
 	local item = addItem(doc, "Desktop shell", { kind = "component", repo = "vocksel/orion" })
 	assert.eq(item.data.itemKind, "component")
 	setFields(doc, item.id, { repo = "" })
@@ -33,7 +33,7 @@ test.case("a component keeps its kind when its repository changes, and step turn
 end)
 
 test.case("setFields keeps an item's id when its label changes", function(assert)
-	local doc = testing.createDoc({ testing.group("g", "Group") })
+	local doc = OrionTesting.createDoc({ OrionTesting.group("g", "Group") })
 	local item = addItem(doc, "Ship it", {})
 	setFields(doc, item.id, { label = "Ship the release" })
 	setFields(doc, "g", { label = "Release work" })
@@ -44,7 +44,7 @@ test.case("setFields keeps an item's id when its label changes", function(assert
 end)
 
 test.case("repo takes a full repository name and clearing it leaves refs alone", function(assert)
-	local doc = testing.createDoc({})
+	local doc = OrionTesting.createDoc({})
 	assert.throwsWith("repo must be owner/name", function()
 		addItem(doc, "Short", { repo = "orion" })
 	end)
@@ -58,7 +58,7 @@ test.case("repo takes a full repository name and clearing it leaves refs alone",
 end)
 
 test.case("setFields arranges groups and asks the app to lay them out again", function(assert)
-	local doc = testing.createDoc({ testing.group("g", "Group"), task("x", "X", "todo", "g") })
+	local doc = OrionTesting.createDoc({ OrionTesting.group("g", "Group"), task("x", "X", "todo", "g") })
 	local group = setFields(doc, "g", { arrange = "custom" })
 	assert.eq(group.data.arrange, "custom")
 	assert.eq(group.data.layout, nil)
@@ -68,7 +68,7 @@ test.case("setFields arranges groups and asks the app to lay them out again", fu
 end)
 
 test.case("setFields rejects bad arrangements", function(assert)
-	local doc = testing.createDoc({ testing.group("g", "Group"), task("x", "X", "todo", "g") })
+	local doc = OrionTesting.createDoc({ OrionTesting.group("g", "Group"), task("x", "X", "todo", "g") })
 	assert.throwsWith("arrange must be one of auto, custom", function()
 		setFields(doc, "g", { arrange = "grid" })
 	end)
@@ -79,7 +79,7 @@ test.case("setFields rejects bad arrangements", function(assert)
 end)
 
 test.case("a group takes a cover and background, and an empty value clears them", function(assert)
-	local doc = testing.createDoc({ testing.group("ws", "Workspace", nil), task("a", "A", "todo") })
+	local doc = OrionTesting.createDoc({ OrionTesting.group("ws", "Workspace", nil), task("a", "A", "todo") })
 	setFields(doc, "ws", { cover = "image-logo.png", background = "card.background" })
 	local group = getItem(doc, "ws")
 	assert.eq(group.data.cover, "image-logo.png")
@@ -92,7 +92,7 @@ test.case("a group takes a cover and background, and an empty value clears them"
 end)
 
 test.case("a group takes a header, and an empty value clears it", function(assert)
-	local doc = testing.createDoc({ testing.group("ws", "Workspace", nil) })
+	local doc = OrionTesting.createDoc({ OrionTesting.group("ws", "Workspace", nil) })
 	setFields(doc, "ws", { header = "# Sprint 14" })
 	assert.eq(getItem(doc, "ws").data.header, "# Sprint 14")
 	setFields(doc, "ws", { header = "" })
@@ -100,10 +100,10 @@ test.case("a group takes a header, and an empty value clears it", function(asser
 end)
 
 test.case("adding a header moves the group's top edge up and keeps its cards where they are", function(assert)
-	local group = testing.group("ws", "Workspace", nil)
+	local group = OrionTesting.group("ws", "Workspace", nil)
 	group.position = { x = 100, y = 300 }
 	group.height = 300
-	local doc = testing.createDoc({ group, task("a", "A", "todo", "ws") })
+	local doc = OrionTesting.createDoc({ group, task("a", "A", "todo", "ws") })
 	doc.nodes[2].position = { x = 32, y = 78 }
 	setFields(doc, "ws", { header = "# Sprint 14" })
 	assert.eq(getItem(doc, "ws").position.y, 300 - 112)
@@ -116,7 +116,7 @@ test.case("adding a header moves the group's top edge up and keeps its cards whe
 end)
 
 test.case("an item refuses a cover or background or header, and a group refuses a bad one", function(assert)
-	local doc = testing.createDoc({ testing.group("ws", "Workspace", nil), task("a", "A", "todo") })
+	local doc = OrionTesting.createDoc({ OrionTesting.group("ws", "Workspace", nil), task("a", "A", "todo") })
 	assert.throwsWith('"a" is an item; only groups take a cover, background, or header', function()
 		setFields(doc, "a", { cover = "image-logo.png" })
 	end)
@@ -136,7 +136,7 @@ test.case("an item refuses a cover or background or header, and a group refuses 
 end)
 
 test.case("setFields snoozes and wakes a work item, and refuses a time that isn't UTC", function(assert)
-	local doc = testing.createDoc({ testing.group("g", "G"), task("a", "A", "todo") })
+	local doc = OrionTesting.createDoc({ OrionTesting.group("g", "G"), task("a", "A", "todo") })
 	setFields(doc, "a", { snoozedUntil = "2026-10-12T17:00:00Z" })
 	assert.eq(getItem(doc, "a").data.snoozedUntil, "2026-10-12T17:00:00Z")
 	setFields(doc, "a", { snoozedUntil = "" })
@@ -150,10 +150,10 @@ test.case("setFields snoozes and wakes a work item, and refuses a time that isn'
 end)
 
 test.case("setFields drops a card's measured size when its text or shape changes", function(assert)
-	local note = testing.task("n", "Short", "todo", nil, { itemKind = "note" })
+	local note = OrionTesting.task("n", "Short", "todo", nil, { itemKind = "note" })
 	note.width = 216
 	note.height = 96
-	local doc = testing.createDoc({ note })
+	local doc = OrionTesting.createDoc({ note })
 
 	setFields(doc, "n", { status = "done" })
 	assert.eq(note.height, 96)
@@ -164,7 +164,7 @@ test.case("setFields drops a card's measured size when its text or shape changes
 end)
 
 test.case("a kind turns a note into a work item", function(assert)
-	local doc = testing.createDoc({ testing.task("n", "Idea", "todo", nil, { itemKind = "note" }) })
+	local doc = OrionTesting.createDoc({ OrionTesting.task("n", "Idea", "todo", nil, { itemKind = "note" }) })
 	doc.nodes[1].width = 240
 	doc.nodes[1].height = 120
 	setFields(doc, "n", { kind = "step", status = "todo" })

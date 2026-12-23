@@ -1,13 +1,13 @@
 local fs = require("@std/fs")
 local json = require("@std/json")
 
+local OrionCommon = require("@workspace/orion-common/src")
 local getLogPath = require("@root/log/getLogPath")
-local orionCommon = require("@workspace/orion-common/src")
 
-local getStringField = orionCommon.getStringField
+local getStringField = OrionCommon.getStringField
 
-type LogEntry = orionCommon.LogEntry
-type LogTarget = orionCommon.LogTarget
+type LogEntry = OrionCommon.LogEntry
+type LogTarget = OrionCommon.LogTarget
 
 local function decodeEntry(object: json.Object): LogEntry
 	local id = getStringField(object.id)

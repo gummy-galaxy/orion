@@ -15,22 +15,22 @@ local process = require("@std/process")
 local system = require("@std/system")
 local time = require("@std/time")
 
-local orionCanvas = require("@workspace/orion-canvas/src")
-local orionCli = require("@workspace/orion-cli/src")
-local orionCommon = require("@workspace/orion-common/src")
-local orionStorage = require("@workspace/orion-storage/src")
-local testing = require("@workspace/orion-testing/src")
+local OrionCLI = require("@workspace/orion-cli/src")
+local OrionCanvas = require("@workspace/orion-canvas/src")
+local OrionCommon = require("@workspace/orion-common/src")
+local OrionStorage = require("@workspace/orion-storage/src")
+local OrionTesting = require("@workspace/orion-testing/src")
 
-local decodeDocObject = orionStorage.decodeDocObject
-local derive = orionCanvas.derive
-local isWork = orionCanvas.isWork
-local joinCanvasFiles = orionStorage.joinCanvasFiles
-local openCanvasIndex = orionStorage.openCanvasIndex
-local readCanvasFolder = orionStorage.readCanvasFolder
-local readCanvasIndex = orionStorage.readCanvasIndex
-local runScript = orionCommon.runScript
-local sortTasks = orionCli.sortTasks
-local writeDoc = orionStorage.writeDoc
+local decodeDocObject = OrionStorage.decodeDocObject
+local derive = OrionCanvas.derive
+local isWork = OrionCanvas.isWork
+local joinCanvasFiles = OrionStorage.joinCanvasFiles
+local openCanvasIndex = OrionStorage.openCanvasIndex
+local readCanvasFolder = OrionStorage.readCanvasFolder
+local readCanvasIndex = OrionStorage.readCanvasIndex
+local runScript = OrionCommon.runScript
+local sortTasks = OrionCLI.sortTasks
+local writeDoc = OrionStorage.writeDoc
 
 local GROUP_SIZE = 25
 local NOW = "2026-10-18T00:00:00Z"
@@ -50,21 +50,21 @@ local function createCanvas(dir: string, cards: number)
 	local links = {}
 
 	for group = 1, math.ceil(cards / GROUP_SIZE) do
-		table.insert(nodes, testing.group(`group-{group}`, `Group {group}`))
+		table.insert(nodes, OrionTesting.group(`group-{group}`, `Group {group}`))
 	end
 
 	for card = 1, cards do
 		local status = if card % 4 == 0 then "done" elseif card % 7 == 0 then "active" else "todo"
 		local note = json.object({ note = string.rep(`Notes for card {card}. `, 6) })
 		local parent = `group-{math.ceil(card / GROUP_SIZE)}`
-		table.insert(nodes, testing.task(`card-{card}`, `Card {card}`, status, parent, note))
+		table.insert(nodes, OrionTesting.task(`card-{card}`, `Card {card}`, status, parent, note))
 
 		if card % GROUP_SIZE ~= 1 then
 			table.insert(links, { `card-{card - 1}`, `card-{card}` })
 		end
 	end
 
-	writeDoc(dir, testing.createDoc(nodes, links))
+	writeDoc(dir, OrionTesting.createDoc(nodes, links))
 end
 
 -- Opens the canvas and answers `orion next` the way the command does.

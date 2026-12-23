@@ -3,18 +3,18 @@ local json = require("@std/json")
 local path = require("@std/path")
 local process = require("@std/process")
 
+local OrionCommon = require("@workspace/orion-common/src")
 local applyCanvasWrite = require("@root/transactions/applyCanvasWrite")
 local finishCanvasWrite = require("@root/transactions/finishCanvasWrite")
 local getBackupName = require("@root/backups/getBackupName")
 local joinCanvasFiles = require("@root/files/joinCanvasFiles")
 local journalCanvasWrite = require("@root/transactions/journalCanvasWrite")
-local orionCommon = require("@workspace/orion-common/src")
 local pruneBackups = require("@root/backups/pruneBackups")
 local splitDocObject = require("@root/files/splitDocObject")
 local storeTypes = require("@root/types")
 
-local ensureDirectory = orionCommon.ensureDirectory
-local fileNames = orionCommon.fileNames
+local ensureDirectory = OrionCommon.ensureDirectory
+local fileNames = OrionCommon.fileNames
 
 type CanvasSnapshot = storeTypes.CanvasSnapshot
 type CanvasWrite = storeTypes.CanvasWrite

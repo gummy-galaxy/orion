@@ -1,7 +1,7 @@
+local OrionCommon = require("@workspace/orion-common/src")
 local findRef = require("@root/refs/findRef")
-local orionCommon = require("@workspace/orion-common/src")
 
-type Item = orionCommon.Item
+type Item = OrionCommon.Item
 
 export type PullRef = { owner: string, name: string, number: number, host: string? }
 

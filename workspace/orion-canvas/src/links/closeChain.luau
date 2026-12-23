@@ -1,12 +1,12 @@
+local OrionCommon = require("@workspace/orion-common/src")
 local derive = require("@root/derive")
 local getItem = require("@root/items/getItem")
 local graphTypes = require("@root/types")
 local isWork = require("@root/items/isWork")
-local orionCommon = require("@workspace/orion-common/src")
 
 type ChainStep = graphTypes.ChainStep
 type ClosedChain = graphTypes.ClosedChain
-type Doc = orionCommon.Doc
+type Doc = OrionCommon.Doc
 
 -- Closes out a finished card and every waiting card chained to it, so their
 -- Done stamps show. The chain runs both ways along blocking links and passes
@@ -48,7 +48,7 @@ local function closeChain(doc: Doc, id: string): ClosedChain
 		end
 	end
 
-	local cards: { [string]: orionCommon.Item } = {}
+	local cards: { [string]: OrionCommon.Item } = {}
 
 	for _, node in doc.nodes do
 		if hops[node.id] ~= nil then

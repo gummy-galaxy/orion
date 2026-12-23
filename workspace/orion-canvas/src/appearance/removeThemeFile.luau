@@ -1,9 +1,9 @@
 local fs = require("@std/fs")
 local path = require("@std/path")
 
-local orionCommon = require("@workspace/orion-common/src")
+local OrionCommon = require("@workspace/orion-common/src")
 
-local fileNames = orionCommon.fileNames
+local fileNames = OrionCommon.fileNames
 
 -- Deletes a theme file from the themes folder by the name `theme list` shows.
 -- Returns the name that was removed.

@@ -1,9 +1,9 @@
 local test = require("@std/test")
 
-local orionCommon = require("@workspace/orion-common/src")
+local OrionCommon = require("@workspace/orion-common/src")
 local resolveInputs = require("@root/import/resolveInputs")
 
-type Source = orionCommon.Source
+type Source = OrionCommon.Source
 
 local JIRA: Source = {
 	id = "jira",
@@ -19,8 +19,8 @@ test.case("inputs resolve with the --ref grammar and failures keep their place",
 	}, { JIRA })
 
 	assert.eq(#entries, 3)
-	local first = entries[1].resolved :: orionCommon.ResolvedRef
-	local third = entries[3].resolved :: orionCommon.ResolvedRef
+	local first = entries[1].resolved :: OrionCommon.ResolvedRef
+	local third = entries[3].resolved :: OrionCommon.ResolvedRef
 	assert.eq(first.ref.key, "ABC-1")
 	assert.eq(entries[1].error, nil)
 	assert.strContains(entries[2].error :: string, "no source recognizes https://git.example.org/Roblox/avatar/pull/1")

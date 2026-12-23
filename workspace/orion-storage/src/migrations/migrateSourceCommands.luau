@@ -2,16 +2,16 @@ local fs = require("@std/fs")
 local json = require("@std/json")
 local path = require("@std/path")
 
+local OrionCommon = require("@workspace/orion-common/src")
 local encodeStableJson = require("@root/files/encodeStableJson")
 local findOtherServer = require("@root/runtime/findOtherServer")
 local getWorkspaceDir = require("@root/canvases/getWorkspaceDir")
 local isValidWorkspace = require("@root/canvases/isValidWorkspace")
-local orionCommon = require("@workspace/orion-common/src")
 local runTransaction = require("@root/transactions/runTransaction")
 local runWithLock = require("@root/transactions/runWithLock")
 
-local fileNames = orionCommon.fileNames
-local replaceFile = orionCommon.replaceFile
+local fileNames = OrionCommon.fileNames
+local replaceFile = OrionCommon.replaceFile
 
 type Server = findOtherServer.Server
 

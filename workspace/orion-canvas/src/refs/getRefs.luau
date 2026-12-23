@@ -1,9 +1,9 @@
 local json = require("@std/json")
 
-local orionCommon = require("@workspace/orion-common/src")
+local OrionCommon = require("@workspace/orion-common/src")
 
-type Item = orionCommon.Item
-type Ref = orionCommon.Ref
+type Item = OrionCommon.Item
+type Ref = OrionCommon.Ref
 
 -- A card's well-formed refs, of any kind, so a new kind needs no change here.
 local function getRefs(item: Item): { Ref }

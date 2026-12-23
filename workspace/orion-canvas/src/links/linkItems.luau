@@ -1,11 +1,11 @@
+local OrionCommon = require("@workspace/orion-common/src")
 local getItem = require("@root/items/getItem")
 local isGroup = require("@root/groups/isGroup")
-local orionCommon = require("@workspace/orion-common/src")
 
-local createId = orionCommon.createId
+local createId = OrionCommon.createId
 
-type Doc = orionCommon.Doc
-type Link = orionCommon.Link
+type Doc = OrionCommon.Doc
+type Link = OrionCommon.Link
 
 -- Links two items. A label names what the link carries, like "HTTP" in a system
 -- diagram; an empty one clears it, and leaving it out keeps the label an

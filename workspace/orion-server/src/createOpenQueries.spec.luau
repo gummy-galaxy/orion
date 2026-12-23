@@ -1,12 +1,12 @@
 local json = require("@std/json")
 local test = require("@std/test")
 
+local OrionStorage = require("@workspace/orion-storage/src")
+local OrionTesting = require("@workspace/orion-testing/src")
 local createOpenQueries = require("@root/createOpenQueries")
-local orionStorage = require("@workspace/orion-storage/src")
-local testing = require("@workspace/orion-testing/src")
 
-local loadDoc = orionStorage.loadDoc
-local writeDoc = orionStorage.writeDoc
+local loadDoc = OrionStorage.loadDoc
+local writeDoc = OrionStorage.writeDoc
 
 -- A socket that keeps what the server sent it, decoded.
 local function createSocket()
@@ -24,13 +24,13 @@ local function createSocket()
 end
 
 local function createHub(name: string)
-	local root = testing.directory(name)
+	local root = OrionTesting.directory(name)
 	writeDoc(
 		root,
-		testing.createDoc({
-			testing.group("ws", "Release"),
-			testing.task("ci", "Report release health", "active", "ws"),
-			testing.task("pub", "Publish v2.6.0", "todo", "ws"),
+		OrionTesting.createDoc({
+			OrionTesting.group("ws", "Release"),
+			OrionTesting.task("ci", "Report release health", "active", "ws"),
+			OrionTesting.task("pub", "Publish v2.6.0", "todo", "ws"),
 		})
 	)
 

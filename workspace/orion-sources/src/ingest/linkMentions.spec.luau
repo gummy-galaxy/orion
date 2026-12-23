@@ -1,25 +1,30 @@
 local test = require("@std/test")
 
+local OrionTesting = require("@workspace/orion-testing/src")
 local adapterTypes = require("@root/types")
 local ingestTypes = require("@root/ingest/types")
 local linkMentions = require("@root/ingest/linkMentions")
-local testing = require("@workspace/orion-testing/src")
 
 type Record = adapterTypes.Record
 type SourceReport = ingestTypes.SourceReport
 
 test.case("linkMentions finds Jira and same-repo GitHub issues once", function(assert)
-	local pull = testing.task("pull", "Pull", "active")
-	local jira =
-		testing.task("jira", "Jira", "todo", nil, { refs = { { source = "jira", kind = "issue", key = "ABC-1" } } })
-	local issue = testing.task(
+	local pull = OrionTesting.task("pull", "Pull", "active")
+	local jira = OrionTesting.task(
+		"jira",
+		"Jira",
+		"todo",
+		nil,
+		{ refs = { { source = "jira", kind = "issue", key = "ABC-1" } } }
+	)
+	local issue = OrionTesting.task(
 		"issue",
 		"GitHub issue",
 		"todo",
 		nil,
 		{ refs = { { source = "github", kind = "issue", key = "owner/repo#7" } } }
 	)
-	local doc = testing.createDoc({ pull, jira, issue })
+	local doc = OrionTesting.createDoc({ pull, jira, issue })
 	local report: SourceReport = { id = "github", added = 0, updated = 0, linked = 0 }
 	local record: Record = {
 		ref = { source = "github", kind = "pull", key = "owner/repo#8" },

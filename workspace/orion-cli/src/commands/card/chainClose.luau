@@ -1,27 +1,27 @@
 local cli = require("@batteries/cli")
 local json = require("@std/json")
 
+local OrionCanvas = require("@workspace/orion-canvas/src")
+local OrionCommon = require("@workspace/orion-common/src")
+local OrionStorage = require("@workspace/orion-storage/src")
 local addArgument = require("@root/arguments/addArgument")
 local addIdPositional = require("@root/arguments/addIdPositional")
 local context = require("@root/context")
 local getRequired = require("@root/arguments/getRequired")
-local orionCanvas = require("@workspace/orion-canvas/src")
-local orionCommon = require("@workspace/orion-common/src")
-local orionStorage = require("@workspace/orion-storage/src")
 local requestedRevision = require("@root/arguments/requestedRevision")
 local requireItem = require("@root/edits/requireItem")
 
-local closeChain = orionCanvas.closeChain
-local getItem = orionCanvas.getItem
-local getLabel = orionCanvas.getLabel
-local resolveId = orionCanvas.resolveId
-local runEdit = orionStorage.runEdit
+local closeChain = OrionCanvas.closeChain
+local getItem = OrionCanvas.getItem
+local getLabel = OrionCanvas.getLabel
+local resolveId = OrionCanvas.resolveId
+local runEdit = OrionStorage.runEdit
 
-type ChainStep = orionCanvas.ChainStep
-type ClosedChain = orionCanvas.ClosedChain
+type ChainStep = OrionCanvas.ChainStep
+type ClosedChain = OrionCanvas.ClosedChain
 type Command = context.Command
 type Context = context.Context
-type Doc = orionCommon.Doc
+type Doc = OrionCommon.Doc
 
 local function describeSteps(doc: Doc, steps: { ChainStep }): json.Array
 	local entries: json.Array = {}

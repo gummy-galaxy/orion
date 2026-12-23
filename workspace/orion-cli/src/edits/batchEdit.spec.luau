@@ -1,22 +1,22 @@
 local json = require("@std/json")
 local test = require("@std/test")
 
-local orionCanvas = require("@workspace/orion-canvas/src")
-local orionStorage = require("@workspace/orion-storage/src")
-local testing = require("@workspace/orion-testing/src")
+local OrionCanvas = require("@workspace/orion-canvas/src")
+local OrionStorage = require("@workspace/orion-storage/src")
+local OrionTesting = require("@workspace/orion-testing/src")
 
-local derive = orionCanvas.derive
-local getItem = orionCanvas.getItem
-local loadDoc = orionStorage.loadDoc
-local render = orionCanvas.render
-local writeDoc = orionStorage.writeDoc
+local derive = OrionCanvas.derive
+local getItem = OrionCanvas.getItem
+local loadDoc = OrionStorage.loadDoc
+local render = OrionCanvas.render
+local writeDoc = OrionStorage.writeDoc
 
 local function report(text: string): json.Object
 	return json.asObject(json.deserialize(text) :: json.Value) :: json.Object
 end
 
 test.case("query finds cards and groups using one derived snapshot", function(assert)
-	local dir, run = testing.createHarness("query")
+	local dir, run = OrionTesting.createHarness("query")
 	local cards = json.asArray(
 		json.deserialize(run({ "node", "query", "--where", [[repo = "flipbook-labs/flipbook"]], "--json" })) :: json.Value
 	)
@@ -41,7 +41,7 @@ test.case("query finds cards and groups using one derived snapshot", function(as
 end)
 
 test.case("card done leaves finished cards waiting to be closed out", function(assert)
-	local dir, run = testing.createHarness("done-waits")
+	local dir, run = OrionTesting.createHarness("done-waits")
 	run({ "card", "done", "ci", "pub" })
 	local doc = loadDoc(dir)
 	assert.eq(getItem(doc, "ci").data.celebrate, true)
@@ -49,7 +49,7 @@ test.case("card done leaves finished cards waiting to be closed out", function(a
 end)
 
 test.case("batch done previews revision and applies all targets once", function(assert)
-	local dir, run = testing.createHarness("batch-done")
+	local dir, run = OrionTesting.createHarness("batch-done")
 	local before = loadDoc(dir).revision
 	assert.strContains(run({ "card", "done", "ci", "pub", "--dry-run" }), "Would mark 2 items done at revision 0")
 	local preview = report(run({ "card", "done", "ci", "pub", "--dry-run", "--json" }))
@@ -67,14 +67,14 @@ test.case("batch done previews revision and applies all targets once", function(
 end)
 
 test.case("batch text summaries use readable action verbs", function(assert)
-	local _, run = testing.createHarness("batch-verbs")
+	local _, run = OrionTesting.createHarness("batch-verbs")
 	assert.strContains(run({ "card", "done", "ci", "pub" }), "Marked 2 items done at revision 0 → 1")
-	local _, removeRun = testing.createHarness("batch-remove-verb")
+	local _, removeRun = OrionTesting.createHarness("batch-remove-verb")
 	assert.strContains(removeRun({ "node", "remove", "ci", "--dry-run" }), "Would remove 1 item at revision 0")
 end)
 
 test.case("stale revision and invalid target abort the whole batch", function(assert)
-	local dir, run = testing.createHarness("batch-atomic")
+	local dir, run = OrionTesting.createHarness("batch-atomic")
 	assert.throwsWith("revision changed: expected 4, current 0", function()
 		run({ "card", "done", "ci", "pub", "--if-revision", "4" })
 	end)
@@ -86,7 +86,7 @@ test.case("stale revision and invalid target abort the whole batch", function(as
 end)
 
 test.case("where selects edits under the lock and respects id exclusivity", function(assert)
-	local dir, run = testing.createHarness("batch-where")
+	local dir, run = OrionTesting.createHarness("batch-where")
 	local preview =
 		report(run({ "node", "remove", "--where", [[repo = "flipbook-labs/flipbook"]], "--dry-run", "--json" }))
 	assert.eq(preview.revision, 0)
@@ -101,7 +101,7 @@ test.case("where selects edits under the lock and respects id exclusivity", func
 end)
 
 test.case("invalid or empty selection leaves the document untouched", function(assert)
-	local dir, run = testing.createHarness("batch-empty")
+	local dir, run = OrionTesting.createHarness("batch-empty")
 	assert.throwsWith("no items match", function()
 		run({ "node", "remove", "--where", [[repo = "elsewhere"]] })
 	end)
@@ -113,25 +113,25 @@ test.case("invalid or empty selection leaves the document untouched", function(a
 end)
 
 test.case("move and ungroup batches write one revision each", function(assert)
-	local dir = testing.directory("batch-groups")
+	local dir = OrionTesting.directory("batch-groups")
 	writeDoc(
 		dir,
-		testing.createDoc({
-			testing.group("first", "First"),
-			testing.group("second", "Second"),
-			testing.task("a", "A", "todo", "first"),
-			testing.task("b", "B", "todo", "first"),
+		OrionTesting.createDoc({
+			OrionTesting.group("first", "First"),
+			OrionTesting.group("second", "Second"),
+			OrionTesting.task("a", "A", "todo", "first"),
+			OrionTesting.task("b", "B", "todo", "first"),
 		})
 	)
-	local movedText = testing.run(dir, { "node", "move", "a", "b", "--to", "second" })
+	local movedText = OrionTesting.run(dir, { "node", "move", "a", "b", "--to", "second" })
 	assert.strContains(movedText, "Moved 2 items to second at revision 0 → 1")
 	local moved = loadDoc(dir)
 	assert.eq(moved.revision, 1)
 	assert.eq(getItem(moved, "a").parentId, "second")
 	assert.eq(getItem(moved, "b").parentId, "second")
-	local preview = testing.run(dir, { "group", "ungroup", "--where", [[kind = "group"]], "--dry-run" })
+	local preview = OrionTesting.run(dir, { "group", "ungroup", "--where", [[kind = "group"]], "--dry-run" })
 	assert.strContains(preview, "Would ungroup 1 group at revision 1")
-	local ungroupedText = testing.run(dir, { "group", "ungroup", "--where", [[kind = "group"]] })
+	local ungroupedText = OrionTesting.run(dir, { "group", "ungroup", "--where", [[kind = "group"]] })
 	assert.strContains(ungroupedText, "Ungrouped 1 group at revision 1 → 2")
 	local ungrouped = loadDoc(dir)
 	assert.eq(ungrouped.revision, 2)
@@ -140,7 +140,7 @@ test.case("move and ungroup batches write one revision each", function(assert)
 end)
 
 test.case("single id output remains unchanged, and done supports JSON", function(assert)
-	local dir, run = testing.createHarness("batch-single")
+	local dir, run = OrionTesting.createHarness("batch-single")
 	local preview = run({ "node", "move", "pub", "--top", "--dry-run" })
 	assert.strContains(preview, "Would move 1 item to the top level at revision 0")
 	assert.eq(loadDoc(dir).revision, 0)

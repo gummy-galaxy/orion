@@ -1,13 +1,13 @@
 local test = require("@std/test")
 
+local OrionCanvas = require("@workspace/orion-canvas/src")
+local OrionCommon = require("@workspace/orion-common/src")
+local OrionTesting = require("@workspace/orion-testing/src")
 local lookupRefsAsync = require("@root/github/lookupRefsAsync")
-local orionCanvas = require("@workspace/orion-canvas/src")
-local orionCommon = require("@workspace/orion-common/src")
-local testing = require("@workspace/orion-testing/src")
 
-local resolveRef = orionCanvas.resolveRef
+local resolveRef = OrionCanvas.resolveRef
 
-type ResolvedRef = orionCommon.ResolvedRef
+type ResolvedRef = OrionCommon.ResolvedRef
 
 local function resolveAll(urls: { string }): { ResolvedRef }
 	local resolved = {}
@@ -35,10 +35,10 @@ test.case("one query looks up issues and pull requests from one repository", fun
 	})
 	local result = lookupRefsAsync(
 		resolved,
-		{ now = "", since = "", doc = testing.createDoc({}), commands = {} },
+		{ now = "", since = "", doc = OrionTesting.createDoc({}), commands = {} },
 		function(argv)
 			table.insert(queries, argv)
-			return testing.result(
+			return OrionTesting.result(
 				true,
 				[[{"data": {
 				"p1": {"issue": {
@@ -72,9 +72,9 @@ test.case("refs that GitHub does not return are reported as not found", function
 	local resolved = resolveAll({ "https://github.com/vocksel/orion/issues/999999" })
 	local result = lookupRefsAsync(
 		resolved,
-		{ now = "", since = "", doc = testing.createDoc({}), commands = {} },
+		{ now = "", since = "", doc = OrionTesting.createDoc({}), commands = {} },
 		function()
-			return testing.result(true, nullAliases(1))
+			return OrionTesting.result(true, nullAliases(1))
 		end
 	)
 
@@ -86,9 +86,9 @@ test.case("a failed query fails every ref in its batch with the host", function(
 	local resolved = resolveAll({ "https://github.com/vocksel/orion/issues/1" })
 	local result = lookupRefsAsync(
 		resolved,
-		{ now = "", since = "", doc = testing.createDoc({}), commands = {} },
+		{ now = "", since = "", doc = OrionTesting.createDoc({}), commands = {} },
 		function()
-			return testing.result(false, "")
+			return OrionTesting.result(false, "")
 		end
 	)
 
@@ -104,10 +104,10 @@ test.case("many refs are looked up in batches of 25 per host", function(assert)
 	local calls = 0
 	local result = lookupRefsAsync(
 		resolveAll(urls),
-		{ now = "", since = "", doc = testing.createDoc({}), commands = {} },
+		{ now = "", since = "", doc = OrionTesting.createDoc({}), commands = {} },
 		function()
 			calls += 1
-			return testing.result(true, nullAliases(25))
+			return OrionTesting.result(true, nullAliases(25))
 		end
 	)
 
@@ -122,9 +122,9 @@ test.case("refs on a configured GitHub host query that host", function(assert)
 			{ id = "gh-roblox", kind = "github", host = "github.example.com", owners = { "Roblox" } },
 		}),
 	}
-	lookupRefsAsync(resolved, { now = "", since = "", doc = testing.createDoc({}), commands = {} }, function(argv)
+	lookupRefsAsync(resolved, { now = "", since = "", doc = OrionTesting.createDoc({}), commands = {} }, function(argv)
 		table.insert(hosts, argv)
-		return testing.result(true, nullAliases(1))
+		return OrionTesting.result(true, nullAliases(1))
 	end)
 
 	assert.eq(hosts[1][3], "--hostname")
@@ -136,10 +136,10 @@ test.case("looked-up refs carry their repository's id", function(assert)
 	local resolved = resolveAll({ "https://github.com/vocksel/orion/pull/251" })
 	local result = lookupRefsAsync(
 		resolved,
-		{ now = "", since = "", doc = testing.createDoc({}), commands = {} },
+		{ now = "", since = "", doc = OrionTesting.createDoc({}), commands = {} },
 		function(argv)
 			table.insert(queries, argv)
-			return testing.result(
+			return OrionTesting.result(
 				true,
 				[[{"data": {"p1": {"databaseId": 1, "pullRequest": {"title": "Add --ref",]]
 					.. [[ "url": "https://github.com/gummy-galaxy/orion/pull/251"}}}}]]

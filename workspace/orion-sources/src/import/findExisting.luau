@@ -1,11 +1,11 @@
-local orionCanvas = require("@workspace/orion-canvas/src")
-local orionCommon = require("@workspace/orion-common/src")
+local OrionCanvas = require("@workspace/orion-canvas/src")
+local OrionCommon = require("@workspace/orion-common/src")
 
-local findSameRef = orionCanvas.findSameRef
+local findSameRef = OrionCanvas.findSameRef
 
-type Doc = orionCommon.Doc
-type Item = orionCommon.Item
-type Ref = orionCommon.Ref
+type Doc = OrionCommon.Doc
+type Item = OrionCommon.Item
+type Ref = OrionCommon.Ref
 
 -- The card that already tracks this ref, matched the way ingest matches it.
 local function findExisting(doc: Doc, ref: Ref): Item?

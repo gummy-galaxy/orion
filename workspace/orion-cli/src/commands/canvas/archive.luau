@@ -1,12 +1,12 @@
 local cli = require("@batteries/cli")
 local json = require("@std/json")
 
+local OrionStorage = require("@workspace/orion-storage/src")
 local addArgument = require("@root/arguments/addArgument")
 local context = require("@root/context")
-local orionStorage = require("@workspace/orion-storage/src")
 local writeResult = require("@root/output/writeResult")
 
-local archiveWorkspace = orionStorage.archiveWorkspace
+local archiveWorkspace = OrionStorage.archiveWorkspace
 
 type Command = context.Command
 type Context = context.Context

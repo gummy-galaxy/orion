@@ -1,14 +1,14 @@
 local json = require("@std/json")
 
+local OrionCommon = require("@workspace/orion-common/src")
 local findPlacement = require("@root/placement/findPlacement")
 local getGroup = require("@root/groups/getGroup")
-local orionCommon = require("@workspace/orion-common/src")
 
-local createId = orionCommon.createId
-local geometry = orionCommon.geometry
+local createId = OrionCommon.createId
+local geometry = OrionCommon.geometry
 
-type Doc = orionCommon.Doc
-type Item = orionCommon.Item
+type Doc = OrionCommon.Doc
+type Item = OrionCommon.Item
 
 local function addImage(doc: Doc, label: string, extension: string, canvas: string, group: string?): Item
 	assert(label ~= "", "an image needs a label")

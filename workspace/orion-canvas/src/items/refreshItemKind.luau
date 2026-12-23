@@ -1,13 +1,13 @@
+local OrionCommon = require("@workspace/orion-common/src")
 local chooseItemKind = require("@root/items/chooseItemKind")
 local findRef = require("@root/refs/findRef")
 local isComponent = require("@root/items/isComponent")
 local isGate = require("@root/items/isGate")
 local isNote = require("@root/items/isNote")
-local orionCommon = require("@workspace/orion-common/src")
 
-local getStringField = orionCommon.getStringField
+local getStringField = OrionCommon.getStringField
 
-type Item = orionCommon.Item
+type Item = OrionCommon.Item
 
 -- Recomputes an item's kind from its repository, pull request, and gate status
 -- after its refs change.

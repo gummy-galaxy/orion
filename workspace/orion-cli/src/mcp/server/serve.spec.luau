@@ -1,10 +1,10 @@
 local json = require("@std/json")
 local test = require("@std/test")
 
+local OrionTesting = require("@workspace/orion-testing/src")
 local cli = require("@root")
 local mcpTypes = require("@root/mcp/types")
 local serve = require("@root/mcp/server/serve")
-local testing = require("@workspace/orion-testing/src")
 
 local need = assert
 
@@ -19,7 +19,7 @@ local function request(id: number, method: string): string
 end
 
 test.case("serve answers each line, however stdin splits it, and stops at end of input", function(assert)
-	local run = runner(testing.directory("mcp-serve"))
+	local run = runner(OrionTesting.directory("mcp-serve"))
 	local first, second = request(1, "ping"), request(2, "ping")
 	local chunks = {
 		`{first}\n{string.sub(second, 1, 10)}`,
@@ -45,7 +45,7 @@ test.case("serve answers each line, however stdin splits it, and stops at end of
 end)
 
 test.case("serve answers the message that finds the binary stale with an update error, then stops", function(assert)
-	local run = runner(testing.directory("mcp-serve-stale"))
+	local run = runner(OrionTesting.directory("mcp-serve-stale"))
 	local chunks = { `{request(1, "ping")}\n{request(2, "ping")}\n{request(3, "ping")}\n` }
 	local written: { string } = {}
 	local stale = false

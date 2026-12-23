@@ -1,15 +1,15 @@
 local test = require("@std/test")
 
+local OrionTesting = require("@workspace/orion-testing/src")
 local collectPullsAsync = require("@root/github/api/collectPullsAsync")
-local testing = require("@workspace/orion-testing/src")
 
 test.case("collect batches pull request lookups by host", function(assert)
-	local doc = testing.createDoc({
-		testing.task("public", "Public", "todo", nil, {
+	local doc = OrionTesting.createDoc({
+		OrionTesting.task("public", "Public", "todo", nil, {
 			repo = "flipbook-labs/flipbook",
 			refs = { { source = "github", kind = "pull", key = "flipbook-labs/flipbook#1" } },
 		}),
-		testing.task("private", "Private", "todo", nil, {
+		OrionTesting.task("private", "Private", "todo", nil, {
 			repo = "Roblox/avatar",
 			refs = { { source = "github", kind = "pull", key = "github.example.com/Roblox/avatar#2" } },
 		}),
@@ -19,13 +19,13 @@ test.case("collect batches pull request lookups by host", function(assert)
 		local query = argv[#argv]
 
 		if query:find("pullRequests(first:", 1, true) then
-			return testing.result(true, [[{"data":{"viewer":{"login":"vocksel","pullRequests":{"nodes":[]}}}}]])
+			return OrionTesting.result(true, [[{"data":{"viewer":{"login":"vocksel","pullRequests":{"nodes":[]}}}}]])
 		elseif query:find("search(query:", 1, true) then
-			return testing.result(true, [[{"data":{"search":{"nodes":[]}}}]])
+			return OrionTesting.result(true, [[{"data":{"search":{"nodes":[]}}}]])
 		end
 
 		table.insert(batches, argv)
-		return testing.result(true, [[{"data":{}}]])
+		return OrionTesting.result(true, [[{"data":{}}]])
 	end)
 	assert.eq(#batches, 2)
 	local hosts: { [string]: boolean } = {}
@@ -48,14 +48,14 @@ local AUTHORED = [[{"data":{"viewer":{"login":"vocksel","pullRequests":{"nodes":
 	.. [["owner":{"login":"vocksel"}}}]}}}}]]
 
 test.case("collect skips merged cards and fetches full state only for branch matches", function(assert)
-	local doc = testing.createDoc({
-		testing.task("merged", "Merged", "done", nil, {
+	local doc = OrionTesting.createDoc({
+		OrionTesting.task("merged", "Merged", "done", nil, {
 			refs = { { source = "github", kind = "pull", key = "vocksel/orion#1", status = "merged" } },
 		}),
-		testing.task("open", "Open", "review", nil, {
+		OrionTesting.task("open", "Open", "review", nil, {
 			refs = { { source = "github", kind = "pull", key = "vocksel/orion#2", status = "open" } },
 		}),
-		testing.task("branch", "Branch work", "todo", nil, {
+		OrionTesting.task("branch", "Branch work", "todo", nil, {
 			refs = { { source = "hop", kind = "branch", key = "vocksel/orion@agent/branch" } },
 		}),
 	})
@@ -64,11 +64,11 @@ test.case("collect skips merged cards and fetches full state only for branch mat
 		local query = argv[#argv]
 
 		if query:find("pullRequests(first:", 1, true) then
-			return testing.result(true, AUTHORED)
+			return OrionTesting.result(true, AUTHORED)
 		end
 
 		table.insert(batches, query)
-		return testing.result(true, [[{"data":{}}]])
+		return OrionTesting.result(true, [[{"data":{}}]])
 	end)
 
 	assert.eq(#batches, 1)
@@ -81,8 +81,8 @@ test.case("collect skips merged cards and fetches full state only for branch mat
 end)
 
 test.case("collect still refreshes cards when the authored list fails", function(assert)
-	local doc = testing.createDoc({
-		testing.task("open", "Open", "review", nil, {
+	local doc = OrionTesting.createDoc({
+		OrionTesting.task("open", "Open", "review", nil, {
 			refs = { { source = "github", kind = "pull", key = "vocksel/orion#2" } },
 		}),
 	})
@@ -90,12 +90,12 @@ test.case("collect still refreshes cards when the authored list fails", function
 		local query = argv[#argv]
 
 		if query:find("pullRequests(first:", 1, true) then
-			return testing.result(false, "", "gh: HTTP 401")
+			return OrionTesting.result(false, "", "gh: HTTP 401")
 		elseif query:find("viewer { login }", 1, true) then
-			return testing.result(true, [[{"data":{"viewer":{"login":"vocksel"}}}]])
+			return OrionTesting.result(true, [[{"data":{"viewer":{"login":"vocksel"}}}]])
 		end
 
-		return testing.result(true, [[{"data":{"p1":{"pullRequest":{"number":2,"state":"OPEN","url":"u2"}}}}]])
+		return OrionTesting.result(true, [[{"data":{"p1":{"pullRequest":{"number":2,"state":"OPEN","url":"u2"}}}}]])
 	end)
 
 	assert.eq(fetched.viewer, "vocksel")
@@ -106,8 +106,8 @@ test.case("collect still refreshes cards when the authored list fails", function
 end)
 
 test.case("collect asks for the jobs of failing pull requests and leaves optional failures out", function(assert)
-	local doc = testing.createDoc({
-		testing.task("failing", "Failing", "review", nil, {
+	local doc = OrionTesting.createDoc({
+		OrionTesting.task("failing", "Failing", "review", nil, {
 			repo = "vocksel/orion",
 			refs = { { source = "github", kind = "pull", key = "vocksel/orion#341" } },
 		}),
@@ -117,10 +117,10 @@ test.case("collect asks for the jobs of failing pull requests and leaves optiona
 		local query = argv[#argv]
 
 		if query:find("pullRequests(first:", 1, true) then
-			return testing.result(true, [[{"data":{"viewer":{"login":"vocksel","pullRequests":{"nodes":[]}}}}]])
+			return OrionTesting.result(true, [[{"data":{"viewer":{"login":"vocksel","pullRequests":{"nodes":[]}}}}]])
 		elseif query:find("isRequired", 1, true) then
 			jobQueries += 1
-			return testing.result(
+			return OrionTesting.result(
 				true,
 				[[{"data":{"c1":{"pullRequest":{"commits":{"nodes":[{"commit":{"statusCheckRollup":{"contexts":]]
 					.. [[{"nodes":[{"__typename":"CheckRun","name":"docs","conclusion":"FAILURE","isRequired":false},]]
@@ -129,7 +129,7 @@ test.case("collect asks for the jobs of failing pull requests and leaves optiona
 			)
 		end
 
-		return testing.result(
+		return OrionTesting.result(
 			true,
 			[[{"data":{"p1":{"pullRequest":{"number":341,"title":"t","url":"u","state":"OPEN","isDraft":true,]]
 				.. [["author":{"login":"vocksel"},"updatedAt":"now","additions":1,"deletions":1,]]

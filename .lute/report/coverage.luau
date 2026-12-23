@@ -9,11 +9,10 @@ local json = require("@std/json")
 local path = require("@std/path")
 local process = require("@std/process")
 
-local orionCommon = require("@workspace/orion-common/src")
-local orionSources = require("@workspace/orion-sources/src")
+local OrionCommon = require("@workspace/orion-common/src")
+local upsertCommentAsync = require("@repository/.lute/lib/github/upsertCommentAsync")
 
-local command = orionCommon.command
-local upsertCommentAsync = orionSources.upsertCommentAsync
+local command = OrionCommon.command
 
 type Metric = { total: number, covered: number, pct: number }
 

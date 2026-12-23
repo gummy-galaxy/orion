@@ -1,19 +1,19 @@
 local test = require("@std/test")
 
+local OrionTesting = require("@workspace/orion-testing/src")
 local findItem = require("@root/items/findItem")
 local getItem = require("@root/items/getItem")
 local moveItem = require("@root/placement/moveItem")
-local testing = require("@workspace/orion-testing/src")
 local ungroup = require("@root/groups/ungroup")
 
-local task = testing.task
+local task = OrionTesting.task
 
 test.case("move marks the group it moves into, and ungroup marks the group that takes its items", function(assert)
-	local doc = testing.createDoc({
-		testing.group("outer", "Outer"),
-		testing.group("inner", "Inner", "outer"),
+	local doc = OrionTesting.createDoc({
+		OrionTesting.group("outer", "Outer"),
+		OrionTesting.group("inner", "Inner", "outer"),
 		task("x", "X", "todo", "inner"),
-		testing.group("other", "Other"),
+		OrionTesting.group("other", "Other"),
 		task("y", "Y", "todo"),
 	})
 	moveItem(doc, "y", "other")
@@ -24,11 +24,11 @@ test.case("move marks the group it moves into, and ungroup marks the group that 
 end)
 
 test.case("tidying a group the CLI joins keeps a pending marker and skips custom groups", function(assert)
-	local pending = testing.group("pending", "Pending")
+	local pending = OrionTesting.group("pending", "Pending")
 	pending.data.layout = "pending"
-	local custom = testing.group("custom", "Custom")
+	local custom = OrionTesting.group("custom", "Custom")
 	custom.data.arrange = "custom"
-	local doc = testing.createDoc({
+	local doc = OrionTesting.createDoc({
 		pending,
 		custom,
 		task("a", "A", "todo"),
@@ -42,7 +42,11 @@ test.case("tidying a group the CLI joins keeps a pending marker and skips custom
 end)
 
 test.case("move drops groups it leaves empty and refuses cycles", function(assert)
-	local doc = testing.createDoc({ testing.group("g", "G"), testing.group("h", "H"), task("a", "A", "todo", "g") })
+	local doc = OrionTesting.createDoc({
+		OrionTesting.group("g", "G"),
+		OrionTesting.group("h", "H"),
+		task("a", "A", "todo", "g"),
+	})
 	moveItem(doc, "a", "h")
 	assert.eq(findItem(doc, "g"), nil)
 	assert.throws(function()
@@ -51,10 +55,10 @@ test.case("move drops groups it leaves empty and refuses cycles", function(asser
 end)
 
 test.case("an empty group made on purpose survives moves elsewhere, and emptied groups still go", function(assert)
-	local doc = testing.createDoc({
-		testing.group("g", "G"),
-		testing.group("h", "H"),
-		testing.group("kept", "Kept"),
+	local doc = OrionTesting.createDoc({
+		OrionTesting.group("g", "G"),
+		OrionTesting.group("h", "H"),
+		OrionTesting.group("kept", "Kept"),
 		task("a", "A", "todo", "g"),
 		task("b", "B", "todo"),
 	})

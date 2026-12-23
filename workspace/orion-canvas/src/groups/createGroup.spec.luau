@@ -1,17 +1,17 @@
 local test = require("@std/test")
 
+local OrionTesting = require("@workspace/orion-testing/src")
 local countProgress = require("@root/items/countProgress")
 local createGroup = require("@root/groups/createGroup")
 local derive = require("@root/derive")
 local isGroup = require("@root/groups/isGroup")
-local testing = require("@workspace/orion-testing/src")
 
-local task = testing.task
+local task = OrionTesting.task
 
 test.case("create makes an empty group at the top or inside another group", function(assert)
-	local doc = testing.createDoc({ testing.group("ws", "Workspace"), task("a", "A", "todo") })
+	local doc = OrionTesting.createDoc({ OrionTesting.group("ws", "Workspace"), task("a", "A", "todo") })
 	local weekly = createGroup(doc, "Week 1")
-	assert.eq(testing.isRandomId(weekly.id), true)
+	assert.eq(OrionTesting.isRandomId(weekly.id), true)
 	assert.eq(weekly.parentId, nil)
 	local inner = createGroup(doc, "Monday", "ws")
 	assert.eq(inner.parentId, "ws")

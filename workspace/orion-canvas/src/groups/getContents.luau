@@ -1,8 +1,8 @@
+local OrionCommon = require("@workspace/orion-common/src")
 local isGroup = require("@root/groups/isGroup")
-local orionCommon = require("@workspace/orion-common/src")
 
-type Doc = orionCommon.Doc
-type Item = orionCommon.Item
+type Doc = OrionCommon.Doc
+type Item = OrionCommon.Item
 
 -- Everything inside a group at any depth, parents before their children.
 local function getContents(doc: Doc, id: string): { Item }

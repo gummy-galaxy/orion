@@ -1,12 +1,12 @@
 local fs = require("@std/fs")
 local test = require("@std/test")
 
+local OrionTesting = require("@workspace/orion-testing/src")
 local getDocPath = require("@root/canvases/getDocPath")
 local loadDoc = require("@root/canvases/loadDoc")
-local testing = require("@workspace/orion-testing/src")
 
 test.case("load reads a missing data file as an empty workspace without writing it", function(assert)
-	local dir = testing.directory("missing")
+	local dir = OrionTesting.directory("missing")
 	local doc = loadDoc(dir)
 	assert.eq(doc.revision, 0)
 	assert.eq(#doc.nodes, 0)

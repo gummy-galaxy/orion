@@ -1,8 +1,8 @@
-local orionCommon = require("@workspace/orion-common/src")
+local OrionCommon = require("@workspace/orion-common/src")
 
-local geometry = orionCommon.geometry
+local geometry = OrionCommon.geometry
 
-type Item = orionCommon.Item
+type Item = OrionCommon.Item
 
 -- The space above a group's cards: its title row, plus the header band when the
 -- group has a header.

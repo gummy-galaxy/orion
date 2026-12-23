@@ -1,3 +1,4 @@
+local OrionCommon = require("@workspace/orion-common/src")
 local adapterTypes = require("@root/types")
 local applyPulls = require("@root/github/pulls/applyPulls")
 local applyRepositories = require("@root/github/repositories/applyRepositories")
@@ -5,12 +6,11 @@ local collectPullsAsync = require("@root/github/api/collectPullsAsync")
 local fetchRepositoriesAsync = require("@root/github/api/fetchRepositoriesAsync")
 local githubTypes = require("@root/github/types")
 local healRefKeys = require("@root/github/refs/healRefKeys")
-local orionCommon = require("@workspace/orion-common/src")
 local setRepository = require("@root/github/repositories/setRepository")
 local trackCheckSnoozes = require("@root/github/checks/trackCheckSnoozes")
 
-type Doc = orionCommon.Doc
-type CommandRunner = orionCommon.CommandRunner
+type Doc = OrionCommon.Doc
+type CommandRunner = OrionCommon.CommandRunner
 type RefreshOptions = adapterTypes.RefreshOptions
 
 local function refreshAsync(doc: Doc, run: CommandRunner, options: RefreshOptions): (Doc) -> githubTypes.Report

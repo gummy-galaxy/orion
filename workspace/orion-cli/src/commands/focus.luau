@@ -1,14 +1,14 @@
 local cli = require("@batteries/cli")
 local json = require("@std/json")
 
+local OrionCanvas = require("@workspace/orion-canvas/src")
+local OrionStorage = require("@workspace/orion-storage/src")
 local context = require("@root/context")
-local orionCanvas = require("@workspace/orion-canvas/src")
-local orionStorage = require("@workspace/orion-storage/src")
 
-local derive = orionCanvas.derive
-local loadDoc = orionStorage.loadDoc
-local readFocus = orionStorage.readFocus
-local renderFocus = orionCanvas.renderFocus
+local derive = OrionCanvas.derive
+local loadDoc = OrionStorage.loadDoc
+local readFocus = OrionStorage.readFocus
+local renderFocus = OrionCanvas.renderFocus
 
 type Command = context.Command
 type Context = context.Context

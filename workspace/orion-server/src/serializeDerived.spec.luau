@@ -1,15 +1,15 @@
 local json = require("@std/json")
 local test = require("@std/test")
 
-local orionCanvas = require("@workspace/orion-canvas/src")
+local OrionCanvas = require("@workspace/orion-canvas/src")
+local OrionTesting = require("@workspace/orion-testing/src")
 local serializeDerived = require("@root/serializeDerived")
-local testing = require("@workspace/orion-testing/src")
 
-local derive = orionCanvas.derive
+local derive = OrionCanvas.derive
 
 test.case("serializeDerived writes every map as an object, even when empty", function(assert)
 	local parsed = json.asObject(
-		json.deserialize(json.serialize(serializeDerived(derive(testing.createDoc({}))))) :: json.Value
+		json.deserialize(json.serialize(serializeDerived(derive(OrionTesting.createDoc({}))))) :: json.Value
 	) :: json.Object
 	assert.eq(json.asObject(parsed.status) ~= nil, true)
 	assert.eq(json.asObject(parsed.flow) ~= nil, true)
@@ -23,10 +23,11 @@ test.case("serializeDerived writes every map as an object, even when empty", fun
 end)
 
 test.case("serializeDerived keys values by item id and sends group counts", function(assert)
-	local doc = testing.createDoc(
-		{ testing.group("g", "Group"), testing.task("a", "A", "todo", "g"), testing.task("b", "B", "todo") },
-		{ { "a", "b" } }
-	)
+	local doc = OrionTesting.createDoc({
+		OrionTesting.group("g", "Group"),
+		OrionTesting.task("a", "A", "todo", "g"),
+		OrionTesting.task("b", "B", "todo"),
+	}, { { "a", "b" } })
 	local parsed =
 		json.asObject(json.deserialize(json.serialize(serializeDerived(derive(doc)))) :: json.Value) :: json.Object
 	local status = json.asObject(parsed.status) :: json.Object
@@ -47,8 +48,10 @@ test.case("serializeDerived keys values by item id and sends group counts", func
 end)
 
 test.case("serializeDerived sends the work where it's your move", function(assert)
-	local doc =
-		testing.createDoc({ testing.task("a", "A", "todo", nil, { who = "you" }), testing.task("b", "B", "todo") })
+	local doc = OrionTesting.createDoc({
+		OrionTesting.task("a", "A", "todo", nil, { who = "you" }),
+		OrionTesting.task("b", "B", "todo"),
+	})
 	local parsed =
 		json.asObject(json.deserialize(json.serialize(serializeDerived(derive(doc)))) :: json.Value) :: json.Object
 	local attention = json.asObject(parsed.attention) :: json.Object
@@ -64,7 +67,7 @@ test.case("serializeDerived sends snoozed pull request facts with when each snoo
 		failedChecks = { json.object({ name = "docs" }) },
 	})
 	local ref = json.object({ source = "github", kind = "pull", key = "vocksel/orion#12", details = details })
-	local doc = testing.createDoc({ testing.task("a", "A", "review", nil, json.object({ refs = { ref } })) })
+	local doc = OrionTesting.createDoc({ OrionTesting.task("a", "A", "review", nil, json.object({ refs = { ref } })) })
 	table.insert(doc.settings.checkSnoozes, {
 		repo = "vocksel/orion",
 		name = "docs",

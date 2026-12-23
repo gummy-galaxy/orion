@@ -4,24 +4,24 @@ local json = require("@std/json")
 local task = require("@std/task")
 local time = require("@std/time")
 
-local orionCommon = require("@workspace/orion-common/src")
-local orionSources = require("@workspace/orion-sources/src")
-local orionStorage = require("@workspace/orion-storage/src")
+local OrionCommon = require("@workspace/orion-common/src")
+local OrionSources = require("@workspace/orion-sources/src")
+local OrionStorage = require("@workspace/orion-storage/src")
 
-local collectSessionsAsync = orionSources.collectSessionsAsync
-local getAdapter = orionSources.getAdapter
-local getWorkspaceDir = orionStorage.getWorkspaceDir
-local loadDoc = orionStorage.loadDoc
-local placeRecords = orionSources.placeRecords
-local runCommand = orionCommon.command
-local runTransaction = orionStorage.runTransaction
+local collectSessionsAsync = OrionSources.collectSessionsAsync
+local getAdapter = OrionSources.getAdapter
+local getWorkspaceDir = OrionStorage.getWorkspaceDir
+local loadDoc = OrionStorage.loadDoc
+local placeRecords = OrionSources.placeRecords
+local runCommand = OrionCommon.command
+local runTransaction = OrionStorage.runTransaction
 
-type AgentVerbs = orionSources.AgentVerbs
-type Result = orionSources.IngestResult
-type SessionCache = orionSources.SessionCache
-type Doc = orionCommon.Doc
-type Source = orionCommon.Source
-type Runner = orionCommon.CommandRunner
+type AgentVerbs = OrionSources.AgentVerbs
+type Result = OrionSources.IngestResult
+type SessionCache = OrionSources.SessionCache
+type Doc = OrionCommon.Doc
+type Source = OrionCommon.Source
+type Runner = OrionCommon.CommandRunner
 type Watch = typeof(fs.watch(""))
 
 -- How often the loop drains its watches.

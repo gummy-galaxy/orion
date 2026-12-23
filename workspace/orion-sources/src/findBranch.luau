@@ -1,10 +1,10 @@
-local orionCanvas = require("@workspace/orion-canvas/src")
-local orionCommon = require("@workspace/orion-common/src")
+local OrionCanvas = require("@workspace/orion-canvas/src")
+local OrionCommon = require("@workspace/orion-common/src")
 
-local findRef = orionCanvas.findRef
+local findRef = OrionCanvas.findRef
 
-type Doc = orionCommon.Doc
-type Item = orionCommon.Item
+type Doc = OrionCommon.Doc
+type Item = OrionCommon.Item
 
 local function findBranch(doc: Doc, repo: string, branch: string): Item?
 	for _, item in doc.nodes do

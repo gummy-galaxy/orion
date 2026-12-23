@@ -1,13 +1,13 @@
 local test = require("@std/test")
 
+local OrionTesting = require("@workspace/orion-testing/src")
 local insertBetween = require("@root/links/insertBetween")
 local linkItems = require("@root/links/linkItems")
-local testing = require("@workspace/orion-testing/src")
 
-local task = testing.task
+local task = OrionTesting.task
 
 test.case("link sets, keeps, and clears a label, and insertBetween keeps it on the first half", function(assert)
-	local doc = testing.createDoc({ task("a", "A", "todo"), task("b", "B", "todo"), task("n", "N", "todo") })
+	local doc = OrionTesting.createDoc({ task("a", "A", "todo"), task("b", "B", "todo"), task("n", "N", "todo") })
 	local link = linkItems(doc, "a", "b", "blocks", "  HTTP  ")
 	assert.eq(link.label, "HTTP")
 	linkItems(doc, "a", "b", "related")

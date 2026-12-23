@@ -1,18 +1,18 @@
 local json = require("@std/json")
 
+local OrionCanvas = require("@workspace/orion-canvas/src")
+local OrionCommon = require("@workspace/orion-common/src")
 local getRepoId = require("@root/github/repositories/getRepoId")
 local getString = require("@root/github/getString")
 local githubTypes = require("@root/github/types")
-local orionCanvas = require("@workspace/orion-canvas/src")
-local orionCommon = require("@workspace/orion-common/src")
 local queryAsync = require("@root/github/api/queryAsync")
 
-local getKeyRepo = orionCanvas.getKeyRepo
-local getRefs = orionCanvas.getRefs
+local getKeyRepo = OrionCanvas.getKeyRepo
+local getRefs = OrionCanvas.getRefs
 
-type Doc = orionCommon.Doc
-type CommandRunner = orionCommon.CommandRunner
-type KeyRepo = orionCanvas.KeyRepo
+type Doc = OrionCommon.Doc
+type CommandRunner = OrionCommon.CommandRunner
+type KeyRepo = OrionCanvas.KeyRepo
 type FoundRepository = githubTypes.FoundRepository
 
 local BATCH_SIZE = 25

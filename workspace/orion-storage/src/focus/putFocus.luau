@@ -3,11 +3,11 @@ local json = require("@std/json")
 local path = require("@std/path")
 local process = require("@std/process")
 
+local OrionCommon = require("@workspace/orion-common/src")
 local clearFocus = require("@root/focus/clearFocus")
-local orionCommon = require("@workspace/orion-common/src")
 
-local ensureDirectory = orionCommon.ensureDirectory
-local fileNames = orionCommon.fileNames
+local ensureDirectory = OrionCommon.ensureDirectory
+local fileNames = OrionCommon.fileNames
 
 local writeSequence = 0
 

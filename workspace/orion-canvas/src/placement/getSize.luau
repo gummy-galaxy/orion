@@ -1,9 +1,9 @@
+local OrionCommon = require("@workspace/orion-common/src")
 local estimateTaskHeight = require("@root/placement/estimateTaskHeight")
-local orionCommon = require("@workspace/orion-common/src")
 
-local geometry = orionCommon.geometry
+local geometry = OrionCommon.geometry
 
-type Item = orionCommon.Item
+type Item = OrionCommon.Item
 
 -- The size the app draws an item at. A card takes the height the app last
 -- measured for it, or an estimate from its text until the app has measured it.

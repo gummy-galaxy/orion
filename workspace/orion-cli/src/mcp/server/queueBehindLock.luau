@@ -1,7 +1,7 @@
+local OrionCommon = require("@workspace/orion-common/src")
 local mcpTypes = require("@root/mcp/types")
-local orionCommon = require("@workspace/orion-common/src")
 
-local fileNames = orionCommon.fileNames
+local fileNames = OrionCommon.fileNames
 
 type Run = mcpTypes.Run
 

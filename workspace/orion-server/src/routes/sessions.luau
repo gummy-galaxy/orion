@@ -1,19 +1,19 @@
 local json = require("@std/json")
 local net = require("@lute/net/server")
 
-local orionCommon = require("@workspace/orion-common/src")
-local orionSources = require("@workspace/orion-sources/src")
-local orionStorage = require("@workspace/orion-storage/src")
+local OrionCommon = require("@workspace/orion-common/src")
+local OrionSources = require("@workspace/orion-sources/src")
+local OrionStorage = require("@workspace/orion-storage/src")
 local shared = require("@root/routes/shared")
 
-local getAdapter = orionSources.getAdapter
-local getErrorText = orionCommon.getErrorText
-local getWorkspaceDir = orionStorage.getWorkspaceDir
-local loadDoc = orionStorage.loadDoc
-local runCommand = orionCommon.command
+local getAdapter = OrionSources.getAdapter
+local getErrorText = OrionCommon.getErrorText
+local getWorkspaceDir = OrionStorage.getWorkspaceDir
+local loadDoc = OrionStorage.loadDoc
+local runCommand = OrionCommon.command
 
 type Response = shared.Response
-type CommandRunner = orionCommon.CommandRunner
+type CommandRunner = OrionCommon.CommandRunner
 
 local DEFAULT_LIMIT = 12
 local MAX_LIMIT = 50

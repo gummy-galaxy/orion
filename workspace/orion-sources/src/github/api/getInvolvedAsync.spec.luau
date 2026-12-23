@@ -1,16 +1,16 @@
 local test = require("@std/test")
 
+local OrionTesting = require("@workspace/orion-testing/src")
 local getInvolvedAsync = require("@root/github/api/getInvolvedAsync")
-local testing = require("@workspace/orion-testing/src")
 
 test.case("involved search filters repositories", function(assert)
 	local calls = 0
 	local pulls, issues, viewer = getInvolvedAsync(function()
 		calls += 1
 		if calls == 1 then
-			return testing.result(true, [[{"data":{"viewer":{"login":"vocksel"}}}]])
+			return OrionTesting.result(true, [[{"data":{"viewer":{"login":"vocksel"}}}]])
 		end
-		return testing.result(
+		return OrionTesting.result(
 			true,
 			[[{"data":{"search":{"nodes":[{"number":14,"title":"Issue","url":"u","repository":{"name":"orion",]]
 				.. [["owner":{"login":"vocksel"}}}],"pageInfo":{"hasNextPage":false}}}}]]
@@ -27,18 +27,18 @@ test.case("involved search halves a page that times out and keeps that size", fu
 		local query = argv[#argv]
 
 		if query:find("viewer { login }", 1, true) then
-			return testing.result(true, [[{"data":{"viewer":{"login":"vocksel"}}}]])
+			return OrionTesting.result(true, [[{"data":{"viewer":{"login":"vocksel"}}}]])
 		end
 
 		local size = query:match("first: (%d+)") :: string
 		table.insert(sizes, size)
 
 		if size == "100" then
-			return testing.result(false, "", "gh: HTTP 502")
+			return OrionTesting.result(false, "", "gh: HTTP 502")
 		end
 
 		local hasNext = if query:find("after:", 1, true) then "false" else "true"
-		return testing.result(
+		return OrionTesting.result(
 			true,
 			`\{"data":\{"search":\{"nodes":[],"pageInfo":\{"hasNextPage":{hasNext},"endCursor":"next"}}}}`
 		)

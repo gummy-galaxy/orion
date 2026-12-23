@@ -1,7 +1,7 @@
 local test = require("@std/test")
 
+local OrionTesting = require("@workspace/orion-testing/src")
 local pollNotificationsAsync = require("@root/github/api/pollNotificationsAsync")
-local testing = require("@workspace/orion-testing/src")
 
 local LAST_MODIFIED = "Sun, 18 Oct 2026 15:53:33 GMT"
 
@@ -13,7 +13,7 @@ test.case("the first poll only records the newest notification's time", function
 	local calls: { { string } } = {}
 	local poll = pollNotificationsAsync(function(argv)
 		table.insert(calls, argv)
-		return testing.result(true, response("200 OK", "[]"))
+		return OrionTesting.result(true, response("200 OK", "[]"))
 	end, "github.com", nil)
 
 	assert.eq(#calls, 1)
@@ -29,7 +29,7 @@ test.case("an unchanged poll answers 304 and keeps its time", function(assert)
 	local argv: { string } = {}
 	local poll = pollNotificationsAsync(function(given)
 		argv = given
-		return testing.result(false, response("304 Not Modified"), "gh: HTTP 304")
+		return OrionTesting.result(false, response("304 Not Modified"), "gh: HTTP 304")
 	end, "github.com", LAST_MODIFIED)
 
 	assert.eq(argv[table.find(argv, "--header") :: number + 1], `If-Modified-Since: {LAST_MODIFIED}`)
@@ -47,7 +47,7 @@ test.case("a changed poll names each pull request once and skips other subjects"
 		{"subject":{"type":"PullRequest","url":"https://api.github.com/repos/flipbook-labs/flipbook/pulls/658"}}
 	]]=]
 	local poll = pollNotificationsAsync(function()
-		return testing.result(true, response("200 OK", body))
+		return OrionTesting.result(true, response("200 OK", body))
 	end, "github.com", "Sat, 17 Oct 2026 01:02:03 GMT")
 
 	assert.eq(poll.changed, true)
@@ -63,7 +63,7 @@ test.case("an enterprise poll asks its host and keeps the host on each pull requ
 	local argv: { string } = {}
 	local poll = pollNotificationsAsync(function(given)
 		argv = given
-		return testing.result(
+		return OrionTesting.result(
 			true,
 			response(
 				"200 OK",
@@ -80,7 +80,7 @@ end)
 test.case("a failed poll raises with gh's message", function(assert)
 	assert.throws(function()
 		pollNotificationsAsync(function()
-			return testing.result(false, "HTTP/2.0 401 Unauthorized\n\n{}", "gh: Bad credentials (HTTP 401)")
+			return OrionTesting.result(false, "HTTP/2.0 401 Unauthorized\n\n{}", "gh: Bad credentials (HTTP 401)")
 		end, "github.com", LAST_MODIFIED)
 	end)
 end)

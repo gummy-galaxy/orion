@@ -2,10 +2,10 @@ local fs = require("@std/fs")
 local path = require("@std/path")
 local test = require("@std/test")
 
+local OrionTesting = require("@workspace/orion-testing/src")
 local getDocPath = require("@root/canvases/getDocPath")
 local loadDoc = require("@root/canvases/loadDoc")
 local migrateCanvasFiles = require("@root/migrations/migrateCanvasFiles")
-local testing = require("@workspace/orion-testing/src")
 
 local function noServer(_root: string): number?
 	return nil
@@ -36,7 +36,7 @@ local LEGACY_DOC = [[{
 -- A data folder as an older Orion left it: the default canvas in the root and
 -- one named canvas.
 local function legacyRoot(name: string): string
-	local root = testing.directory(name)
+	local root = OrionTesting.directory(name)
 	local planning = path.join(root, "canvases", "planning")
 	fs.createDirectory(planning, { makeParents = true })
 	fs.writeStringToFile(path.join(root, "orion.json"), LEGACY_DOC)
@@ -45,7 +45,7 @@ local function legacyRoot(name: string): string
 end
 
 test.case("a data folder without orion.json has nothing to move", function(assert)
-	local root = testing.directory("canvas-files-fresh")
+	local root = OrionTesting.directory("canvas-files-fresh")
 	assert.eq(migrateCanvasFiles(root, OPTIONS), false)
 	assert.eq(fs.exists(root), false)
 end)

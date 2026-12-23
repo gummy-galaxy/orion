@@ -1,10 +1,10 @@
 local test = require("@std/test")
 
+local OrionTesting = require("@workspace/orion-testing/src")
 local findRef = require("@root/refs/findRef")
-local testing = require("@workspace/orion-testing/src")
 
 test.case("findRef matches kind and key without case", function(assert)
-	local item = testing.task("a", "A", "todo", nil, {
+	local item = OrionTesting.task("a", "A", "todo", nil, {
 		refs = {
 			{ source = "jira", kind = "issue", key = "ORN-1" },
 			{ source = "github", kind = "issue", key = "vocksel/orion#1" },

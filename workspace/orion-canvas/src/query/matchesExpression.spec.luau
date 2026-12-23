@@ -1,13 +1,13 @@
 local json = require("@std/json")
 local test = require("@std/test")
 
+local OrionTesting = require("@workspace/orion-testing/src")
 local createScope = require("@root/query/createScope")
 local matchesExpression = require("@root/query/matchesExpression")
 local parseExpression = require("@root/query/parseExpression")
-local testing = require("@workspace/orion-testing/src")
 
 test.case("matches derived status and source references", function(assert)
-	local item = testing.task("pr-card", "Fix Query", "todo", "scope", {
+	local item = OrionTesting.task("pr-card", "Fix Query", "todo", "scope", {
 		repo = "vocksel/orion",
 		refs = {
 			json.object({
@@ -19,7 +19,7 @@ test.case("matches derived status and source references", function(assert)
 			json.object({ source = "jira", kind = "issue", key = "ORION-86" }),
 		},
 	})
-	local doc = testing.createDoc({ testing.group("scope", "Scope"), item })
+	local doc = OrionTesting.createDoc({ OrionTesting.group("scope", "Scope"), item })
 	local scope = createScope(doc)
 	for _, expression in
 		{
@@ -41,9 +41,9 @@ test.case("matches derived status and source references", function(assert)
 end)
 
 test.case("note matches the card's note text, and a missing note never matches", function(assert)
-	local item = testing.task("noted", "Noted", "todo", nil, { note = "Confirm the release date" })
-	local bare = testing.task("bare", "Bare", "todo")
-	local doc = testing.createDoc({ item, bare })
+	local item = OrionTesting.task("noted", "Noted", "todo", nil, { note = "Confirm the release date" })
+	local bare = OrionTesting.task("bare", "Bare", "todo")
+	local doc = OrionTesting.createDoc({ item, bare })
 	local scope = createScope(doc)
 	assert.eq(matchesExpression(scope, item, parseExpression([[note ~ "RELEASE"]])), true)
 	assert.eq(matchesExpression(scope, item, parseExpression([[note = "Confirm the release date"]])), true)
@@ -52,8 +52,8 @@ test.case("note matches the card's note text, and a missing note never matches",
 end)
 
 test.case("missing fields stay unmatched under inequality and not", function(assert)
-	local item = testing.task("plain", "Plain", "todo")
-	local doc = testing.createDoc({ item })
+	local item = OrionTesting.task("plain", "Plain", "todo")
+	local doc = OrionTesting.createDoc({ item })
 	local scope = createScope(doc)
 	for _, expression in
 		{
@@ -69,11 +69,11 @@ test.case("missing fields stay unmatched under inequality and not", function(ass
 end)
 
 test.case("group matches by id, label, or path, ignoring case", function(assert)
-	local item = testing.task("card", "Card", "todo", "docs")
-	local loose = testing.task("loose", "Loose", "todo")
-	local doc = testing.createDoc({
-		testing.group("release", "Release"),
-		testing.group("docs", "Docs", "release"),
+	local item = OrionTesting.task("card", "Card", "todo", "docs")
+	local loose = OrionTesting.task("loose", "Loose", "todo")
+	local doc = OrionTesting.createDoc({
+		OrionTesting.group("release", "Release"),
+		OrionTesting.group("docs", "Docs", "release"),
 		item,
 		loose,
 	})
@@ -103,12 +103,12 @@ test.case("group matches by id, label, or path, ignoring case", function(assert)
 end)
 
 test.case("within matches a group holding the node at any depth", function(assert)
-	local item = testing.task("card", "Card", "todo", "docs")
-	local loose = testing.task("loose", "Loose", "todo")
-	local doc = testing.createDoc({
-		testing.group("release", "Release"),
-		testing.group("docs", "Docs", "release"),
-		testing.group("other", "Other"),
+	local item = OrionTesting.task("card", "Card", "todo", "docs")
+	local loose = OrionTesting.task("loose", "Loose", "todo")
+	local doc = OrionTesting.createDoc({
+		OrionTesting.group("release", "Release"),
+		OrionTesting.group("docs", "Docs", "release"),
+		OrionTesting.group("other", "Other"),
 		item,
 		loose,
 	})
@@ -136,7 +136,7 @@ test.case("within matches a group holding the node at any depth", function(asser
 end)
 
 test.case("who and a source's priority match, and cards without them never do", function(assert)
-	local item = testing.task("jira-card", "Jira card", "todo", nil, {
+	local item = OrionTesting.task("jira-card", "Jira card", "todo", nil, {
 		who = "you",
 		refs = {
 			json.object({ source = "github", kind = "pull", key = "gummy-galaxy/orion#1" }),
@@ -148,8 +148,8 @@ test.case("who and a source's priority match, and cards without them never do", 
 			}),
 		},
 	})
-	local bare = testing.task("bare", "Bare", "todo")
-	local scope = createScope(testing.createDoc({ item, bare }))
+	local bare = OrionTesting.task("bare", "Bare", "todo")
+	local scope = createScope(OrionTesting.createDoc({ item, bare }))
 
 	for _, expression in { [[who = "you"]], [[priority = "High"]], [[priority ~ "high"]], [[priority != "Low"]] } do
 		assert.eq(matchesExpression(scope, item, parseExpression(expression)), true)

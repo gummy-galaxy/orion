@@ -3,24 +3,24 @@ local json = require("@std/json")
 local path = require("@std/path")
 local test = require("@std/test")
 
-local orionStorage = require("@workspace/orion-storage/src")
-local testing = require("@workspace/orion-testing/src")
+local OrionStorage = require("@workspace/orion-storage/src")
+local OrionTesting = require("@workspace/orion-testing/src")
 
-local getWorkspaceDir = orionStorage.getWorkspaceDir
-local putFocus = orionStorage.putFocus
-local runTransaction = orionStorage.runTransaction
+local getWorkspaceDir = OrionStorage.getWorkspaceDir
+local putFocus = OrionStorage.putFocus
+local runTransaction = OrionStorage.runTransaction
 
 test.case("focus says when the app isn't reporting", function(assert)
-	local _, run = testing.createHarness("focus-closed")
+	local _, run = OrionTesting.createHarness("focus-closed")
 	assert.strContains(run({ "focus" }), "isn't open")
 	local shown = json.asObject(json.deserialize(run({ "focus", "--json" })) :: json.Value)
 	assert.eq(shown and shown.appOpen, false)
 end)
 
 test.case("focus shows the open group and the selection the app reported", function(assert)
-	local dir, run = testing.createHarness("focus")
+	local dir, run = OrionTesting.createHarness("focus")
 	runTransaction(dir, function(doc)
-		table.insert(doc.nodes, testing.group("top", "Roadmap"))
+		table.insert(doc.nodes, OrionTesting.group("top", "Roadmap"))
 		doc.nodes[1].parentId = "top"
 	end)
 	fs.writeStringToFile(
@@ -44,7 +44,7 @@ test.case("focus shows the open group and the selection the app reported", funct
 end)
 
 test.case("focus at the top level can select a group", function(assert)
-	local dir, run = testing.createHarness("focus-top")
+	local dir, run = OrionTesting.createHarness("focus-top")
 	fs.writeStringToFile(path.join(dir, "focus.json"), [[{"tab":"t","open":null,"selected":["ws"]}]])
 	local text = run({ "focus" })
 	assert.strContains(text, "Open: the top level")
@@ -57,7 +57,7 @@ test.case("focus at the top level can select a group", function(assert)
 end)
 
 test.case("focus reads the requested workspace", function(assert)
-	local root, run = testing.createHarness("focus-workspace")
+	local root, run = OrionTesting.createHarness("focus-workspace")
 	run({ "canvas", "create", "planning" })
 	local planning = getWorkspaceDir(root, "planning")
 	putFocus(root, "default-tab", nil, { "ws" })

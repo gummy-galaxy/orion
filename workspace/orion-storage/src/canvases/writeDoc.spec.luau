@@ -2,13 +2,13 @@ local fs = require("@std/fs")
 local path = require("@std/path")
 local test = require("@std/test")
 
+local OrionTesting = require("@workspace/orion-testing/src")
 local loadDoc = require("@root/canvases/loadDoc")
-local testing = require("@workspace/orion-testing/src")
 local writeDoc = require("@root/canvases/writeDoc")
 
 test.case("writeDoc writes the document as given, without bumping its revision", function(assert)
-	local dir = testing.directory("write-doc")
-	local doc = testing.createDoc({ testing.task("a", "A", "todo") })
+	local dir = OrionTesting.directory("write-doc")
+	local doc = OrionTesting.createDoc({ OrionTesting.task("a", "A", "todo") })
 	doc.revision = 7
 	writeDoc(dir, doc)
 

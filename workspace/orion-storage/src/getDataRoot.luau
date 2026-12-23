@@ -1,9 +1,9 @@
 local path = require("@std/path")
 local process = require("@std/process")
 
-local orionCommon = require("@workspace/orion-common/src")
+local OrionCommon = require("@workspace/orion-common/src")
 
-local getDefaultDataDir = orionCommon.getDefaultDataDir
+local getDefaultDataDir = OrionCommon.getDefaultDataDir
 
 -- The folder that holds every canvas: `ORION_DATA_DIR` when it's set, otherwise
 -- the platform's data folder.

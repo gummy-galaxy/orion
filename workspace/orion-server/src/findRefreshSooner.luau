@@ -1,10 +1,10 @@
-local orionCanvas = require("@workspace/orion-canvas/src")
-local orionCommon = require("@workspace/orion-common/src")
+local OrionCanvas = require("@workspace/orion-canvas/src")
+local OrionCommon = require("@workspace/orion-common/src")
 
-local findInView = orionCanvas.findInView
+local findInView = OrionCanvas.findInView
 
-type Doc = orionCommon.Doc
-type Focus = orionCommon.Focus
+type Doc = OrionCommon.Doc
+type Focus = OrionCommon.Focus
 
 --[[
 	The ids of the cards the background refresh keeps on its faster cadence. For

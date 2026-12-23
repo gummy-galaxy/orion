@@ -2,8 +2,8 @@ local json = require("@std/json")
 local net = require("@lute/net/server")
 local test = require("@std/test")
 
+local OrionCommon = require("@workspace/orion-common/src")
 local merge = require("@root/routes/merge")
-local orionCommon = require("@workspace/orion-common/src")
 
 local URL = "https://github.com/vocksel/orion/pull/142"
 local loop = {
@@ -27,7 +27,7 @@ end
 
 test.case("merge route merges a pull request at the head the card showed", function(assert)
 	local commands = {} :: { { string } }
-	local function run(argv: { string }): orionCommon.CommandResult
+	local function run(argv: { string }): OrionCommon.CommandResult
 		table.insert(commands, argv)
 		return { ok = true, exitCode = 0, stdout = "SQUASH", stderr = "" }
 	end
@@ -40,7 +40,7 @@ end)
 
 test.case("merge route rejects other methods and malformed input before running anything", function(assert)
 	local calls = 0
-	local function run(): orionCommon.CommandResult
+	local function run(): OrionCommon.CommandResult
 		calls += 1
 		return { ok = true, exitCode = 0, stdout = "", stderr = "" }
 	end

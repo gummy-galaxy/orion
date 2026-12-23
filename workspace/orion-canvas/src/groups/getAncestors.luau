@@ -1,7 +1,7 @@
+local OrionCommon = require("@workspace/orion-common/src")
 local findItem = require("@root/items/findItem")
-local orionCommon = require("@workspace/orion-common/src")
 
-type Doc = orionCommon.Doc
+type Doc = OrionCommon.Doc
 
 local function getAncestors(doc: Doc, id: string): { string }
 	local ancestors = {}

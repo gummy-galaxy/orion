@@ -1,19 +1,19 @@
 local json = require("@std/json")
 
+local OrionCommon = require("@workspace/orion-common/src")
 local adapterTypes = require("@root/types")
 local getGithubId = require("@root/github/refs/getGithubId")
 local getRefKey = require("@root/getRefKey")
 local getRepoId = require("@root/github/repositories/getRepoId")
 local getString = require("@root/github/getString")
-local orionCommon = require("@workspace/orion-common/src")
 local queryAsync = require("@root/github/api/queryAsync")
 
-local getErrorText = orionCommon.getErrorText
+local getErrorText = OrionCommon.getErrorText
 
 type LookupResult = adapterTypes.LookupResult
-type Ref = orionCommon.Ref
-type ResolvedRef = orionCommon.ResolvedRef
-type CommandRunner = orionCommon.CommandRunner
+type Ref = OrionCommon.Ref
+type ResolvedRef = OrionCommon.ResolvedRef
+type CommandRunner = OrionCommon.CommandRunner
 
 local BATCH_SIZE = 25
 local PUBLIC_HOST = "github.com"

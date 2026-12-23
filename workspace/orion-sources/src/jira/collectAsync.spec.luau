@@ -1,19 +1,19 @@
 local test = require("@std/test")
 
+local OrionCommon = require("@workspace/orion-common/src")
+local OrionTesting = require("@workspace/orion-testing/src")
 local collectAsync = require("@root/jira/collectAsync")
-local orionCommon = require("@workspace/orion-common/src")
-local testing = require("@workspace/orion-testing/src")
 
-type Source = orionCommon.Source
+type Source = OrionCommon.Source
 
 local NOW = "2026-10-04T00:00:00Z"
 
 test.case("Jira adapter parses issue state and details into records", function(assert)
-	local doc = testing.createDoc({})
+	local doc = OrionTesting.createDoc({})
 	local source: Source = { id = "jira", kind = "jira", browse = "https://jira.example.com/browse" }
 	local records = collectAsync(source, function(argv)
 		assert.eq(argv, { "acli", "jira" })
-		return testing.result(
+		return OrionTesting.result(
 			true,
 			'{"issues":[{"key":"ABC-1","fields":{"summary":"Work","status":{"name":"Done",'
 				.. '"statusCategory":{"key":"done"}},"issuetype":{"name":"Story"},"priority":{"name":"High"},'

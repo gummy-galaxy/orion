@@ -1,16 +1,16 @@
 local json = require("@std/json")
 
+local OrionCanvas = require("@workspace/orion-canvas/src")
+local OrionCommon = require("@workspace/orion-common/src")
 local context = require("@root/context")
-local orionCanvas = require("@workspace/orion-canvas/src")
-local orionCommon = require("@workspace/orion-common/src")
 
-local derive = orionCanvas.derive
-local getLabel = orionCanvas.getLabel
-local render = orionCanvas.render
+local derive = OrionCanvas.derive
+local getLabel = OrionCanvas.getLabel
+local render = OrionCanvas.render
 
 type Context = context.Context
-type Doc = orionCommon.Doc
-type Item = orionCommon.Item
+type Doc = OrionCommon.Doc
+type Item = OrionCommon.Item
 
 -- Reports the item a command added or changed, with the revision it made, as
 -- JSON or as one line led by the verb.

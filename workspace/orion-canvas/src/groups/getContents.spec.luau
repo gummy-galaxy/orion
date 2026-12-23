@@ -1,15 +1,15 @@
 local test = require("@std/test")
 
+local OrionTesting = require("@workspace/orion-testing/src")
 local getContents = require("@root/groups/getContents")
-local testing = require("@workspace/orion-testing/src")
 
 test.case("getContents lists everything inside a group, parents before their children", function(assert)
-	local doc = testing.createDoc({
-		testing.task("deep", "Deep", "todo", "inner"),
-		testing.group("outer", "Outer"),
-		testing.group("inner", "Inner", "outer"),
-		testing.task("a", "A", "todo", "outer"),
-		testing.task("b", "B", "todo"),
+	local doc = OrionTesting.createDoc({
+		OrionTesting.task("deep", "Deep", "todo", "inner"),
+		OrionTesting.group("outer", "Outer"),
+		OrionTesting.group("inner", "Inner", "outer"),
+		OrionTesting.task("a", "A", "todo", "outer"),
+		OrionTesting.task("b", "B", "todo"),
 	})
 	local ids = {}
 

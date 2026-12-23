@@ -1,22 +1,22 @@
 local json = require("@std/json")
 
+local OrionCanvas = require("@workspace/orion-canvas/src")
+local OrionCommon = require("@workspace/orion-common/src")
 local ingestTypes = require("@root/ingest/types")
 local linkMentions = require("@root/ingest/linkMentions")
-local orionCanvas = require("@workspace/orion-canvas/src")
-local orionCommon = require("@workspace/orion-common/src")
 
-local addItem = orionCanvas.addItem
-local findItem = orionCanvas.findItem
-local findRef = orionCanvas.findRef
-local findRepository = orionCanvas.findRepository
-local findSameRef = orionCanvas.findSameRef
-local getItem = orionCanvas.getItem
-local getNextSlot = orionCanvas.getNextSlot
-local identifyRef = orionCanvas.identifyRef
-local setRef = orionCanvas.setRef
+local addItem = OrionCanvas.addItem
+local findItem = OrionCanvas.findItem
+local findRef = OrionCanvas.findRef
+local findRepository = OrionCanvas.findRepository
+local findSameRef = OrionCanvas.findSameRef
+local getItem = OrionCanvas.getItem
+local getNextSlot = OrionCanvas.getNextSlot
+local identifyRef = OrionCanvas.identifyRef
+local setRef = OrionCanvas.setRef
 
-type Doc = orionCommon.Doc
-type Item = orionCommon.Item
+type Doc = OrionCommon.Doc
+type Item = OrionCommon.Item
 type Result = ingestTypes.Result
 type Report = ingestTypes.Report
 

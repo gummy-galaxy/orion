@@ -1,9 +1,9 @@
 local fs = require("@std/fs")
 local path = require("@std/path")
 
-local orionCommon = require("@workspace/orion-common/src")
+local OrionCommon = require("@workspace/orion-common/src")
 
-local fileNames = orionCommon.fileNames
+local fileNames = OrionCommon.fileNames
 
 local function clearFocus(dir: string)
 	local file = tostring(path.join(dir, fileNames.focus))

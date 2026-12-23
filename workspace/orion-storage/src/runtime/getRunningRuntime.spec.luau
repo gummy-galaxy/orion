@@ -2,16 +2,16 @@ local fs = require("@std/fs")
 local path = require("@std/path")
 local test = require("@std/test")
 
+local OrionCommon = require("@workspace/orion-common/src")
+local OrionTesting = require("@workspace/orion-testing/src")
 local getRunningRuntime = require("@root/runtime/getRunningRuntime")
-local orionCommon = require("@workspace/orion-common/src")
 local readRuntime = require("@root/runtime/readRuntime")
-local testing = require("@workspace/orion-testing/src")
 local writeRuntime = require("@root/runtime/writeRuntime")
 
-local fileNames = orionCommon.fileNames
+local fileNames = OrionCommon.fileNames
 
 test.case("getRunningRuntime checks process and endpoint before reporting", function(assert)
-	local root = testing.directory("runtime-status")
+	local root = OrionTesting.directory("runtime-status")
 	local runtime: readRuntime.Runtime = {
 		pid = 123,
 		url = "http://127.0.0.1:5198",
@@ -53,7 +53,7 @@ test.case("getRunningRuntime checks process and endpoint before reporting", func
 end)
 
 test.case("getRunningRuntime removes malformed records", function(assert)
-	local root = testing.directory("runtime-malformed")
+	local root = OrionTesting.directory("runtime-malformed")
 	fs.createDirectory(root)
 	local file = path.join(root, fileNames.runtime)
 	fs.writeStringToFile(file, "not json")

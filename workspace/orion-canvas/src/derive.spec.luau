@@ -1,15 +1,15 @@
 local test = require("@std/test")
 
+local OrionCommon = require("@workspace/orion-common/src")
+local OrionTesting = require("@workspace/orion-testing/src")
 local countProgress = require("@root/items/countProgress")
 local derive = require("@root/derive")
-local orionCommon = require("@workspace/orion-common/src")
 local snooze = require("@root/items/snooze")
-local testing = require("@workspace/orion-testing/src")
 
-local task = testing.task
+local task = OrionTesting.task
 
 test.case("derive marks work waiting on open items as blocked and the rest ready", function(assert)
-	local doc = testing.createDoc(
+	local doc = OrionTesting.createDoc(
 		{ task("a", "A", "todo"), task("b", "B", "todo"), task("c", "C", "done") },
 		{ { "a", "b" }, { "c", "a" } }
 	)
@@ -21,7 +21,7 @@ end)
 
 test.case("derive passes blocking through notes without counting them", function(assert)
 	local note = task("n", "Remember", "todo", nil, { itemKind = "note" })
-	local doc = testing.createDoc(
+	local doc = OrionTesting.createDoc(
 		{ task("a", "A", "active"), note, task("b", "B", "todo") },
 		{ { "a", "n" }, { "n", "b" } }
 	)
@@ -33,7 +33,7 @@ end)
 
 test.case("derive finishes a gate once everything it waits on is done", function(assert)
 	local gate = task("g", "Ready to ship", "todo", nil, { itemKind = "gate" })
-	local doc = testing.createDoc(
+	local doc = OrionTesting.createDoc(
 		{ task("a", "A", "done"), task("b", "B", "active"), gate, task("c", "C", "todo") },
 		{ { "a", "g" }, { "b", "g" }, { "g", "c" } }
 	)
@@ -46,14 +46,14 @@ test.case("derive finishes a gate once everything it waits on is done", function
 	assert.eq(derived.status.g, "done")
 	assert.eq(derived.status.c, "ready")
 
-	local lone = testing.createDoc({ task("g", "Lone gate", "todo", nil, { itemKind = "gate" }) })
+	local lone = OrionTesting.createDoc({ task("g", "Lone gate", "todo", nil, { itemKind = "gate" }) })
 	assert.eq(derive(lone).status.g, "ready")
 end)
 
 test.case("components have no status, pass blocking through, and never count as work", function(assert)
 	local component = task("api", "API server", "todo", "g", { itemKind = "component" })
-	local doc = testing.createDoc(
-		{ testing.group("g", "System"), task("a", "A", "active", "g"), component, task("b", "B", "todo", "g") },
+	local doc = OrionTesting.createDoc(
+		{ OrionTesting.group("g", "System"), task("a", "A", "active", "g"), component, task("b", "B", "todo", "g") },
 		{ { "a", "api" }, { "api", "b" } }
 	)
 	local derived = derive(doc)
@@ -69,7 +69,7 @@ test.case("components have no status, pass blocking through, and never count as 
 end)
 
 test.case("derive keeps hand-set blocked and deferred, and skips deferred work in leverage", function(assert)
-	local doc = testing.createDoc(
+	local doc = OrionTesting.createDoc(
 		{ task("a", "A", "todo"), task("b", "B", "deferred"), task("c", "C", "blocked") },
 		{ { "a", "b" } }
 	)
@@ -80,9 +80,9 @@ test.case("derive keeps hand-set blocked and deferred, and skips deferred work i
 end)
 
 -- A chain of `count` open cards, each waiting on the one before it.
-local function chain(count: number): ({ string }, orionCommon.Doc)
+local function chain(count: number): ({ string }, OrionCommon.Doc)
 	local ids: { string } = {}
-	local nodes: { orionCommon.Item } = {}
+	local nodes: { OrionCommon.Item } = {}
 	local links: { { string } } = {}
 
 	for index = 1, count do
@@ -95,11 +95,11 @@ local function chain(count: number): ({ string }, orionCommon.Doc)
 		end
 	end
 
-	return ids, testing.createDoc(nodes, links)
+	return ids, OrionTesting.createDoc(nodes, links)
 end
 
 test.case("derive holds flow after work that waits and moves out of work that can start", function(assert)
-	local doc = testing.createDoc(
+	local doc = OrionTesting.createDoc(
 		{ task("a", "A", "todo"), task("b", "B", "todo"), task("c", "C", "todo") },
 		{ { "a", "b" }, { "b", "c" } }
 	)
@@ -110,7 +110,7 @@ test.case("derive holds flow after work that waits and moves out of work that ca
 end)
 
 test.case("derive holds flow after blocked or deferred work and keeps it moving after done work", function(assert)
-	local doc = testing.createDoc({
+	local doc = OrionTesting.createDoc({
 		task("blocked", "", "blocked"),
 		task("deferred", "", "deferred"),
 		task("done", "", "done"),
@@ -122,7 +122,7 @@ test.case("derive holds flow after blocked or deferred work and keeps it moving 
 end)
 
 test.case("derive passes flow through notes", function(assert)
-	local doc = testing.createDoc({
+	local doc = OrionTesting.createDoc({
 		task("ready", "", "todo"),
 		task("waiting", "", "active"),
 		task("n1", "", "todo", nil, { itemKind = "note" }),
@@ -137,7 +137,7 @@ end)
 
 test.case("derive counts a chain of upstream work, including completed work and gates", function(assert)
 	local gate = task("gate", "Gate", "todo", nil, { itemKind = "gate" })
-	local doc = testing.createDoc(
+	local doc = OrionTesting.createDoc(
 		{ task("a", "A", "done"), task("b", "B", "todo"), gate },
 		{ { "a", "b" }, { "b", "gate" } }
 	)
@@ -148,7 +148,7 @@ test.case("derive counts a chain of upstream work, including completed work and 
 end)
 
 test.case("derive counts a shared ancestor once in a diamond", function(assert)
-	local doc = testing.createDoc(
+	local doc = OrionTesting.createDoc(
 		{ task("a", "A", "todo"), task("b", "B", "todo"), task("c", "C", "todo"), task("d", "D", "todo") },
 		{ { "a", "b" }, { "a", "c" }, { "b", "d" }, { "c", "d" } }
 	)
@@ -156,7 +156,7 @@ test.case("derive counts a shared ancestor once in a diamond", function(assert)
 end)
 
 test.case("derive passes upstream through notes without counting them", function(assert)
-	local doc = testing.createDoc(
+	local doc = OrionTesting.createDoc(
 		{ task("a", "A", "todo"), task("note", "", "todo", nil, { itemKind = "note" }), task("b", "B", "todo") },
 		{ { "a", "note" }, { "note", "b" } }
 	)
@@ -164,12 +164,12 @@ test.case("derive passes upstream through notes without counting them", function
 end)
 
 test.case("derive ignores related links when counting upstream work", function(assert)
-	local doc = testing.createDoc({ task("a", "A", "todo"), task("b", "B", "todo") }, { { "a", "b", "related" } })
+	local doc = OrionTesting.createDoc({ task("a", "A", "todo"), task("b", "B", "todo") }, { { "a", "b", "related" } })
 	assert.eq(derive(doc).upstream.b, 0)
 end)
 
 test.case("derive terminates a cycle and leaves the card itself out of its upstream", function(assert)
-	local doc = testing.createDoc({
+	local doc = OrionTesting.createDoc({
 		task("a", "A", "todo"),
 		task("b", "B", "todo"),
 		task("note", "", "todo", nil, { itemKind = "note" }),
@@ -192,14 +192,14 @@ test.case("derive gives rarity from upstream work and leaves notes without one",
 	assert.eq(derived.rarity[ids[16]], "mythic")
 	assert.eq(derived.upstream[ids[16]], 15)
 
-	local note = derive(testing.createDoc({ task("n", "", "todo", nil, { itemKind = "note" }) }))
+	local note = derive(OrionTesting.createDoc({ task("n", "", "todo", nil, { itemKind = "note" }) }))
 	assert.eq(note.rarity.n, nil)
 end)
 
 test.case("derive counts each group's progress and the work it reaches outside itself", function(assert)
-	local doc = testing.createDoc({
-		testing.group("outer", "Outer"),
-		testing.group("inner", "Inner", "outer"),
+	local doc = OrionTesting.createDoc({
+		OrionTesting.group("outer", "Outer"),
+		OrionTesting.group("inner", "Inner", "outer"),
 		task("a", "A", "todo", "inner"),
 		task("b", "B", "done", "outer"),
 		task("c", "C", "todo"),
@@ -213,8 +213,8 @@ test.case("derive counts each group's progress and the work it reaches outside i
 end)
 
 test.case("derive leaves deferred work and notes out of a group's total", function(assert)
-	local doc = testing.createDoc({
-		testing.group("g", "Group"),
+	local doc = OrionTesting.createDoc({
+		OrionTesting.group("g", "Group"),
 		task("a", "A", "done", "g"),
 		task("b", "B", "todo", "g"),
 		task("c", "C", "deferred", "g"),
@@ -226,7 +226,7 @@ test.case("derive leaves deferred work and notes out of a group's total", functi
 end)
 
 test.case("derive hides a snoozed card from ready and leverage, but not from blocking", function(assert)
-	local doc = testing.createDoc({ task("a", "A", "todo"), task("b", "B", "todo") }, { { "a", "b" } })
+	local doc = OrionTesting.createDoc({ task("a", "A", "todo"), task("b", "B", "todo") }, { { "a", "b" } })
 	snooze(doc, "a", "2026-10-12T17:00:00Z")
 	local derived = derive(doc, "2026-10-04T00:00:00Z")
 	assert.eq(derived.status.a, "ready")
@@ -237,7 +237,7 @@ test.case("derive hides a snoozed card from ready and leverage, but not from blo
 end)
 
 test.case("derive lets a snoozed card come back once its time has passed", function(assert)
-	local doc = testing.createDoc({ testing.group("g", "G"), task("a", "A", "todo", "g") })
+	local doc = OrionTesting.createDoc({ OrionTesting.group("g", "G"), task("a", "A", "todo", "g") })
 	snooze(doc, "a", "2026-10-12T17:00:00Z")
 	assert.eq(derive(doc, "2026-10-12T16:59:59Z").snoozed.a, "2026-10-12T17:00:00Z")
 	local woken = derive(doc, "2026-10-12T17:00:00Z")
@@ -247,7 +247,11 @@ test.case("derive lets a snoozed card come back once its time has passed", funct
 end)
 
 test.case("derive leaves a snoozed card out of its group's ready count", function(assert)
-	local doc = testing.createDoc({ testing.group("g", "G"), task("a", "A", "todo", "g"), task("b", "B", "todo", "g") })
+	local doc = OrionTesting.createDoc({
+		OrionTesting.group("g", "G"),
+		task("a", "A", "todo", "g"),
+		task("b", "B", "todo", "g"),
+	})
 	snooze(doc, "a", "2026-10-12T17:00:00Z")
 	local stats = derive(doc, "2026-10-04T00:00:00Z").groups.g
 	assert.eq(stats.total, 2)
@@ -255,8 +259,8 @@ test.case("derive leaves a snoozed card out of its group's ready count", functio
 end)
 
 test.case("derive counts progress across the whole canvas the way it does for a group", function(assert)
-	local doc = testing.createDoc({
-		testing.group("g", "G"),
+	local doc = OrionTesting.createDoc({
+		OrionTesting.group("g", "G"),
 		task("a", "A", "todo", "g"),
 		task("b", "B", "done"),
 		task("c", "C", "todo"),
@@ -276,7 +280,7 @@ test.case(
 	"derive lists open work where it's your move, leaving out blocked, finished, and snoozed work",
 	function(assert)
 		local yours = { who = "you" }
-		local doc = testing.createDoc({
+		local doc = OrionTesting.createDoc({
 			task("ready", "Ready", "todo", nil, yours),
 			task("active", "Active", "active", nil, yours),
 			task("blocked", "Blocked", "todo", nil, yours),

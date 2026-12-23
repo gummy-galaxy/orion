@@ -1,9 +1,9 @@
+local OrionCommon = require("@workspace/orion-common/src")
 local appendTelemetryQueue = require("@root/appendTelemetryQueue")
 local canQueueTelemetry = require("@root/canQueueTelemetry")
-local orionCommon = require("@workspace/orion-common/src")
 local telemetryTypes = require("@root/types")
 
-type Build = orionCommon.Build
+type Build = OrionCommon.Build
 type QueuedEvent = telemetryTypes.QueuedEvent
 
 -- Adds events to the queue for `orion server start` to send. Events are only

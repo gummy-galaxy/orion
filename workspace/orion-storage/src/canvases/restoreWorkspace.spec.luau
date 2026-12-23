@@ -1,13 +1,13 @@
 local test = require("@std/test")
 
+local OrionTesting = require("@workspace/orion-testing/src")
 local archiveWorkspace = require("@root/canvases/archiveWorkspace")
 local createWorkspace = require("@root/canvases/createWorkspace")
 local getWorkspaces = require("@root/canvases/getWorkspaces")
 local restoreWorkspace = require("@root/canvases/restoreWorkspace")
-local testing = require("@workspace/orion-testing/src")
 
 test.case("restoreWorkspace puts an archived workspace back on the list", function(assert)
-	local root = testing.directory("restore")
+	local root = OrionTesting.directory("restore")
 	createWorkspace(root, "work", nil)
 	archiveWorkspace(root, "work", "default")
 	restoreWorkspace(root, "work")

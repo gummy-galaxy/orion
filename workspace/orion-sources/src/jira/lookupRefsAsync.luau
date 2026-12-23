@@ -1,15 +1,15 @@
+local OrionCommon = require("@workspace/orion-common/src")
 local adapterTypes = require("@root/types")
 local getRefKey = require("@root/getRefKey")
 local jiraCollectAsync = require("@root/jira/collectAsync")
-local orionCommon = require("@workspace/orion-common/src")
 
-local getErrorText = orionCommon.getErrorText
+local getErrorText = OrionCommon.getErrorText
 
 type LookupResult = adapterTypes.LookupResult
 type Record = adapterTypes.Record
-type ResolvedRef = orionCommon.ResolvedRef
-type Source = orionCommon.Source
-type CommandRunner = orionCommon.CommandRunner
+type ResolvedRef = OrionCommon.ResolvedRef
+type Source = OrionCommon.Source
+type CommandRunner = OrionCommon.CommandRunner
 
 local function findSource(sources: { Source }, id: string): Source?
 	for _, source in sources do

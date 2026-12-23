@@ -3,25 +3,25 @@ local json = require("@std/json")
 local path = require("@std/path")
 local test = require("@std/test")
 
+local OrionCommon = require("@workspace/orion-common/src")
+local OrionTesting = require("@workspace/orion-testing/src")
 local getIndexPath = require("@root/index/getIndexPath")
 local loadDoc = require("@root/canvases/loadDoc")
-local orionCommon = require("@workspace/orion-common/src")
 local recoverCanvasWrite = require("@root/transactions/recoverCanvasWrite")
 local runSqlite = require("@root/index/runSqlite")
 local runTransaction = require("@root/transactions/runTransaction")
-local testing = require("@workspace/orion-testing/src")
 local writeDoc = require("@root/canvases/writeDoc")
 
-type Doc = orionCommon.Doc
+type Doc = OrionCommon.Doc
 
 local function createCanvas(name: string): string
-	local dir = testing.directory(name)
+	local dir = OrionTesting.directory(name)
 	writeDoc(
 		dir,
-		testing.createDoc({
-			testing.task("a", "A", "todo"),
-			testing.task("b", "B", "todo"),
-			testing.task("c", "C", "todo"),
+		OrionTesting.createDoc({
+			OrionTesting.task("a", "A", "todo"),
+			OrionTesting.task("b", "B", "todo"),
+			OrionTesting.task("c", "C", "todo"),
 		})
 	)
 	return dir
@@ -64,7 +64,7 @@ test.case("a write killed between files comes back whole", function(assert)
 			node.data.label = `{node.id} after`
 		end
 
-		table.insert(doc.nodes, testing.task("d", "d new", "todo"))
+		table.insert(doc.nodes, OrionTesting.task("d", "d new", "todo"))
 	end)
 	assert.eq(succeeded, false)
 

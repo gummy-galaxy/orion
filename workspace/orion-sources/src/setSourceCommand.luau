@@ -2,13 +2,13 @@ local fs = require("@std/fs")
 local json = require("@std/json")
 local path = require("@std/path")
 
-local orionCommon = require("@workspace/orion-common/src")
-local orionStorage = require("@workspace/orion-storage/src")
+local OrionCommon = require("@workspace/orion-common/src")
+local OrionStorage = require("@workspace/orion-storage/src")
 
-local encodeStableJson = orionStorage.encodeStableJson
-local fileNames = orionCommon.fileNames
-local replaceFile = orionCommon.replaceFile
-local runWithLock = orionStorage.runWithLock
+local encodeStableJson = OrionStorage.encodeStableJson
+local fileNames = OrionCommon.fileNames
+local replaceFile = OrionCommon.replaceFile
+local runWithLock = OrionStorage.runWithLock
 
 local function readFile(file: string): json.Object
 	if not fs.exists(file) then

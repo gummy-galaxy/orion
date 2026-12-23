@@ -1,10 +1,10 @@
-local orionCommon = require("@workspace/orion-common/src")
+local OrionCommon = require("@workspace/orion-common/src")
 
-type CommandRunner = orionCommon.CommandRunner
+type CommandRunner = OrionCommon.CommandRunner
 
 local METHOD_FLAGS: { [string]: string } = { SQUASH = "--squash", MERGE = "--merge", REBASE = "--rebase" }
 
-local function getError(result: orionCommon.CommandResult, fallback: string): string
+local function getError(result: OrionCommon.CommandResult, fallback: string): string
 	return if result.stderr ~= "" then result.stderr else fallback
 end
 

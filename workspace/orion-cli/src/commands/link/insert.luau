@@ -1,20 +1,20 @@
 local cli = require("@batteries/cli")
 local json = require("@std/json")
 
+local OrionCanvas = require("@workspace/orion-canvas/src")
+local OrionCommon = require("@workspace/orion-common/src")
+local OrionStorage = require("@workspace/orion-storage/src")
 local addArgument = require("@root/arguments/addArgument")
 local addIdPositional = require("@root/arguments/addIdPositional")
 local context = require("@root/context")
 local getRequired = require("@root/arguments/getRequired")
-local orionCanvas = require("@workspace/orion-canvas/src")
-local orionCommon = require("@workspace/orion-common/src")
-local orionStorage = require("@workspace/orion-storage/src")
 local requestedRevision = require("@root/arguments/requestedRevision")
 
-local getItem = orionCanvas.getItem
-local getStringField = orionCommon.getStringField
-local insertBetween = orionCanvas.insertBetween
-local resolveId = orionCanvas.resolveId
-local runEdit = orionStorage.runEdit
+local getItem = OrionCanvas.getItem
+local getStringField = OrionCommon.getStringField
+local insertBetween = OrionCanvas.insertBetween
+local resolveId = OrionCanvas.resolveId
+local runEdit = OrionStorage.runEdit
 
 type Command = context.Command
 type Context = context.Context

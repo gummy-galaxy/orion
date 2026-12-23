@@ -1,15 +1,15 @@
 local json = require("@std/json")
 local test = require("@std/test")
 
+local OrionCommon = require("@workspace/orion-common/src")
+local OrionTesting = require("@workspace/orion-testing/src")
 local getCurrentKey = require("@root/refs/getCurrentKey")
 local identifyRef = require("@root/refs/identifyRef")
-local orionCommon = require("@workspace/orion-common/src")
-local testing = require("@workspace/orion-testing/src")
 
-type Ref = orionCommon.Ref
+type Ref = OrionCommon.Ref
 
 local function moved(): any
-	local doc = testing.createDoc({})
+	local doc = OrionTesting.createDoc({})
 	doc.repositories = json.object({
 		["1"] = json.object({ name = "gummy-galaxy/orion", aliases = { "vocksel/orion" } }),
 	})

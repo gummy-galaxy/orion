@@ -1,9 +1,9 @@
+local OrionCommon = require("@workspace/orion-common/src")
 local copyValue = require("@root/operations/copyValue")
 local operationTypes = require("@root/operations/types")
-local orionCommon = require("@workspace/orion-common/src")
 local setRawValue = require("@root/operations/setRawValue")
 
-type Doc = orionCommon.Doc
+type Doc = OrionCommon.Doc
 type Restore = operationTypes.Restore
 
 local function indexOfNode(doc: Doc, id: string): number?

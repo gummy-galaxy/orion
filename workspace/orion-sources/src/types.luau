@@ -1,14 +1,14 @@
 local json = require("@std/json")
 
+local OrionCommon = require("@workspace/orion-common/src")
 local githubTypes = require("@root/github/types")
-local orionCommon = require("@workspace/orion-common/src")
 
-type Doc = orionCommon.Doc
-type Item = orionCommon.Item
-type Ref = orionCommon.Ref
-type Source = orionCommon.Source
-type ResolvedRef = orionCommon.ResolvedRef
-type CommandRunner = orionCommon.CommandRunner
+type Doc = OrionCommon.Doc
+type Item = OrionCommon.Item
+type Ref = OrionCommon.Ref
+type Source = OrionCommon.Source
+type ResolvedRef = OrionCommon.ResolvedRef
+type CommandRunner = OrionCommon.CommandRunner
 
 export type Record = {
 	ref: Ref,

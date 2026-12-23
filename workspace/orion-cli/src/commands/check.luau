@@ -1,20 +1,20 @@
 local cli = require("@batteries/cli")
 local json = require("@std/json")
 
+local OrionCanvas = require("@workspace/orion-canvas/src")
+local OrionCommon = require("@workspace/orion-common/src")
+local OrionStorage = require("@workspace/orion-storage/src")
 local addArgument = require("@root/arguments/addArgument")
 local context = require("@root/context")
-local orionCanvas = require("@workspace/orion-canvas/src")
-local orionCommon = require("@workspace/orion-common/src")
-local orionStorage = require("@workspace/orion-storage/src")
 
-local checkLayout = orionCanvas.checkLayout
-local loadDoc = orionStorage.loadDoc
-local pad = orionCommon.pad
-local resolveId = orionCanvas.resolveId
+local checkLayout = OrionCanvas.checkLayout
+local loadDoc = OrionStorage.loadDoc
+local pad = OrionCommon.pad
+local resolveId = OrionCanvas.resolveId
 
 type Command = context.Command
 type Context = context.Context
-type Issue = orionCanvas.LayoutIssue
+type Issue = OrionCanvas.LayoutIssue
 
 local function describe(issue: Issue): string
 	local ids = table.concat(issue.ids, ", ")

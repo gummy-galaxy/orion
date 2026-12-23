@@ -1,11 +1,11 @@
+local OrionCommon = require("@workspace/orion-common/src")
 local checkBackground = require("@root/appearance/checkBackground")
 local checkHeader = require("@root/appearance/checkHeader")
 local checkStyleAssets = require("@root/appearance/checkStyleAssets")
-local orionCommon = require("@workspace/orion-common/src")
 
-local isAssetId = orionCommon.isAssetId
+local isAssetId = OrionCommon.isAssetId
 
-type Doc = orionCommon.Doc
+type Doc = OrionCommon.Doc
 
 export type CanvasStyleChange = {
 	cover: string?,

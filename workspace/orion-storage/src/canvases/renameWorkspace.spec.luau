@@ -1,12 +1,12 @@
 local test = require("@std/test")
 
+local OrionTesting = require("@workspace/orion-testing/src")
 local createWorkspace = require("@root/canvases/createWorkspace")
 local getWorkspaces = require("@root/canvases/getWorkspaces")
 local renameWorkspace = require("@root/canvases/renameWorkspace")
-local testing = require("@workspace/orion-testing/src")
 
 test.case("renameWorkspace changes only the label", function(assert)
-	local root = testing.directory("rename")
+	local root = OrionTesting.directory("rename")
 	createWorkspace(root, "work", nil)
 	renameWorkspace(root, "work", "Day job")
 

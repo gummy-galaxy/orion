@@ -1,12 +1,12 @@
+local OrionCommon = require("@workspace/orion-common/src")
 local findPlacement = require("@root/placement/findPlacement")
 local getAncestors = require("@root/groups/getAncestors")
 local getGroup = require("@root/groups/getGroup")
 local getItem = require("@root/items/getItem")
 local markForRefit = require("@root/placement/markForRefit")
-local orionCommon = require("@workspace/orion-common/src")
 local pruneEmptied = require("@root/groups/pruneEmptied")
 
-type Doc = orionCommon.Doc
+type Doc = OrionCommon.Doc
 
 -- Moves an item or group into another group, or to the top level when `groupId`
 -- is nil.

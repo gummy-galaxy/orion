@@ -1,18 +1,18 @@
 local json = require("@std/json")
 local test = require("@std/test")
 
+local OrionStorage = require("@workspace/orion-storage/src")
+local OrionTesting = require("@workspace/orion-testing/src")
 local cli = require("@root")
-local orionStorage = require("@workspace/orion-storage/src")
-local testing = require("@workspace/orion-testing/src")
 
-local getWorkspaceDir = orionStorage.getWorkspaceDir
-local loadDoc = orionStorage.loadDoc
-local writeDoc = orionStorage.writeDoc
+local getWorkspaceDir = OrionStorage.getWorkspaceDir
+local loadDoc = OrionStorage.loadDoc
+local writeDoc = OrionStorage.writeDoc
 
 test.case("--command receives bounded context on stdin", function(assert)
-	local dir = testing.directory("suggest-command")
-	local doc = testing.createDoc({
-		testing.task(
+	local dir = OrionTesting.directory("suggest-command")
+	local doc = OrionTesting.createDoc({
+		OrionTesting.task(
 			"a",
 			"First work",
 			"todo",
@@ -22,7 +22,7 @@ test.case("--command receives bounded context on stdin", function(assert)
 				refs = { { source = "hop", kind = "branch", key = "vocksel/app@same" } },
 			})
 		),
-		testing.task(
+		OrionTesting.task(
 			"b",
 			"Second work",
 			"todo",
@@ -44,7 +44,7 @@ test.case("--command receives bounded context on stdin", function(assert)
 		runner = function(argv, stdin)
 			assert.eq(table.concat(argv, " "), "custom-agent --json")
 			assert.strContains(stdin or "", "singletons")
-			return testing.result(true, [[{"groups":[{"title":"Avatar work","members":["a","b"]}]}]])
+			return OrionTesting.result(true, [[{"groups":[{"title":"Avatar work","members":["a","b"]}]}]])
 		end,
 	})
 	local result = json.asObject(json.deserialize(output) :: json.Value)
@@ -55,20 +55,20 @@ test.case("--command receives bounded context on stdin", function(assert)
 end)
 
 test.case("--command must be a JSON array of strings", function(assert)
-	local _, run = testing.createHarness("suggest-bad-command")
+	local _, run = OrionTesting.createHarness("suggest-bad-command")
 	assert.throwsWith("--command must be a nonempty JSON array", function()
 		run({ "suggestion", "find", "--command", "claude" })
 	end)
 end)
 
 test.case("suggest reads and saves only the selected workspace", function(assert)
-	local root, run = testing.createHarness("suggest-workspace")
+	local root, run = OrionTesting.createHarness("suggest-workspace")
 	run({ "canvas", "create", "roblox" })
 	local dir = getWorkspaceDir(root, "roblox")
 	writeDoc(
 		dir,
-		testing.createDoc({
-			testing.task(
+		OrionTesting.createDoc({
+			OrionTesting.task(
 				"a",
 				"First work",
 				"todo",
@@ -78,7 +78,7 @@ test.case("suggest reads and saves only the selected workspace", function(assert
 					refs = { { source = "hop", kind = "branch", key = "vocksel/app@same" } },
 				})
 			),
-			testing.task(
+			OrionTesting.task(
 				"b",
 				"Second work",
 				"todo",

@@ -1,11 +1,11 @@
 local test = require("@std/test")
 
+local OrionTesting = require("@workspace/orion-testing/src")
 local getRefs = require("@root/refs/getRefs")
 local removeRef = require("@root/refs/removeRef")
-local testing = require("@workspace/orion-testing/src")
 
 test.case("removeRef removes a selected identity or a kind", function(assert)
-	local item = testing.task("a", "A", "todo", nil, {
+	local item = OrionTesting.task("a", "A", "todo", nil, {
 		refs = {
 			{ source = "jira", kind = "issue", key = "ORN-1" },
 			{ source = "jira", kind = "issue", key = "ORN-2" },

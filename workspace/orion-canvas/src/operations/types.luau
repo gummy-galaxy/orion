@@ -1,9 +1,9 @@
 local json = require("@std/json")
 
-local orionCommon = require("@workspace/orion-common/src")
+local OrionCommon = require("@workspace/orion-common/src")
 
-type Item = orionCommon.Item
-type Link = orionCommon.Link
+type Item = OrionCommon.Item
+type Link = OrionCommon.Link
 
 -- One edit to the document. `op` names the edit; the other fields are what that
 -- edit reads, and each edit checks its own. A field an edit doesn't read is

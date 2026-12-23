@@ -1,13 +1,13 @@
 local json = require("@std/json")
 
+local OrionCommon = require("@workspace/orion-common/src")
 local countProgress = require("@root/items/countProgress")
 local getLabel = require("@root/items/getLabel")
 local graphTypes = require("@root/types")
-local orionCommon = require("@workspace/orion-common/src")
 
-local getStringField = orionCommon.getStringField
+local getStringField = OrionCommon.getStringField
 
-type Item = orionCommon.Item
+type Item = OrionCommon.Item
 
 local group = {}
 

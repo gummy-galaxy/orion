@@ -1,12 +1,12 @@
 local fs = require("@std/fs")
 local path = require("@std/path")
 
+local OrionCommon = require("@workspace/orion-common/src")
 local checkThemeFile = require("@root/appearance/checkThemeFile")
-local orionCommon = require("@workspace/orion-common/src")
 local themeLimits = require("@root/appearance/themeLimits")
 
-local ensureDirectory = orionCommon.ensureDirectory
-local fileNames = orionCommon.fileNames
+local ensureDirectory = OrionCommon.ensureDirectory
+local fileNames = OrionCommon.fileNames
 
 export type AddedTheme = {
 	file: string,

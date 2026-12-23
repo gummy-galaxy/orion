@@ -1,17 +1,17 @@
 local json = require("@std/json")
 local test = require("@std/test")
 
+local OrionTesting = require("@workspace/orion-testing/src")
 local resolveId = require("@root/query/resolveId")
-local testing = require("@workspace/orion-testing/src")
 
 local function sample()
-	return testing.createDoc({
-		testing.task("ci", "Report release health", "active", nil, {
+	return OrionTesting.createDoc({
+		OrionTesting.task("ci", "Report release health", "active", nil, {
 			refs = { json.object({ source = "github", kind = "pull", key = "flipbook-labs/flipbook#658" }) },
 		}),
-		testing.task("pub", "Publish v2.6.0", "todo"),
-		testing.task("pub-2", "Publish v2.6.0", "todo"),
-		testing.task("draft", "Draft notes", "todo", nil, { note = "Ask about pr:12" }),
+		OrionTesting.task("pub", "Publish v2.6.0", "todo"),
+		OrionTesting.task("pub-2", "Publish v2.6.0", "todo"),
+		OrionTesting.task("draft", "Draft notes", "todo", nil, { note = "Ask about pr:12" }),
 	})
 end
 
@@ -53,8 +53,8 @@ test.case("pr selectors match pull refs, not note text", function(assert)
 end)
 
 test.case("a ref selector finds a card by its repository's old name after a move", function(assert)
-	local doc = testing.createDoc({
-		testing.task("moved", "Moved", "active", nil, {
+	local doc = OrionTesting.createDoc({
+		OrionTesting.task("moved", "Moved", "active", nil, {
 			refs = { json.object({ source = "github", kind = "pull", key = "gummy-galaxy/orion#12", id = "1#12" }) },
 		}),
 	})

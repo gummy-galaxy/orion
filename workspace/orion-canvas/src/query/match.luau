@@ -1,10 +1,10 @@
+local OrionCommon = require("@workspace/orion-common/src")
 local findRef = require("@root/refs/findRef")
 local getLabel = require("@root/items/getLabel")
 local isWork = require("@root/items/isWork")
-local orionCommon = require("@workspace/orion-common/src")
 
-type Doc = orionCommon.Doc
-type Item = orionCommon.Item
+type Doc = OrionCommon.Doc
+type Item = OrionCommon.Item
 
 export type Candidate = { id: string, score: number }
 

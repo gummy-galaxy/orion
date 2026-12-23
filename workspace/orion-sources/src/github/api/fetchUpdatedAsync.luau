@@ -1,10 +1,10 @@
+local OrionCommon = require("@workspace/orion-common/src")
 local getString = require("@root/github/getString")
 local githubTypes = require("@root/github/types")
-local orionCommon = require("@workspace/orion-common/src")
 local queryPullsAsync = require("@root/github/api/queryPullsAsync")
 
 type Ref = githubTypes.Ref
-type CommandRunner = orionCommon.CommandRunner
+type CommandRunner = OrionCommon.CommandRunner
 
 export type UpdatedResult = { updatedAt: { [string]: string }, failures: { string } }
 

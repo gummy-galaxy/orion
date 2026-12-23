@@ -1,19 +1,19 @@
 local test = require("@std/test")
 
+local OrionTesting = require("@workspace/orion-testing/src")
 local findInView = require("@root/placement/findInView")
-local testing = require("@workspace/orion-testing/src")
 
 local function fixture()
-	return testing.createDoc({
-		testing.group("release", "Release"),
-		testing.task("ship", "Ship", "todo", "release"),
-		testing.group("docs", "Docs", "release"),
-		testing.task("write", "Write docs", "todo", "docs"),
-		testing.task("api", "Land the API", "review"),
-		testing.task("design", "Settle the design", "done"),
-		testing.task("far", "Far upstream", "todo"),
-		testing.task("after", "After the release", "todo"),
-		testing.task("loose", "Loose card", "todo"),
+	return OrionTesting.createDoc({
+		OrionTesting.group("release", "Release"),
+		OrionTesting.task("ship", "Ship", "todo", "release"),
+		OrionTesting.group("docs", "Docs", "release"),
+		OrionTesting.task("write", "Write docs", "todo", "docs"),
+		OrionTesting.task("api", "Land the API", "review"),
+		OrionTesting.task("design", "Settle the design", "done"),
+		OrionTesting.task("far", "Far upstream", "todo"),
+		OrionTesting.task("after", "After the release", "todo"),
+		OrionTesting.task("loose", "Loose card", "todo"),
 	}, {
 		{ "api", "ship" },
 		{ "design", "release" },

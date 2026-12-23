@@ -1,23 +1,23 @@
 local cli = require("@batteries/cli")
 local json = require("@std/json")
 
+local OrionCommon = require("@workspace/orion-common/src")
+local OrionSources = require("@workspace/orion-sources/src")
+local OrionStorage = require("@workspace/orion-storage/src")
 local addArgument = require("@root/arguments/addArgument")
 local cliTypes = require("@root/types")
 local context = require("@root/context")
 local definitions = require("@root/definitions")
-local orionCommon = require("@workspace/orion-common/src")
-local orionSources = require("@workspace/orion-sources/src")
-local orionStorage = require("@workspace/orion-storage/src")
 local parseCommaList = require("@root/arguments/parseCommaList")
 local writeResult = require("@root/output/writeResult")
 
-local createSource = orionSources.createSource
-local runTransaction = orionStorage.runTransaction
-local setSourceCommand = orionSources.setSourceCommand
+local createSource = OrionSources.createSource
+local runTransaction = OrionStorage.runTransaction
+local setSourceCommand = OrionSources.setSourceCommand
 
 type Command = context.Command
 type Context = context.Context
-type Source = orionCommon.Source
+type Source = OrionCommon.Source
 
 type Option = {
 	name: string,

@@ -1,6 +1,6 @@
-local orionCommon = require("@workspace/orion-common/src")
+local OrionCommon = require("@workspace/orion-common/src")
 
-type LogEntry = orionCommon.LogEntry
+type LogEntry = OrionCommon.LogEntry
 
 -- Entries in the order a reader wants them: newest first, and at most `limit`
 -- of them when one is given.

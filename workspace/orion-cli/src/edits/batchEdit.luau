@@ -1,23 +1,23 @@
 local json = require("@std/json")
 
-local orionCanvas = require("@workspace/orion-canvas/src")
-local orionCommon = require("@workspace/orion-common/src")
-local orionStorage = require("@workspace/orion-storage/src")
+local OrionCanvas = require("@workspace/orion-canvas/src")
+local OrionCommon = require("@workspace/orion-common/src")
+local OrionStorage = require("@workspace/orion-storage/src")
 
-local applyOperations = orionCanvas.applyOperations
-local checkReconnect = orionCanvas.checkReconnect
-local getAncestors = orionCanvas.getAncestors
-local getContents = orionCanvas.getContents
-local getItem = orionCanvas.getItem
-local getLabel = orionCanvas.getLabel
-local isGroup = orionCanvas.isGroup
-local isWork = orionCanvas.isWork
-local resolveId = orionCanvas.resolveId
-local runEdit = orionStorage.runEdit
-local selectItems = orionCanvas.selectItems
+local applyOperations = OrionCanvas.applyOperations
+local checkReconnect = OrionCanvas.checkReconnect
+local getAncestors = OrionCanvas.getAncestors
+local getContents = OrionCanvas.getContents
+local getItem = OrionCanvas.getItem
+local getLabel = OrionCanvas.getLabel
+local isGroup = OrionCanvas.isGroup
+local isWork = OrionCanvas.isWork
+local resolveId = OrionCanvas.resolveId
+local runEdit = OrionStorage.runEdit
+local selectItems = OrionCanvas.selectItems
 
-type Doc = orionCommon.Doc
-type Item = orionCommon.Item
+type Doc = OrionCommon.Doc
+type Item = OrionCommon.Item
 
 export type Options = {
 	dir: string,
@@ -45,7 +45,7 @@ type Change = { id: string, label: string, parent: string? }
 
 -- The operation one target gets. The app sends the same operations, so both
 -- paths edit the document one way.
-local function editFor(options: Options, id: string, destination: string?): orionCanvas.Operation
+local function editFor(options: Options, id: string, destination: string?): OrionCanvas.Operation
 	if options.action == "done" then
 		return { op = "setFields", id = id, fields = { status = "done" } }
 	elseif options.action == "remove" then
@@ -131,7 +131,7 @@ local function batchEdit(options: Options)
 			end
 		end
 
-		local edits: { orionCanvas.Operation } = {}
+		local edits: { OrionCanvas.Operation } = {}
 
 		for _, item in targets do
 			local insideTarget = false

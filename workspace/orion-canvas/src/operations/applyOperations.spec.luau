@@ -1,15 +1,15 @@
 local json = require("@std/json")
 local test = require("@std/test")
 
+local OrionCommon = require("@workspace/orion-common/src")
+local OrionTesting = require("@workspace/orion-testing/src")
 local applyOperations = require("@root/operations/applyOperations")
 local copyValue = require("@root/operations/copyValue")
-local orionCommon = require("@workspace/orion-common/src")
 local parseOperations = require("@root/operations/parseOperations")
 local restoreDoc = require("@root/operations/restoreDoc")
 local sameValue = require("@root/operations/sameValue")
-local testing = require("@workspace/orion-testing/src")
 
-type Doc = orionCommon.Doc
+type Doc = OrionCommon.Doc
 
 local function hasStringKey(value: { [any]: any }): boolean
 	for key in value do
@@ -44,11 +44,11 @@ end
 -- A release group holding two cards, one blocking the other, plus a loose card
 -- for the insert case.
 local function createCanvas(): Doc
-	return testing.createDoc({
-		testing.group("ws", "Release"),
-		testing.task("ci", "Report release health", "active", "ws"),
-		testing.task("pub", "Publish v2.6.0", "todo", "ws"),
-		testing.task("docs", "Write the notes", "todo", nil),
+	return OrionTesting.createDoc({
+		OrionTesting.group("ws", "Release"),
+		OrionTesting.task("ci", "Report release health", "active", "ws"),
+		OrionTesting.task("pub", "Publish v2.6.0", "todo", "ws"),
+		OrionTesting.task("docs", "Write the notes", "todo", nil),
 	}, { { "ci", "pub" } })
 end
 
@@ -326,9 +326,9 @@ test.case("setData refuses cards, so card edits go through the field rules", fun
 end)
 
 test.case("closeOut closes out one finished card and leaves its chain waiting", function(assert)
-	local doc = testing.createDoc({
-		testing.task("a", "A", "active"),
-		testing.task("b", "B", "done", nil, { celebrate = true }),
+	local doc = OrionTesting.createDoc({
+		OrionTesting.task("a", "A", "active"),
+		OrionTesting.task("b", "B", "done", nil, { celebrate = true }),
 	}, { { "a", "b" } })
 	applyOperations(
 		doc,

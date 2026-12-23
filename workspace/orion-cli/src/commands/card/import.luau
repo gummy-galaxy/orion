@@ -2,21 +2,21 @@ local cli = require("@batteries/cli")
 local fs = require("@std/fs")
 local json = require("@std/json")
 
+local OrionCommon = require("@workspace/orion-common/src")
+local OrionSources = require("@workspace/orion-sources/src")
 local addArgument = require("@root/arguments/addArgument")
 local context = require("@root/context")
-local orionCommon = require("@workspace/orion-common/src")
-local orionSources = require("@workspace/orion-sources/src")
 local requestedRevision = require("@root/arguments/requestedRevision")
 
-local getInputs = orionSources.getInputs
-local importRefsAsync = orionSources.importRefsAsync
-local pad = orionCommon.pad
-local readSourceCommands = orionSources.readSourceCommands
+local getInputs = OrionSources.getInputs
+local importRefsAsync = OrionSources.importRefsAsync
+local pad = OrionCommon.pad
+local readSourceCommands = OrionSources.readSourceCommands
 
 type Command = context.Command
 type Context = context.Context
-type Outcome = orionSources.ImportOutcome
-type Report = orionSources.ImportReport
+type Outcome = OrionSources.ImportOutcome
+type Report = OrionSources.ImportReport
 
 local STATUS_WIDTH = 10
 

@@ -1,10 +1,10 @@
 local json = require("@std/json")
 local test = require("@std/test")
 
+local OrionTesting = require("@workspace/orion-testing/src")
 local buildTools = require("@root/mcp/catalog/buildTools")
 local cli = require("@root")
 local getToolArgv = require("@root/mcp/catalog/getToolArgv")
-local testing = require("@workspace/orion-testing/src")
 
 local TOOLS = buildTools(cli.describe())
 
@@ -164,7 +164,7 @@ test.case("tools reject arguments their schemas do not allow", function(assert)
 end)
 
 test.case("mcp tool arguments run the existing command", function(assert)
-	local dir = testing.createHarness("mcp-argv")
+	local dir = OrionTesting.createHarness("mcp-argv")
 	local output: { string } = {}
 	cli.execute(getToolArgv(TOOLS, "orion_card_create", json.object({ label = "From the catalog" })), {
 		dataDir = dir,

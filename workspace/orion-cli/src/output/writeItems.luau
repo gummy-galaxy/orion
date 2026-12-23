@@ -1,17 +1,17 @@
 local json = require("@std/json")
 
+local OrionCanvas = require("@workspace/orion-canvas/src")
+local OrionCommon = require("@workspace/orion-common/src")
 local context = require("@root/context")
-local orionCanvas = require("@workspace/orion-canvas/src")
-local orionCommon = require("@workspace/orion-common/src")
 
-local render = orionCanvas.render
+local render = OrionCanvas.render
 
 type Context = context.Context
-type Doc = orionCommon.Doc
-type Item = orionCommon.Item
+type Doc = OrionCommon.Doc
+type Item = OrionCommon.Item
 
 -- Lists items as a JSON array or as the table orion card list prints.
-local function writeItems(options: Context, doc: Doc, derived: orionCanvas.Derived, items: { Item })
+local function writeItems(options: Context, doc: Doc, derived: OrionCanvas.Derived, items: { Item })
 	if options.asJson then
 		local values: json.Array = {}
 

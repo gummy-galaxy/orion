@@ -1,14 +1,14 @@
 local json = require("@std/json")
 
+local OrionCommon = require("@workspace/orion-common/src")
 local adapterTypes = require("@root/types")
 local getCommandJsonAsync = require("@root/getCommandJsonAsync")
-local orionCommon = require("@workspace/orion-common/src")
 local parseIssues = require("@root/jira/parseIssues")
 
 type Record = adapterTypes.Record
 type Context = adapterTypes.Context
-type Source = orionCommon.Source
-type CommandRunner = orionCommon.CommandRunner
+type Source = OrionCommon.Source
+type CommandRunner = OrionCommon.CommandRunner
 
 local function collectAsync(source: Source, run: CommandRunner, context: Context): { Record }
 	local command = context.commands[source.id]

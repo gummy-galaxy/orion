@@ -1,13 +1,13 @@
+local OrionCommon = require("@workspace/orion-common/src")
 local clearTelemetryQueue = require("@root/clearTelemetryQueue")
-local orionCommon = require("@workspace/orion-common/src")
 local queueTelemetryEvents = require("@root/queueTelemetryEvents")
 local readTelemetryConsent = require("@root/readTelemetryConsent")
 local telemetryTypes = require("@root/types")
 local writeTelemetryConsent = require("@root/writeTelemetryConsent")
 
-local formatTimestamp = orionCommon.formatTimestamp
+local formatTimestamp = OrionCommon.formatTimestamp
 
-type Build = orionCommon.Build
+type Build = OrionCommon.Build
 type Consent = telemetryTypes.Consent
 
 -- Records the person's answer from the app or the CLI.

@@ -1,8 +1,8 @@
+local OrionCommon = require("@workspace/orion-common/src")
 local insertBetween = require("@root/links/insertBetween")
 local linkItems = require("@root/links/linkItems")
-local orionCommon = require("@workspace/orion-common/src")
 
-type Doc = orionCommon.Doc
+type Doc = OrionCommon.Doc
 
 -- Links a new item after `after` and before `before`. When both are given and
 -- already linked, the item splits that link and keeps its kind; otherwise each

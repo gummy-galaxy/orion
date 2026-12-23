@@ -1,10 +1,10 @@
 local json = require("@std/json")
 local test = require("@std/test")
 
+local OrionCommon = require("@workspace/orion-common/src")
 local migrateImageCanvas = require("@root/migrations/migrateImageCanvas")
-local orionCommon = require("@workspace/orion-common/src")
 
-type Item = orionCommon.Item
+type Item = OrionCommon.Item
 
 local function image(data: json.Object): Item
 	return { id = "picture", type = "image", position = { x = 0, y = 0 }, data = data }

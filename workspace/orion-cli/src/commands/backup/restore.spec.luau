@@ -3,20 +3,20 @@ local json = require("@std/json")
 local path = require("@std/path")
 local test = require("@std/test")
 
-local orionStorage = require("@workspace/orion-storage/src")
-local testing = require("@workspace/orion-testing/src")
+local OrionStorage = require("@workspace/orion-storage/src")
+local OrionTesting = require("@workspace/orion-testing/src")
 
-local decodeDoc = orionStorage.decodeDoc
-local encodeDoc = orionStorage.encodeDoc
-local getBackups = orionStorage.getBackups
-local getWorkspaceDir = orionStorage.getWorkspaceDir
-local loadDoc = orionStorage.loadDoc
-local runTransaction = orionStorage.runTransaction
+local decodeDoc = OrionStorage.decodeDoc
+local encodeDoc = OrionStorage.encodeDoc
+local getBackups = OrionStorage.getBackups
+local getWorkspaceDir = OrionStorage.getWorkspaceDir
+local loadDoc = OrionStorage.loadDoc
+local runTransaction = OrionStorage.runTransaction
 
-type Backup = orionStorage.Backup
+type Backup = OrionStorage.Backup
 
 test.case("restore takes the newest matching backup and backs up the current revision", function(assert)
-	local dir, run = testing.createHarness("restore")
+	local dir, run = OrionTesting.createHarness("restore")
 	local folder = path.join(dir, "backups")
 	fs.createDirectory(folder)
 	local older = decodeDoc([[{"version":2,"revision":7,"settings":{},"nodes":[],"links":[]}]])
@@ -50,7 +50,7 @@ test.case("restore takes the newest matching backup and backs up the current rev
 end)
 
 test.case("restore changes only the selected workspace", function(assert)
-	local root, run = testing.createHarness("workspace-restore")
+	local root, run = OrionTesting.createHarness("workspace-restore")
 	run({ "canvas", "create", "roblox" })
 	local roblox = getWorkspaceDir(root, "roblox")
 	runTransaction(roblox, function(doc)
@@ -68,7 +68,7 @@ test.case("restore changes only the selected workspace", function(assert)
 end)
 
 test.case("restore reports a missing revision without changing data", function(assert)
-	local dir, run = testing.createHarness("missing-backup")
+	local dir, run = OrionTesting.createHarness("missing-backup")
 	assert.throwsWith("no backup for revision 9", function()
 		run({ "backup", "restore", "9" })
 	end)

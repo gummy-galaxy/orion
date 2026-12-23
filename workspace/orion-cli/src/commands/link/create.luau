@@ -1,25 +1,25 @@
 local cli = require("@batteries/cli")
 local json = require("@std/json")
 
+local OrionCanvas = require("@workspace/orion-canvas/src")
+local OrionCommon = require("@workspace/orion-common/src")
+local OrionStorage = require("@workspace/orion-storage/src")
 local addArgument = require("@root/arguments/addArgument")
 local context = require("@root/context")
 local getRequired = require("@root/arguments/getRequired")
-local orionCanvas = require("@workspace/orion-canvas/src")
-local orionCommon = require("@workspace/orion-common/src")
-local orionStorage = require("@workspace/orion-storage/src")
 local requestedRevision = require("@root/arguments/requestedRevision")
 
-local getItem = orionCanvas.getItem
-local getStringField = orionCommon.getStringField
-local isWork = orionCanvas.isWork
-local linkItems = orionCanvas.linkItems
-local resolveId = orionCanvas.resolveId
-local runEdit = orionStorage.runEdit
+local getItem = OrionCanvas.getItem
+local getStringField = OrionCommon.getStringField
+local isWork = OrionCanvas.isWork
+local linkItems = OrionCanvas.linkItems
+local resolveId = OrionCanvas.resolveId
+local runEdit = OrionStorage.runEdit
 
 type Command = context.Command
 type Context = context.Context
-type Doc = orionCommon.Doc
-type Link = orionCommon.Link
+type Doc = OrionCommon.Doc
+type Link = OrionCommon.Link
 
 local function writeJson(
 	options: Context,

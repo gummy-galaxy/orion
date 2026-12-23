@@ -1,5 +1,5 @@
+local OrionCommon = require("@workspace/orion-common/src")
 local graphTypes = require("@root/types")
-local orionCommon = require("@workspace/orion-common/src")
 
 -- What a query reads nodes against: the derived graph, each group's labels
 -- from the top level down to it, and the group holding each group, by id.
@@ -28,7 +28,7 @@ export type Query = {
 export type Result = {
 	total: number,
 	offset: number,
-	items: { orionCommon.Item },
+	items: { OrionCommon.Item },
 	derived: graphTypes.Derived,
 }
 

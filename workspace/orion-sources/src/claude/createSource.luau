@@ -1,10 +1,10 @@
 local path = require("@std/path")
 
+local OrionCommon = require("@workspace/orion-common/src")
 local checkOptions = require("@root/checkOptions")
 local getOne = require("@root/getOne")
-local orionCommon = require("@workspace/orion-common/src")
 
-type Source = orionCommon.Source
+type Source = OrionCommon.Source
 
 -- Claude Code runs no program of its own choosing, so it never has a command.
 local function createSource(options: { [string]: { string } }): (Source, { string }?)

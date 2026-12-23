@@ -1,18 +1,18 @@
 local cli = require("@batteries/cli")
 local json = require("@std/json")
 
+local OrionCanvas = require("@workspace/orion-canvas/src")
+local OrionSources = require("@workspace/orion-sources/src")
+local OrionStorage = require("@workspace/orion-storage/src")
 local addArgument = require("@root/arguments/addArgument")
 local context = require("@root/context")
-local orionCanvas = require("@workspace/orion-canvas/src")
-local orionSources = require("@workspace/orion-sources/src")
-local orionStorage = require("@workspace/orion-storage/src")
 
-local computeAsync = orionCanvas.computeSuggestionsAsync
-local convertToJson = orionCanvas.convertSuggestionsToJson
-local loadDoc = orionStorage.loadDoc
-local parseCommand = orionSources.parseCommand
-local runTransaction = orionStorage.runTransaction
-local save = orionCanvas.saveSuggestions
+local computeAsync = OrionCanvas.computeSuggestionsAsync
+local convertToJson = OrionCanvas.convertSuggestionsToJson
+local loadDoc = OrionStorage.loadDoc
+local parseCommand = OrionSources.parseCommand
+local runTransaction = OrionStorage.runTransaction
+local save = OrionCanvas.saveSuggestions
 
 type Command = context.Command
 type Context = context.Context

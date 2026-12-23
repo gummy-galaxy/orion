@@ -3,15 +3,15 @@ local json = require("@std/json")
 local net = require("@std/net")
 local path = require("@std/path")
 
+local OrionCommon = require("@workspace/orion-common/src")
 local checkDataVersion = require("@root/transactions/checkDataVersion")
 local getDocPath = require("@root/canvases/getDocPath")
 local isValidWorkspace = require("@root/canvases/isValidWorkspace")
-local orionCommon = require("@workspace/orion-common/src")
 local runWithLock = require("@root/transactions/runWithLock")
 local writeCanvasFiles = require("@root/files/writeCanvasFiles")
 
-local fileNames = orionCommon.fileNames
-local isProcessAlive = orionCommon.isProcessAlive
+local fileNames = OrionCommon.fileNames
+local isProcessAlive = OrionCommon.isProcessAlive
 
 local CANVAS_FOLDER = "canvases"
 

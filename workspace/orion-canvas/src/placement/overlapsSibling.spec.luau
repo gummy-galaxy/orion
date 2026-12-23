@@ -1,21 +1,21 @@
 local test = require("@std/test")
 
-local orionCommon = require("@workspace/orion-common/src")
+local OrionCommon = require("@workspace/orion-common/src")
+local OrionTesting = require("@workspace/orion-testing/src")
 local overlapsSibling = require("@root/placement/overlapsSibling")
-local testing = require("@workspace/orion-testing/src")
 
-local geometry = orionCommon.geometry
+local geometry = OrionCommon.geometry
 
 local width = geometry.TASK_WIDTH
 local height = geometry.TASK_HEIGHT
 local gap = geometry.GAP.inner
 
 local function setup()
-	local card = testing.task("a", "A", "todo", "g")
+	local card = OrionTesting.task("a", "A", "todo", "g")
 	card.position = { x = 100, y = 100 }
-	local stranger = testing.task("b", "B", "todo")
+	local stranger = OrionTesting.task("b", "B", "todo")
 	stranger.position = { x = 400, y = 100 }
-	return testing.createDoc({ testing.group("g", "G"), card, stranger })
+	return OrionTesting.createDoc({ OrionTesting.group("g", "G"), card, stranger })
 end
 
 test.case("overlapsSibling counts a box closer than a row gap to a sibling", function(assert)

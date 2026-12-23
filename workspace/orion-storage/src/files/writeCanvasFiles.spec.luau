@@ -4,13 +4,13 @@ local path = require("@std/path")
 local task = require("@std/task")
 local test = require("@std/test")
 
+local OrionTesting = require("@workspace/orion-testing/src")
 local decodeDoc = require("@root/files/decodeDoc")
 local encodeDocObject = require("@root/files/encodeDocObject")
 local getBackups = require("@root/backups/getBackups")
 local getDocPath = require("@root/canvases/getDocPath")
 local loadDoc = require("@root/canvases/loadDoc")
 local readCanvasFiles = require("@root/files/readCanvasFiles")
-local testing = require("@workspace/orion-testing/src")
 local writeCanvasFiles = require("@root/files/writeCanvasFiles")
 
 local function write(dir: string, doc)
@@ -22,8 +22,11 @@ local function modifiedAt(file: path.Pathlike): number
 end
 
 test.case("writeCanvasFiles writes one file per node and link beside canvas.json", function(assert)
-	local dir = testing.directory("canvas-files")
-	local doc = testing.createDoc({ testing.task("a", "A", "todo"), testing.task("b", "B", "todo") }, { { "a", "b" } })
+	local dir = OrionTesting.directory("canvas-files")
+	local doc = OrionTesting.createDoc(
+		{ OrionTesting.task("a", "A", "todo"), OrionTesting.task("b", "B", "todo") },
+		{ { "a", "b" } }
+	)
 	doc.github = json.object({ viewer = "vocksel" })
 	write(dir, doc)
 
@@ -43,8 +46,11 @@ test.case("writeCanvasFiles writes one file per node and link beside canvas.json
 end)
 
 test.case("writeCanvasFiles rewrites only the files that changed and removes the ones that went", function(assert)
-	local dir = testing.directory("canvas-files-changed")
-	local doc = testing.createDoc({ testing.task("a", "A", "todo"), testing.task("b", "B", "todo") }, { { "a", "b" } })
+	local dir = OrionTesting.directory("canvas-files-changed")
+	local doc = OrionTesting.createDoc(
+		{ OrionTesting.task("a", "A", "todo"), OrionTesting.task("b", "B", "todo") },
+		{ { "a", "b" } }
+	)
 	write(dir, doc)
 
 	local untouched = path.join(dir, "nodes", "a.json")
@@ -61,8 +67,8 @@ test.case("writeCanvasFiles rewrites only the files that changed and removes the
 end)
 
 test.case("canvas files keep node order and sorted keys", function(assert)
-	local dir = testing.directory("canvas-files-order")
-	write(dir, testing.createDoc({ testing.task("c", "C", "todo"), testing.task("a", "A", "todo") }))
+	local dir = OrionTesting.directory("canvas-files-order")
+	write(dir, OrionTesting.createDoc({ OrionTesting.task("c", "C", "todo"), OrionTesting.task("a", "A", "todo") }))
 
 	local saved = loadDoc(dir)
 	assert.eq(saved.nodes[1].id, "c")
@@ -75,8 +81,8 @@ test.case("canvas files keep node order and sorted keys", function(assert)
 end)
 
 test.case("a node file that arrives without Orion joins the canvas after the listed ones", function(assert)
-	local dir = testing.directory("canvas-files-arrived")
-	write(dir, testing.createDoc({ testing.task("b", "B", "todo") }))
+	local dir = OrionTesting.directory("canvas-files-arrived")
+	write(dir, OrionTesting.createDoc({ OrionTesting.task("b", "B", "todo") }))
 	fs.writeStringToFile(
 		path.join(dir, "nodes", "a.json"),
 		[[{"id":"a","type":"task","position":{"x":0,"y":0},"data":{"label":"A"}}]]
@@ -88,11 +94,11 @@ test.case("a node file that arrives without Orion joins the canvas after the lis
 end)
 
 test.case("writeCanvasFiles saves the whole canvas it replaces as one backup", function(assert)
-	local dir = testing.directory("canvas-files-backup")
-	write(dir, testing.createDoc({ testing.task("a", "Before", "todo") }))
+	local dir = OrionTesting.directory("canvas-files-backup")
+	write(dir, OrionTesting.createDoc({ OrionTesting.task("a", "Before", "todo") }))
 	assert.eq(#getBackups(dir), 0)
 
-	local after = testing.createDoc({ testing.task("a", "After", "todo") })
+	local after = OrionTesting.createDoc({ OrionTesting.task("a", "After", "todo") })
 	after.revision = 1
 	write(dir, after)
 
@@ -104,12 +110,12 @@ test.case("writeCanvasFiles saves the whole canvas it replaces as one backup", f
 end)
 
 test.case("each backup holds the exact revision it replaced", function(assert)
-	local dir = testing.directory("backup-chain")
-	local doc = testing.createDoc({})
+	local dir = OrionTesting.directory("backup-chain")
+	local doc = OrionTesting.createDoc({})
 
 	for revision = 0, 4 do
 		doc.revision = revision
-		table.insert(doc.nodes, testing.task(`card-{revision}`, `Card {revision}`, "todo"))
+		table.insert(doc.nodes, OrionTesting.task(`card-{revision}`, `Card {revision}`, "todo"))
 		write(dir, doc)
 	end
 
@@ -124,30 +130,30 @@ test.case("each backup holds the exact revision it replaced", function(assert)
 end)
 
 test.case("a backup that can't be written never blocks the write", function(assert)
-	local dir = testing.directory("backup-blocked")
-	write(dir, testing.createDoc({}))
+	local dir = OrionTesting.directory("backup-blocked")
+	write(dir, OrionTesting.createDoc({}))
 	fs.writeStringToFile(path.join(dir, "backups"), "not a folder")
 
-	write(dir, testing.createDoc({ testing.task("a", "A", "todo") }))
+	write(dir, OrionTesting.createDoc({ OrionTesting.task("a", "A", "todo") }))
 	assert.eq(loadDoc(dir).nodes[1].id, "a")
 end)
 
 test.case("a marker left without the lock doesn't hold up readers", function(assert)
-	local dir = testing.directory("canvas-files-stale-marker")
-	write(dir, testing.createDoc({ testing.task("a", "A", "todo") }))
+	local dir = OrionTesting.directory("canvas-files-stale-marker")
+	write(dir, OrionTesting.createDoc({ OrionTesting.task("a", "A", "todo") }))
 	fs.writeStringToFile(path.join(dir, "orion.writing"), "1")
 
 	assert.eq(loadDoc(dir).nodes[1].id, "a")
 end)
 
 test.case("a read waits out a write in progress", function(assert)
-	local dir = testing.directory("canvas-files-in-progress")
-	write(dir, testing.createDoc({ testing.task("a", "Before", "todo") }))
+	local dir = OrionTesting.directory("canvas-files-in-progress")
+	write(dir, OrionTesting.createDoc({ OrionTesting.task("a", "Before", "todo") }))
 	fs.createDirectory(path.join(dir, "orion.lock"))
 	fs.writeStringToFile(path.join(dir, "orion.writing"), "1")
 
 	task.delay(0.1, function()
-		local after = testing.createDoc({ testing.task("a", "After", "todo") })
+		local after = OrionTesting.createDoc({ OrionTesting.task("a", "After", "todo") })
 		after.revision = 1
 		writeCanvasFiles(dir, encodeDocObject(after), nil)
 		fs.removeDirectory(path.join(dir, "orion.lock"), { recursive = true })

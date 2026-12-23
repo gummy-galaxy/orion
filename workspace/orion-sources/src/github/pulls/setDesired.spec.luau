@@ -1,19 +1,19 @@
 local test = require("@std/test")
 
+local OrionTesting = require("@workspace/orion-testing/src")
 local setDesired = require("@root/github/pulls/setDesired")
-local testing = require("@workspace/orion-testing/src")
 
-local pull = testing.pull
+local pull = OrionTesting.pull
 
 test.case("setDesired defers a card whose pull request closed and marks the deferral as its own", function(assert)
-	local item = testing.task("a", "Work", "active")
+	local item = OrionTesting.task("a", "Work", "active")
 	setDesired(item, pull("CLOSED"), "vocksel")
 	assert.eq(item.data.status, "deferred")
 	assert.eq(item.data.deferredByClosedPull, true)
 end)
 
 test.case("setDesired follows a reopened pull request and drops its own deferral", function(assert)
-	local item = testing.task("a", "Work", "deferred", nil, { deferredByClosedPull = true })
+	local item = OrionTesting.task("a", "Work", "deferred", nil, { deferredByClosedPull = true })
 	setDesired(item, pull("OPEN"), "vocksel")
 	assert.eq(item.data.status, "review")
 	assert.eq(item.data.who, "you")
@@ -21,14 +21,14 @@ test.case("setDesired follows a reopened pull request and drops its own deferral
 end)
 
 test.case("setDesired keeps its own deferral while the pull request stays closed", function(assert)
-	local item = testing.task("a", "Work", "deferred", nil, { deferredByClosedPull = true })
+	local item = OrionTesting.task("a", "Work", "deferred", nil, { deferredByClosedPull = true })
 	setDesired(item, pull("CLOSED"), "vocksel")
 	assert.eq(item.data.status, "deferred")
 	assert.eq(item.data.deferredByClosedPull, true)
 end)
 
 test.case("setDesired leaves a deferral someone set alone when the pull request closes or reopens", function(assert)
-	local item = testing.task("a", "Work", "deferred")
+	local item = OrionTesting.task("a", "Work", "deferred")
 	setDesired(item, pull("CLOSED"), "vocksel")
 	assert.eq(item.data.status, "deferred")
 	assert.eq(item.data.deferredByClosedPull, nil)
@@ -38,7 +38,7 @@ test.case("setDesired leaves a deferral someone set alone when the pull request 
 end)
 
 test.case("setDesired keeps a hold on an open pull request", function(assert)
-	local item = testing.task("a", "Work", "blocked", nil, { who = "ci" })
+	local item = OrionTesting.task("a", "Work", "blocked", nil, { who = "ci" })
 	setDesired(item, pull("OPEN"), "vocksel")
 	assert.eq(item.data.status, "blocked")
 	assert.eq(item.data.who, "ci")
@@ -46,7 +46,7 @@ test.case("setDesired keeps a hold on an open pull request", function(assert)
 end)
 
 test.case("setDesired marks a merged pull request done and drops any deferral marker", function(assert)
-	local item = testing.task("a", "Work", "deferred", nil, { deferredByClosedPull = true })
+	local item = OrionTesting.task("a", "Work", "deferred", nil, { deferredByClosedPull = true })
 	setDesired(item, pull("MERGED"), "vocksel")
 	assert.eq(item.data.status, "done")
 	assert.eq(item.data.who, nil)

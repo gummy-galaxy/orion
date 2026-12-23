@@ -2,13 +2,13 @@ local fs = require("@std/fs")
 local json = require("@std/json")
 local path = require("@std/path")
 
-local orionCommon = require("@workspace/orion-common/src")
+local OrionCommon = require("@workspace/orion-common/src")
 local serializeTelemetryEvent = require("@root/serializeTelemetryEvent")
 local telemetryConstants = require("@root/constants")
 local telemetryTypes = require("@root/types")
 
-local ensureDirectory = orionCommon.ensureDirectory
-local fileNames = orionCommon.fileNames
+local ensureDirectory = OrionCommon.ensureDirectory
+local fileNames = OrionCommon.fileNames
 
 type QueuedEvent = telemetryTypes.QueuedEvent
 

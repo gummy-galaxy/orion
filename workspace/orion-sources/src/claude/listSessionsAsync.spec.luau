@@ -1,24 +1,24 @@
 local fs = require("@std/fs")
 local test = require("@std/test")
 
+local OrionCommon = require("@workspace/orion-common/src")
+local OrionTesting = require("@workspace/orion-testing/src")
 local listSessionsAsync = require("@root/claude/listSessionsAsync")
-local orionCommon = require("@workspace/orion-common/src")
-local testing = require("@workspace/orion-testing/src")
 
-type CommandRunner = orionCommon.CommandRunner
-type Source = orionCommon.Source
+type CommandRunner = OrionCommon.CommandRunner
+type Source = OrionCommon.Source
 
 -- Answers `kill -0`, or `tasklist` on Windows, for the fixture's pid while
 -- `alive`.
 local function runner(alive: boolean): CommandRunner
 	return function(argv)
-		return testing.result(alive and (argv[1] == "kill" or argv[1] == "tasklist"), '"42"')
+		return OrionTesting.result(alive and (argv[1] == "kill" or argv[1] == "tasklist"), '"42"')
 	end
 end
 
 test.case("a busy process is working, and an idle one leaves you the move", function(assert)
-	local dir = testing.directory("claude-live")
-	local id = testing.writeClaudeFixture(dir, { branch = "agent/fix", stop = "tool_use", status = "busy" })
+	local dir = OrionTesting.directory("claude-live")
+	local id = OrionTesting.writeClaudeFixture(dir, { branch = "agent/fix", stop = "tool_use", status = "busy" })
 	local source: Source = { id = "claude", kind = "claude", dir = dir }
 	local sessions = listSessionsAsync(source, runner(true), 0, {})
 
@@ -31,14 +31,14 @@ test.case("a busy process is working, and an idle one leaves you the move", func
 	assert.eq(sessions[1].isLive, true)
 	assert.eq(sessions[1].lastMessage, "On it.")
 
-	testing.writeClaudeFixture(dir, { branch = "agent/fix", stop = "tool_use", status = "idle" })
+	OrionTesting.writeClaudeFixture(dir, { branch = "agent/fix", stop = "tool_use", status = "idle" })
 	assert.eq(listSessionsAsync(source, runner(true), 0, {})[1].state, "waiting")
 	fs.removeDirectory(dir, { recursive = true })
 end)
 
 test.case("a session whose process exited mid-turn is your move", function(assert)
-	local dir = testing.directory("claude-exited")
-	testing.writeClaudeFixture(dir, { branch = "agent/fix", stop = "tool_use", status = "busy" })
+	local dir = OrionTesting.directory("claude-exited")
+	OrionTesting.writeClaudeFixture(dir, { branch = "agent/fix", stop = "tool_use", status = "busy" })
 	local sessions = listSessionsAsync({ id = "claude", kind = "claude", dir = dir } :: Source, runner(false), 0, {})
 
 	assert.eq(sessions[1].state, "waiting")
@@ -47,8 +47,8 @@ test.case("a session whose process exited mid-turn is your move", function(asser
 end)
 
 test.case("with no process records, the transcript decides and liveness is unknown", function(assert)
-	local dir = testing.directory("claude-unknown")
-	testing.writeClaudeFixture(dir, { branch = "agent/fix", stop = "end_turn" })
+	local dir = OrionTesting.directory("claude-unknown")
+	OrionTesting.writeClaudeFixture(dir, { branch = "agent/fix", stop = "end_turn" })
 	local sessions = listSessionsAsync({ id = "claude", kind = "claude", dir = dir } :: Source, runner(true), 0, {})
 
 	assert.eq(sessions[1].state, "waiting")
@@ -58,13 +58,13 @@ test.case("with no process records, the transcript decides and liveness is unkno
 end)
 
 test.case("default branches, old transcripts, and a missing folder list nothing", function(assert)
-	local dir = testing.directory("claude-skipped")
-	testing.writeClaudeFixture(dir, { branch = "main", stop = "end_turn" })
+	local dir = OrionTesting.directory("claude-skipped")
+	OrionTesting.writeClaudeFixture(dir, { branch = "main", stop = "end_turn" })
 	local source: Source = { id = "claude", kind = "claude", dir = dir }
 
 	assert.eq(#listSessionsAsync(source, runner(true), 0, {}), 0)
 
-	testing.writeClaudeFixture(dir, { branch = "agent/fix", stop = "end_turn" })
+	OrionTesting.writeClaudeFixture(dir, { branch = "agent/fix", stop = "end_turn" })
 	assert.eq(#listSessionsAsync(source, runner(true), os.time() + 3600, {}), 0)
 	assert.eq(
 		#listSessionsAsync({ id = "claude", kind = "claude", dir = `{dir}/missing` } :: Source, runner(true), 0, {}),
@@ -74,8 +74,8 @@ test.case("default branches, old transcripts, and a missing folder list nothing"
 end)
 
 test.case("a transcript is read again only once its size or modification time moves", function(assert)
-	local dir = testing.directory("claude-cache")
-	testing.writeClaudeFixture(dir, { branch = "agent/fix", stop = "end_turn" })
+	local dir = OrionTesting.directory("claude-cache")
+	OrionTesting.writeClaudeFixture(dir, { branch = "agent/fix", stop = "end_turn" })
 	local source: Source = { id = "claude", kind = "claude", dir = dir }
 	local cache = {}
 
@@ -88,7 +88,7 @@ test.case("a transcript is read again only once its size or modification time mo
 
 	assert.eq(listSessionsAsync(source, runner(true), 0, cache)[1].lastMessage, "Remembered")
 
-	testing.writeClaudeFixture(dir, { branch = "agent/fixed", stop = "end_turn" })
+	OrionTesting.writeClaudeFixture(dir, { branch = "agent/fixed", stop = "end_turn" })
 	assert.eq(listSessionsAsync(source, runner(true), 0, cache)[1].lastMessage, "On it.")
 	fs.removeDirectory(dir, { recursive = true })
 end)

@@ -1,8 +1,8 @@
 local process = require("@std/process")
 
-local orionCommon = require("@workspace/orion-common/src")
+local OrionCommon = require("@workspace/orion-common/src")
 
-type Source = orionCommon.Source
+type Source = OrionCommon.Source
 
 -- Claude Code's data folder for a source: its --dir, then CLAUDE_CONFIG_DIR,
 -- then ~/.claude.

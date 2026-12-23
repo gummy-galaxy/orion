@@ -1,12 +1,12 @@
 local json = require("@std/json")
 
+local OrionCommon = require("@workspace/orion-common/src")
 local getCommandJsonAsync = require("@root/getCommandJsonAsync")
 local hopTypes = require("@root/hop/types")
-local orionCommon = require("@workspace/orion-common/src")
 
 type Worktree = hopTypes.Worktree
 type Session = hopTypes.Session
-type CommandRunner = orionCommon.CommandRunner
+type CommandRunner = OrionCommon.CommandRunner
 
 local function getString(value: json.Value): string?
 	return if type(value) == "string" then value else nil

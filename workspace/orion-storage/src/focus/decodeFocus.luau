@@ -1,10 +1,10 @@
 local json = require("@std/json")
 
-local orionCommon = require("@workspace/orion-common/src")
+local OrionCommon = require("@workspace/orion-common/src")
 
-local getStringField = orionCommon.getStringField
+local getStringField = OrionCommon.getStringField
 
-type Focus = orionCommon.Focus
+type Focus = OrionCommon.Focus
 
 local function decodeFocus(text: string): Focus
 	local root = json.asObject(json.deserialize(text) :: json.Value)

@@ -1,10 +1,10 @@
 local fs = require("@std/fs")
 local path = require("@std/path")
 
+local OrionCommon = require("@workspace/orion-common/src")
 local getDocPath = require("@root/canvases/getDocPath")
-local orionCommon = require("@workspace/orion-common/src")
 
-local fileNames = orionCommon.fileNames
+local fileNames = OrionCommon.fileNames
 
 local function readFolder(dir: string, folder: string, files: { [string]: string })
 	local full = path.join(dir, folder)

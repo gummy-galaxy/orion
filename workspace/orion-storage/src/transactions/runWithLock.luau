@@ -4,11 +4,11 @@ local process = require("@std/process")
 local task = require("@std/task")
 local time = require("@std/time")
 
-local orionCommon = require("@workspace/orion-common/src")
+local OrionCommon = require("@workspace/orion-common/src")
 
-local ensureDirectory = orionCommon.ensureDirectory
-local fileNames = orionCommon.fileNames
-local isProcessAlive = orionCommon.isProcessAlive
+local ensureDirectory = OrionCommon.ensureDirectory
+local fileNames = OrionCommon.fileNames
+local isProcessAlive = OrionCommon.isProcessAlive
 
 -- A writer gives up once the lock and the front of the queue have both stood
 -- still this long. A line of writers that keeps moving never times out.

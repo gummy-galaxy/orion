@@ -1,16 +1,16 @@
 local json = require("@std/json")
 local test = require("@std/test")
 
-local orionStorage = require("@workspace/orion-storage/src")
-local testing = require("@workspace/orion-testing/src")
+local OrionStorage = require("@workspace/orion-storage/src")
+local OrionTesting = require("@workspace/orion-testing/src")
 
-local loadDoc = orionStorage.loadDoc
-local writeDoc = orionStorage.writeDoc
+local loadDoc = OrionStorage.loadDoc
+local writeDoc = OrionStorage.writeDoc
 
 test.case("ref remove takes a ref off by its repository's old name", function(assert)
-	local dir = testing.directory("ref-remove-moved")
-	local doc = testing.createDoc({
-		testing.task(
+	local dir = OrionTesting.directory("ref-remove-moved")
+	local doc = OrionTesting.createDoc({
+		OrionTesting.task(
 			"moved",
 			"Moved",
 			"active",
@@ -25,7 +25,7 @@ test.case("ref remove takes a ref off by its repository's old name", function(as
 	})
 	writeDoc(dir, doc)
 
-	testing.run(dir, { "ref", "remove", "moved", "vocksel/orion#12" })
+	OrionTesting.run(dir, { "ref", "remove", "moved", "vocksel/orion#12" })
 
 	assert.eq(#(json.asArray(loadDoc(dir).nodes[1].data.refs) or {}), 0)
 end)

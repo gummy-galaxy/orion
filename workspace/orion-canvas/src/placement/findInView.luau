@@ -1,10 +1,10 @@
+local OrionCommon = require("@workspace/orion-common/src")
 local findItem = require("@root/items/findItem")
 local getContents = require("@root/groups/getContents")
 local isGroup = require("@root/groups/isGroup")
-local orionCommon = require("@workspace/orion-common/src")
 
-type Doc = orionCommon.Doc
-type Focus = orionCommon.Focus
+type Doc = OrionCommon.Doc
+type Focus = OrionCommon.Focus
 
 --[[
 	The ids of what the app is showing: the open group and everything inside it,
